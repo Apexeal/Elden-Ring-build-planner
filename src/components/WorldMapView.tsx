@@ -85,6 +85,8 @@ export const WorldMapView: React.FC<WorldMapViewProps> = ({
   onOpenEquipment,
 }) => {
   const viewportRef = useRef<HTMLDivElement | null>(null);
+  const canvasRef = useRef<HTMLCanvasElement | null>(null);
+  const mapImagesRef = useRef<Partial<Record<MapMaster, HTMLImageElement>>>({});
 
   const [layer, setLayer] = useState<MapMaster>('M00');
   const [showRegions, setShowRegions] = useState(true);
@@ -94,6 +96,14 @@ export const WorldMapView: React.FC<WorldMapViewProps> = ({
   const [catalogSearch, setCatalogSearch] = useState('');
   const [selectedItemKey, setSelectedItemKey] = useState<string | null>(null);
   const [selectedLocIndex, setSelectedLocIndex] = useState(0);
+  const [viewportSize, setViewportSize] = useState<{ width: number; height: number }>({
+    width: 800,
+    height: 600,
+  });
+  const [loadedLayers, setLoadedLayers] = useState<Record<MapMaster, boolean>>({
+    M00: false,
+    M01: false,
+  });
 
   // Pan & zoom state (tx, ty in viewport pixels; zoom scales STAGE_SIZE)
   const [view, setView] = useState<{ tx: number; ty: number; zoom: number }>({
@@ -472,18 +482,139 @@ export const WorldMapView: React.FC<WorldMapViewProps> = ({
     zoomAtPoint(view.zoom * factor, e.clientX, e.clientY);
   };
 
+  const baseUrl = import.meta.env.BASE_URL || './';
+  const normalizedBase = baseUrl.endsWith('/') ? baseUrl : `${baseUrl}/`;
+
+  // Track map viewport dimensions cleanly via ResizeObserver
+  useEffect(() => {
+    const el = viewportRef.current;
+    if (!el) return;
+    const updateSize = () => {
+      const rect = el.getBoundingClientRect();
+      if (rect.width > 0 && rect.height > 0) {
+        setViewportSize((prev) =>
+          prev.width === rect.width && prev.height === rect.height
+            ? prev
+            : { width: rect.width, height: rect.height }
+        );
+      }
+    };
+    updateSize();
+    if (typeof ResizeObserver === 'undefined') {
+      window.addEventListener('resize', updateSize);
+      return () => window.removeEventListener('resize', updateSize);
+    }
+    const ro = new ResizeObserver(updateSize);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
+
+  // Load and decode high-resolution bundled map images
+  useEffect(() => {
+    const src =
+      layer === 'M00'
+        ? `${normalizedBase}assets/maps/lands-between-surface.webp`
+        : `${normalizedBase}assets/maps/lands-between-underground.webp`;
+
+    const existing = mapImagesRef.current[layer];
+    if (existing && existing.complete && existing.naturalWidth > 0) {
+      setLoadedLayers((prev) => (prev[layer] ? prev : { ...prev, [layer]: true }));
+      return;
+    }
+
+    let cancelled = false;
+    const img = new Image();
+    img.decoding = 'async';
+    img.src = src;
+    const markReady = () => {
+      if (cancelled) return;
+      mapImagesRef.current[layer] = img;
+      setLoadedLayers((prev) => ({ ...prev, [layer]: true }));
+    };
+    img.onload = () => {
+      if (typeof img.decode === 'function') {
+        img.decode().then(markReady).catch(markReady);
+      } else {
+        markReady();
+      }
+    };
+    img.onerror = () => {
+      if (!cancelled) {
+        setLoadedLayers((prev) => ({ ...prev, [layer]: true }));
+      }
+    };
+    return () => {
+      cancelled = true;
+    };
+  }, [layer, normalizedBase]);
+
+  // Draw crisp DPR-aware map slice onto canvas without GPU scale upsampling blur
+  useEffect(() => {
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+    const { width: vw, height: vh } = viewportSize;
+    if (vw <= 0 || vh <= 0) return;
+
+    const dpr = Math.min(window.devicePixelRatio || 1, 3);
+    const targetW = Math.max(1, Math.round(vw * dpr));
+    const targetH = Math.max(1, Math.round(vh * dpr));
+    if (canvas.width !== targetW || canvas.height !== targetH) {
+      canvas.width = targetW;
+      canvas.height = targetH;
+    }
+
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
+
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.fillStyle = '#111315';
+    ctx.fillRect(0, 0, targetW, targetH);
+
+    const img = mapImagesRef.current[layer];
+    if (!img || !loadedLayers[layer] || img.naturalWidth <= 0) return;
+
+    const destX = view.tx;
+    const destY = view.ty;
+    const destW = STAGE_SIZE * view.zoom;
+    const destH = STAGE_SIZE * view.zoom;
+
+    const visLeft = Math.max(0, destX);
+    const visTop = Math.max(0, destY);
+    const visRight = Math.min(vw, destX + destW);
+    const visBottom = Math.min(vh, destY + destH);
+
+    if (visRight <= visLeft || visBottom <= visTop) return;
+
+    const imgW = img.naturalWidth;
+    const imgH = img.naturalHeight;
+    const sx = ((visLeft - destX) / destW) * imgW;
+    const sy = ((visTop - destY) / destH) * imgH;
+    const sw = ((visRight - visLeft) / destW) * imgW;
+    const sh = ((visBottom - visTop) / destH) * imgH;
+
+    const dx = visLeft * dpr;
+    const dy = visTop * dpr;
+    const dw = (visRight - visLeft) * dpr;
+    const dh = (visBottom - visTop) * dpr;
+
+    ctx.imageSmoothingEnabled = true;
+    ctx.imageSmoothingQuality = 'high';
+    ctx.drawImage(img, sx, sy, sw, sh, dx, dy, dw, dh);
+  }, [layer, loadedLayers, view, viewportSize]);
+
+  const toViewportPos = useCallback(
+    (px: number, py: number) => ({
+      x: view.tx + (px / mapSize) * STAGE_SIZE * view.zoom,
+      y: view.ty + (py / mapSize) * STAGE_SIZE * view.zoom,
+    }),
+    [view.tx, view.ty, view.zoom, mapSize]
+  );
+
   const selectedRecord = selectedItemKey ? recordByKey.get(selectedItemKey) || null : null;
   const selectedLoc =
     selectedRecord && selectedRecord.locations[selectedLocIndex]
       ? selectedRecord.locations[selectedLocIndex]
       : selectedRecord?.locations[0] || null;
-
-  const baseUrl = import.meta.env.BASE_URL || './';
-  const normalizedBase = baseUrl.endsWith('/') ? baseUrl : `${baseUrl}/`;
-  const mapImageUrl =
-    layer === 'M00'
-      ? `${normalizedBase}assets/maps/lands-between-surface.webp`
-      : `${normalizedBase}assets/maps/lands-between-underground.webp`;
 
   return (
     <div className="er-panel p-4 sm:p-5 space-y-4">
@@ -596,59 +727,84 @@ export const WorldMapView: React.FC<WorldMapViewProps> = ({
             onWheel={handleWheel}
             className="relative w-full h-[440px] sm:h-[540px] lg:h-[600px] overflow-hidden border border-[#665D4B] bg-[#111315] select-none touch-none cursor-grab active:cursor-grabbing"
           >
-            <div
-              style={{
-                width: `${STAGE_SIZE}px`,
-                height: `${STAGE_SIZE}px`,
-                transform: `translate3d(${view.tx}px, ${view.ty}px, 0) scale(${view.zoom})`,
-                transformOrigin: '0 0',
-              }}
-              className="relative will-change-transform"
-            >
-              <img
-                src={mapImageUrl}
-                alt={layer === 'M00' ? 'The Lands Between Surface Map' : 'The Lands Between Underground Map'}
-                draggable={false}
-                className="w-full h-full object-contain pointer-events-none block"
-              />
+            <canvas
+              ref={canvasRef}
+              aria-label={
+                layer === 'M00' ? 'The Lands Between Surface Map' : 'The Lands Between Underground Map'
+              }
+              className="absolute inset-0 w-full h-full pointer-events-none block"
+            />
 
+            {/* Crisp 1:1 Viewport Overlay for Regions, Graces & Pins */}
+            <div className="absolute inset-0 pointer-events-none">
               {/* Region Labels */}
               {showRegions &&
                 locationsData?.regions
                   .filter((r) => r.master === layer)
-                  .map((reg) => (
-                    <div
-                      key={`${reg.master}-${reg.name}`}
-                      style={{
-                        left: `${(reg.px / mapSize) * 100}%`,
-                        top: `${(reg.py / mapSize) * 100}%`,
-                        transform: `translate(-50%, -50%) scale(${1 / view.zoom})`,
-                      }}
-                      className="absolute pointer-events-none whitespace-nowrap px-1.5 py-0.5 bg-[#111315]/75 border border-[#665D4B]/40 text-[10px] font-display tracking-wider uppercase text-[#DDD9CC]/85"
-                    >
-                      {reg.name}
-                    </div>
-                  ))}
+                  .map((reg) => {
+                    const pos = toViewportPos(reg.px, reg.py);
+                    if (
+                      pos.x < -140 ||
+                      pos.y < -60 ||
+                      pos.x > viewportSize.width + 140 ||
+                      pos.y > viewportSize.height + 60
+                    ) {
+                      return null;
+                    }
+                    return (
+                      <div
+                        key={`${reg.master}-${reg.name}`}
+                        style={{
+                          left: `${pos.x}px`,
+                          top: `${pos.y}px`,
+                          transform: 'translate(-50%, -50%)',
+                        }}
+                        className="absolute pointer-events-none whitespace-nowrap px-1.5 py-0.5 bg-[#111315]/80 border border-[#665D4B]/45 text-[10px] font-display tracking-wider uppercase text-[#DDD9CC]/90"
+                      >
+                        {reg.name}
+                      </div>
+                    );
+                  })}
 
               {/* Optional Sites of Grace */}
               {showGraces &&
                 locationsData?.graces
                   .filter((g) => g.master === layer)
-                  .map((g, i) => (
-                    <div
-                      key={`${g.name}-${i}`}
-                      title={`${g.name} (${g.area})`}
-                      style={{
-                        left: `${(g.px / mapSize) * 100}%`,
-                        top: `${(g.py / mapSize) * 100}%`,
-                        transform: `translate(-50%, -50%) scale(${1 / view.zoom})`,
-                      }}
-                      className="absolute pointer-events-none w-2 h-2 rounded-full border border-[#B49A62] bg-[#111315]/90"
-                    />
-                  ))}
+                  .map((g, i) => {
+                    const pos = toViewportPos(g.px, g.py);
+                    if (
+                      pos.x < -20 ||
+                      pos.y < -20 ||
+                      pos.x > viewportSize.width + 20 ||
+                      pos.y > viewportSize.height + 20
+                    ) {
+                      return null;
+                    }
+                    return (
+                      <div
+                        key={`${g.name}-${i}`}
+                        title={`${g.name} (${g.area})`}
+                        style={{
+                          left: `${pos.x}px`,
+                          top: `${pos.y}px`,
+                          transform: 'translate(-50%, -50%)',
+                        }}
+                        className="absolute pointer-events-auto w-2.5 h-2.5 rounded-full border border-[#B49A62] bg-[#111315]/90"
+                      />
+                    );
+                  })}
 
               {/* Equipment Location Pins */}
               {visibleMarkers.map(({ record, loc, locIdx }) => {
+                const pos = toViewportPos(loc.px, loc.py);
+                if (
+                  pos.x < -40 ||
+                  pos.y < -40 ||
+                  pos.x > viewportSize.width + 40 ||
+                  pos.y > viewportSize.height + 40
+                ) {
+                  return null;
+                }
                 const isSelected =
                   selectedItemKey === record.itemKey &&
                   (selectedLocIndex === locIdx ||
@@ -666,11 +822,11 @@ export const WorldMapView: React.FC<WorldMapViewProps> = ({
                     }}
                     title={`${record.name} — ${loc.note}`}
                     style={{
-                      left: `${(loc.px / mapSize) * 100}%`,
-                      top: `${(loc.py / mapSize) * 100}%`,
-                      transform: `translate(-50%, -50%) scale(${1 / view.zoom})`,
+                      left: `${pos.x}px`,
+                      top: `${pos.y}px`,
+                      transform: 'translate(-50%, -50%)',
                     }}
-                    className={`absolute group cursor-pointer transition-transform ${
+                    className={`absolute pointer-events-auto group cursor-pointer transition-transform ${
                       isSelected ? 'z-30' : 'z-10 hover:z-20'
                     }`}
                   >
@@ -701,6 +857,12 @@ export const WorldMapView: React.FC<WorldMapViewProps> = ({
                 );
               })}
             </div>
+
+            {!loadedLayers[layer] && !locationsLoading && (
+              <div className="absolute inset-0 bg-[#111315]/70 flex items-center justify-center text-xs text-[#B49A62] pointer-events-none">
+                Loading high-resolution map...
+              </div>
+            )}
 
             {/* Selected Pin Callout Overlay */}
             {selectedRecord && (
