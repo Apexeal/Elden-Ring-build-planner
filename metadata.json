@@ -1,0 +1,6 @@
+{
+  "name": "Tarnished Ledger — Elden Ring Character Builder",
+  "description": "A dedicated dark-fantasy character planner for Elden Ring with starting class verification, attribute and progression planning, ERDB weapon requirements, and local JSON backup.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,383 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+
+import {
+  STARTING_CLASSES,
+  calculateCumulativeRuneCost,
+  calculateLevelFromAttributes,
+  calculateNextLevelRuneCost,
+  getStartingClass,
+} from '../src/data/startingClasses';
+import {
+  buildProgressionPlanFromCurrent,
+  canAdjustAttribute,
+  cloneCharacterProfile,
+  createEmptyEquipmentSlots,
+  createNewCharacter,
+  getAvailableAttributePoints,
+  getSpellRequirementStatus,
+  getWeaponRequirementStatus,
+  normalizeEquipmentSlots,
+  syncEquippedIdsFromSlots,
+  validateCharacterProfile,
+  validatePlannedAttributes,
+} from '../src/utils/validation';
+import { calculateDerivedStats } from '../src/utils/derivedStats';
+import {
+  BACKUP_SNAPSHOT_KEY,
+  WORKSPACE_STORAGE_KEY,
+  createEmptyWorkspace,
+  createMemoryStorage,
+  exportCharacterToJson,
+  exportWorkspaceToJson,
+  loadWorkspace,
+  parseAndValidateImportJson,
+  restoreBackupSnapshot,
+  saveBackupSnapshot,
+  saveWorkspace,
+} from '../src/utils/persistence';
+import { ArmorItem, SpellItem, WeaponItem } from '../src/types/character';
+
+test('Starting classes satisfy Elden Ring exact stat-to-level invariant (sum === 79 + level)', () => {
+  assert.equal(STARTING_CLASSES.length, 10);
+  for (const cls of STARTING_CLASSES) {
+    const computedLevel = calculateLevelFromAttributes(cls.baseAttributes);
+    assert.equal(
+      computedLevel,
+      cls.startingLevel,
+      `${cls.name} computed level ${computedLevel} should match ${cls.startingLevel}`
+    );
+  }
+});
+
+test('Character creation initializes accurate starting stats and initial milestone', () => {
+  const char = createNewCharacter({
+    name: 'Vyke of the Roundtable',
+    startingClassId: 'vagabond',
+    goals: 'Reach Leyndell at RL 90',
+    tags: ['Faith', 'Spear'],
+    targetLevel: 125,
+  });
+
+  const vagabond = getStartingClass('vagabond');
+  assert.equal(char.name, 'Vyke of the Roundtable');
+  assert.equal(calculateLevelFromAttributes(char.currentAttributes), vagabond.startingLevel);
+  assert.deepEqual(char.currentAttributes, vagabond.baseAttributes);
+  assert.deepEqual(char.plannedAttributes, vagabond.baseAttributes);
+  assert.equal(char.targetLevel, 125);
+  assert.equal(char.progressionHistory.length, 1);
+  assert.equal(char.progressionHistory[0].level, 9);
+  assert.deepEqual(char.tags, ['Faith', 'Spear']);
+
+  const validation = validateCharacterProfile(char);
+  assert.equal(validation.valid, true);
+});
+
+test('Attribute changes enforce starting class floor, 99 cap, planned >= current, and available points', () => {
+  const char = createNewCharacter({
+    name: 'Sellen Apprentice',
+    startingClassId: 'astrologer',
+    targetLevel: 10,
+  });
+
+  // Astrologer starts at level 6 with 9 Vigor and 16 Intelligence
+  const belowBase = canAdjustAttribute(
+    char.startingClassId,
+    char.currentAttributes,
+    char.plannedAttributes,
+    'current',
+    'vigor',
+    -1
+  );
+  assert.equal(belowBase.allowed, false);
+
+  // Level up current Intelligence +2 (level 6 -> 8)
+  const validCurrent = canAdjustAttribute(
+    char.startingClassId,
+    char.currentAttributes,
+    char.plannedAttributes,
+    'current',
+    'intelligence',
+    2
+  );
+  assert.equal(validCurrent.allowed, true);
+  assert.equal(validCurrent.nextValue, 18);
+
+  const updatedCurrent = { ...char.currentAttributes, intelligence: 18 };
+  const invalidPlanned = validatePlannedAttributes(
+    char.startingClassId,
+    updatedCurrent,
+    { ...updatedCurrent, intelligence: 17 },
+    10
+  );
+  assert.equal(invalidPlanned.valid, false);
+
+  // Check available attribute points for targetLevel 10 when planned is level 8
+  assert.equal(getAvailableAttributePoints(updatedCurrent, 10), 2);
+
+  // Check 99 cap
+  const nearCap = { ...updatedCurrent, intelligence: 99 };
+  const overCap = canAdjustAttribute(
+    char.startingClassId,
+    updatedCurrent,
+    nearCap,
+    'planned',
+    'intelligence',
+    1
+  );
+  assert.equal(overCap.allowed, false);
+});
+
+test('Rune cost calculation matches Elden Ring progression math', () => {
+  assert.equal(calculateNextLevelRuneCost(1), 673);
+  assert.equal(calculateNextLevelRuneCost(9), 811);
+  assert.equal(calculateCumulativeRuneCost(10, 10), 0);
+  assert.ok(calculateCumulativeRuneCost(9, 50) > 0);
+});
+
+test('Progression plans and weapon requirements work accurately', () => {
+  const char = createNewCharacter({
+    name: 'Moonveil Duelist',
+    startingClassId: 'samurai',
+    targetLevel: 150,
+  });
+
+  char.plannedAttributes = {
+    ...char.currentAttributes,
+    vigor: 50,
+    dexterity: 55,
+    intelligence: 50,
+  };
+
+  const plan = buildProgressionPlanFromCurrent(char, 'RL 150 Moonveil', 'Endgame PvE setup');
+  assert.equal(plan.name, 'RL 150 Moonveil');
+  assert.equal(plan.attributes.intelligence, 50);
+
+  const cloned = cloneCharacterProfile(char, 'Moonveil Variant');
+  assert.notEqual(cloned.id, char.id);
+  assert.equal(cloned.name, 'Moonveil Variant');
+
+  const moonveil: WeaponItem = {
+    id: 9050000,
+    name: 'Moonveil',
+    category: 'Katana',
+    weight: 6.5,
+    requirements: { strength: 12, dexterity: 18, intelligence: 23, faith: 0, arcane: 0 },
+    scaling: { strength: 0.25, dexterity: 0.9, intelligence: 1.0, faith: 0, arcane: 0 },
+    damage: { physical: 73, magic: 87, fire: 0, lightning: 0, holy: 0 },
+    upgradeMaterial: 'Somber Smithing Stone',
+    allowAshOfWar: false,
+    description: 'Katana forged of glintstone.',
+  };
+
+  const unmet = getWeaponRequirementStatus(moonveil, char.currentAttributes, false);
+  assert.equal(unmet.met, false);
+  assert.equal(unmet.missing.length, 2); // Dex 15 vs 18, Int 9 vs 23
+
+  const met = getWeaponRequirementStatus(moonveil, char.plannedAttributes, false);
+  assert.equal(met.met, true);
+
+  // Two-handing 1.5x Strength check
+  const heavyWeapon: WeaponItem = {
+    ...moonveil,
+    id: 4000000,
+    name: 'Greatsword',
+    requirements: { strength: 31, dexterity: 12, intelligence: 0, faith: 0, arcane: 0 },
+  };
+  const str21 = { ...char.currentAttributes, strength: 21 }; // 21 * 1.5 = 31.5 -> 31
+  assert.equal(getWeaponRequirementStatus(heavyWeapon, str21, false).met, false);
+  assert.equal(getWeaponRequirementStatus(heavyWeapon, str21, true).met, true);
+});
+
+test('Persistence layer handles save, load, backup snapshot, export/import, and corrupted data errors', () => {
+  const storage = createMemoryStorage();
+  const workspace = createEmptyWorkspace();
+  const hero = createNewCharacter({ name: 'Godfrey Kin', startingClassId: 'hero' });
+  workspace.characters = [hero];
+  workspace.activeCharacterId = hero.id;
+
+  const saveRes = saveWorkspace(workspace, storage);
+  assert.equal(saveRes.ok, true);
+
+  const loaded = loadWorkspace(storage);
+  assert.equal(loaded.error, null);
+  assert.equal(loaded.workspace.characters.length, 1);
+  assert.equal(loaded.workspace.characters[0].name, 'Godfrey Kin');
+
+  // Backup snapshot & restore
+  const snapRes = saveBackupSnapshot(workspace, storage);
+  assert.equal(snapRes.ok, true);
+  assert.ok(storage.getItem(BACKUP_SNAPSHOT_KEY));
+
+  // Corrupt live workspace storage and verify clear error message
+  storage.setItem(WORKSPACE_STORAGE_KEY, '{not valid json');
+  const corruptedLoad = loadWorkspace(storage);
+  assert.ok(corruptedLoad.error?.includes('corrupted'));
+
+  const restored = restoreBackupSnapshot(storage);
+  assert.equal(restored.error, null);
+  assert.equal(restored.workspace?.characters[0].name, 'Godfrey Kin');
+
+  // JSON Export & Import (both workspace and single character)
+  const exportedWorkspace = exportWorkspaceToJson(workspace);
+  const importedWorkspace = parseAndValidateImportJson(exportedWorkspace);
+  assert.equal(importedWorkspace.ok, true);
+  assert.equal(importedWorkspace.kind, 'workspace');
+  assert.equal(importedWorkspace.importedCharacters?.length, 1);
+
+  const exportedChar = exportCharacterToJson(hero);
+  const importedChar = parseAndValidateImportJson(exportedChar);
+  assert.equal(importedChar.ok, true);
+  assert.equal(importedChar.kind, 'character');
+
+  // Reject invalid character stats on import
+  const badImport = parseAndValidateImportJson(
+    JSON.stringify({
+      ...hero,
+      currentAttributes: { ...hero.currentAttributes, strength: 1 }, // Hero min Str is 16
+    })
+  );
+  assert.equal(badImport.ok, false);
+  assert.ok(badImport.error?.includes('Hero'));
+});
+
+test('Spell requirement checking and equippedSpellIds persistence work accurately', () => {
+  const astrologer = createNewCharacter({
+    name: 'Lusat Disciple',
+    startingClassId: 'astrologer',
+  });
+
+  const cometAzur: SpellItem = {
+    id: 4000,
+    name: 'Comet Azur',
+    category: 'Sorcery',
+    fpCost: 40,
+    fpExtra: 0,
+    spCost: 30,
+    slotsUsed: 3,
+    holdAction: 'Continuous',
+    isWeaponBuff: false,
+    isShieldBuff: false,
+    isHorsebackCastable: false,
+    requirements: { intelligence: 60, faith: 0, arcane: 0 },
+    summary: 'Fires a tremendous comet in a torrent of starry magic.',
+    description: '',
+  };
+
+  const dragonice: SpellItem = {
+    id: 7060,
+    name: 'Dragonice',
+    category: 'Incantation',
+    fpCost: 28,
+    fpExtra: 0,
+    spCost: 25,
+    slotsUsed: 1,
+    holdAction: 'Continuous',
+    isWeaponBuff: false,
+    isShieldBuff: false,
+    isHorsebackCastable: true,
+    requirements: { intelligence: 0, faith: 15, arcane: 12 },
+    summary: 'Channels dragon breath to spew icy mist.',
+    description: '',
+  };
+
+  const unmetSorcery = getSpellRequirementStatus(cometAzur, astrologer.currentAttributes);
+  assert.equal(unmetSorcery.met, false);
+  assert.equal(unmetSorcery.missing[0].label, 'INT');
+  assert.equal(unmetSorcery.missing[0].deficit, 44); // 60 - 16
+
+  const unmetIncant = getSpellRequirementStatus(dragonice, astrologer.currentAttributes);
+  assert.equal(unmetIncant.met, false);
+  assert.equal(unmetIncant.missing.length, 2); // FAI 7 vs 15, ARC 9 vs 12
+
+  const highCaster = {
+    ...astrologer.currentAttributes,
+    intelligence: 60,
+    faith: 15,
+    arcane: 12,
+  };
+  assert.equal(getSpellRequirementStatus(cometAzur, highCaster).met, true);
+  assert.equal(getSpellRequirementStatus(dragonice, highCaster).met, true);
+
+  astrologer.equippedSpellIds = [cometAzur.id, dragonice.id];
+  const parsed = parseAndValidateImportJson(exportCharacterToJson(astrologer));
+  assert.equal(parsed.ok, true);
+  assert.deepEqual(parsed.importedCharacters?.[0].equippedSpellIds, [4000, 7060]);
+});
+
+test('Derived stats match Elden Ring Vagabond baseline and multiplicative armor negation', () => {
+  const vagabond = getStartingClass('vagabond');
+  const slots = createEmptyEquipmentSlots();
+  const helm: ArmorItem = {
+    id: 1001,
+    name: 'Vagabond Knight Helm',
+    category: 'Head',
+    weight: 4.4,
+    absorptions: {
+      physical: 4.8,
+      strike: 4.2,
+      slash: 5.0,
+      pierce: 4.8,
+      magic: 3.4,
+      fire: 3.8,
+      lightning: 2.8,
+      holy: 3.4,
+    },
+    resistances: { immunity: 18, robustness: 28, focus: 12, vitality: 12, poise: 8 },
+    description: '',
+  };
+  const chest: ArmorItem = {
+    id: 1002,
+    name: 'Vagabond Knight Armor',
+    category: 'Body',
+    weight: 10.6,
+    absorptions: {
+      physical: 12.9,
+      strike: 11.4,
+      slash: 13.5,
+      pierce: 12.9,
+      magic: 8.6,
+      fire: 10.1,
+      lightning: 7.4,
+      holy: 8.6,
+    },
+    resistances: { immunity: 38, robustness: 60, focus: 26, vitality: 26, poise: 22 },
+    description: '',
+  };
+  slots.head = helm.id;
+  slots.chest = chest.id;
+
+  const derived = calculateDerivedStats({
+    attributes: vagabond.baseAttributes,
+    slots,
+    armorById: new Map([
+      [helm.id, helm],
+      [chest.id, chest],
+    ]),
+  });
+
+  // Vagabond: Vigor 15 -> 522 HP, Endurance 11 -> 49.8 Equip Load, Arcane 7 -> 107.0 Discovery
+  assert.equal(derived.hp, 522);
+  assert.equal(derived.equipLoadMax, 49.8);
+  assert.equal(derived.discovery, 107);
+  assert.equal(derived.equipLoadCurrent, 15);
+  assert.equal(derived.equipLoadTier, 'Med. Load'); // 15 / 49.8 = 0.301 >= 0.3
+  assert.equal(derived.poise, 30);
+  // Multiplicative physical negation: 1 - (1 - 0.048) * (1 - 0.129) = 17.0808% -> 17.1
+  assert.equal(derived.negation.physical, 17.1);
+});
+
+test('Equipment slot normalization and ID sync keep legacy arrays consistent', () => {
+  const normalized = normalizeEquipmentSlots(undefined, [101, 102, 103, 201], [5001, 5002]);
+  assert.deepEqual(normalized.rightHand, [101, 102, 103]);
+  assert.deepEqual(normalized.leftHand, [201, null, null]);
+  assert.equal(normalized.spells[0], 5001);
+  assert.equal(normalized.spells[1], 5002);
+  assert.equal(normalized.spells.length, 10);
+
+  const synced = syncEquippedIdsFromSlots(normalized);
+  assert.deepEqual(synced.equippedWeaponIds, [101, 102, 103, 201]);
+  assert.deepEqual(synced.equippedSpellIds, [5001, 5002]);
+});
+
+
