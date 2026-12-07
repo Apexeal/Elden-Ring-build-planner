@@ -2,6 +2,7 @@ import {
   AmmoItem,
   ArmorItem,
   CalcCorrectGraphRow,
+  ErItemLocationsData,
   QuickItem,
   SpellItem,
   TalismanItem,
@@ -148,4 +149,18 @@ export async function fetchErdbSpells(forceRefresh = false): Promise<ErdbSpellsR
     categories: ['Sorcery', 'Incantation'],
     spells: catalog.spells,
   };
+}
+
+export async function fetchErItemLocations(): Promise<ErItemLocationsData> {
+  const base = import.meta.env.BASE_URL || './';
+  const normalizedBase = base.endsWith('/') ? base : `${base}/`;
+  const res = await fetch(`${normalizedBase}data/er-item-locations.json`);
+  if (!res.ok) {
+    throw new Error(`Failed to load item map coordinates (HTTP ${res.status})`);
+  }
+  const data = (await res.json()) as ErItemLocationsData;
+  if (!data || !data.items) {
+    throw new Error('Item location data is invalid.');
+  }
+  return data;
 }

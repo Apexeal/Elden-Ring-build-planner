@@ -83,6 +83,7 @@ export interface CharacterProfile {
   notes: string;
   goals: string;
   tags: string[];
+  acquiredItemKeys?: string[];
   createdAt: string;
   updatedAt: string;
 }
@@ -253,11 +254,57 @@ export interface CalcCorrectGraphRow {
   adjPtMaxGrowVal: [number, number, number, number, number];
 }
 
-export type MenuTab = 'status' | 'equipment' | 'levelup' | 'overview' | 'builds';
+export type MapMaster = 'M00' | 'M01';
+
+export type LocationSourceKind =
+  | 'treasure'
+  | 'boss'
+  | 'enemy'
+  | 'shop'
+  | 'quest'
+  | 'remembrance'
+  | 'event'
+  | string;
+
+export interface ItemLocationEntry {
+  master: MapMaster;
+  px: number;
+  py: number;
+  source: LocationSourceKind;
+  note: string;
+  area: string;
+  grace?: string;
+}
+
+export interface MapRegionLabel {
+  name: string;
+  master: MapMaster;
+  px: number;
+  py: number;
+}
+
+export interface MapGracePin {
+  name: string;
+  area: string;
+  master: MapMaster;
+  px: number;
+  py: number;
+}
+
+export interface ErItemLocationsData {
+  version: string;
+  mapSize: number;
+  regions: MapRegionLabel[];
+  graces: MapGracePin[];
+  items: Record<string, ItemLocationEntry[]>;
+}
+
+export type MenuTab = 'status' | 'equipment' | 'map' | 'levelup' | 'overview' | 'builds';
 
 export type AppSection =
   | 'status'
   | 'equipment'
+  | 'map'
   | 'levelup'
   | 'overview'
   | 'builds'

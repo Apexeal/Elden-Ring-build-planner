@@ -1,4 +1,5 @@
 import React, { useMemo, useState } from 'react';
+import { MapPin } from 'lucide-react';
 import {
   ATTRIBUTE_KEYS,
   ATTRIBUTE_METADATA,
@@ -33,6 +34,7 @@ interface EquipmentSlotMenuViewProps {
   twoHandingStrength: boolean;
   onToggleTwoHanding: () => void;
   onUpdateEquipmentSlots: (nextSlots: EquipmentSlots) => void;
+  onLocateItem?: (itemKey: string) => void;
   loadingErdb: boolean;
 }
 
@@ -48,6 +50,7 @@ export const EquipmentSlotMenuView: React.FC<EquipmentSlotMenuViewProps> = ({
   twoHandingStrength,
   onToggleTwoHanding,
   onUpdateEquipmentSlots,
+  onLocateItem,
   loadingErdb,
 }) => {
   const [selectedSlot, setSelectedSlot] = useState<EquipmentSlotTarget>({
@@ -474,13 +477,26 @@ export const EquipmentSlotMenuView: React.FC<EquipmentSlotMenuViewProps> = ({
               {selectedItemId !== null ? 'Change Equipment' : 'Equip Item'}
             </button>
             {selectedItemId !== null && (
-              <button
-                type="button"
-                onClick={() => setSlotItemId(selectedSlot, null)}
-                className="py-1.5 px-3 border border-[#665D4B] bg-[#111315] hover:border-[#B49A62] text-xs text-[#969A98] hover:text-[#DDD9CC] transition-colors cursor-pointer"
-              >
-                Remove
-              </button>
+              <>
+                {onLocateItem && selectedResolution && (
+                  <button
+                    type="button"
+                    onClick={() => onLocateItem(`${selectedResolution.kind}:${selectedResolution.item.id}`)}
+                    title="Locate this item on the map"
+                    className="inline-flex items-center gap-1 py-1.5 px-2.5 border border-[#665D4B] bg-[#111315] hover:border-[#B49A62] text-xs text-[#B49A62] transition-colors cursor-pointer"
+                  >
+                    <MapPin className="w-3.5 h-3.5" />
+                    Locate
+                  </button>
+                )}
+                <button
+                  type="button"
+                  onClick={() => setSlotItemId(selectedSlot, null)}
+                  className="py-1.5 px-3 border border-[#665D4B] bg-[#111315] hover:border-[#B49A62] text-xs text-[#969A98] hover:text-[#DDD9CC] transition-colors cursor-pointer"
+                >
+                  Remove
+                </button>
+              </>
             )}
           </div>
         </div>

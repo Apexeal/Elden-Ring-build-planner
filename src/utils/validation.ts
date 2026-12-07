@@ -543,6 +543,9 @@ export function normalizeCharacterProfile(
     tags: Array.isArray(raw.tags)
       ? raw.tags.map((t) => String(t).trim()).filter(Boolean)
       : [],
+    acquiredItemKeys: Array.isArray(raw.acquiredItemKeys)
+      ? raw.acquiredItemKeys.map((k) => String(k).trim()).filter(Boolean)
+      : [],
     createdAt: raw.createdAt || now,
     updatedAt: raw.updatedAt || now,
   };

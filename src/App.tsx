@@ -5,8 +5,9 @@ import { EquipmentSlotMenuView } from './components/EquipmentSlotMenuView';
 import { LevelUpMenuView } from './components/LevelUpMenuView';
 import { SavedBuildsView } from './components/SavedBuildsView';
 import { StatusMenuView } from './components/StatusMenuView';
+import { WorldMapView } from './components/WorldMapView';
 import { calculateLevelFromAttributes, getStartingClass } from './data/startingClasses';
-import { fetchErdbCatalog } from './services/erdbClient';
+import { fetchErdbCatalog, fetchErItemLocations } from './services/erdbClient';
 import {
   AmmoItem,
   AppSettings,
@@ -15,6 +16,7 @@ import {
   CalcCorrectGraphRow,
   CharacterProfile,
   EquipmentSlots,
+  ErItemLocationsData,
   MenuTab,
   ProgressionMilestone,
   ProgressionPlan,
@@ -57,6 +59,7 @@ function downloadJsonFile(filename: string, content: string) {
 const MENU_TABS: Array<{ id: MenuTab; label: string }> = [
   { id: 'status', label: 'Status' },
   { id: 'equipment', label: 'Equipment' },
+  { id: 'map', label: 'Map' },
   { id: 'levelup', label: 'Level Up' },
   { id: 'overview', label: 'Build Overview' },
   { id: 'builds', label: 'Saved Builds' },
@@ -108,6 +111,12 @@ export default function App() {
   const [erdbRepo, setErdbRepo] = useState('https://github.com/EldenRingDatabase/erdb');
   const [erdbVersion, setErdbVersion] = useState('1.10.0');
 
+  // Map locations state
+  const [locationsData, setLocationsData] = useState<ErItemLocationsData | null>(null);
+  const [locationsLoading, setLocationsLoading] = useState(true);
+  const [locationsError, setLocationsError] = useState<string | null>(null);
+  const [focusedMapItemKey, setFocusedMapItemKey] = useState<string | null>(null);
+
   const activeCharacter = useMemo(
     () =>
       workspace.characters.find((c) => c.id === workspace.activeCharacterId) ||
@@ -143,6 +152,16 @@ export default function App() {
 
   useEffect(() => {
     loadErdbData(false);
+    setLocationsLoading(true);
+    fetchErItemLocations()
+      .then((data) => {
+        setLocationsData(data);
+        setLocationsError(null);
+      })
+      .catch((err) => {
+        setLocationsError(err instanceof Error ? err.message : 'Unable to load map coordinates.');
+      })
+      .finally(() => setLocationsLoading(false));
   }, [loadErdbData]);
 
   const showToast = useCallback((msg: string) => {
@@ -359,6 +378,19 @@ export default function App() {
       notes: updates.notes,
       tags: updates.tags,
     }));
+  };
+
+  const handleToggleAcquiredItem = (itemKey: string) => {
+    updateActiveCharacter((char) => {
+      const existing = char.acquiredItemKeys || [];
+      const next = existing.includes(itemKey)
+        ? existing.filter((k) => k !== itemKey)
+        : [...existing, itemKey];
+      return {
+        ...char,
+        acquiredItemKeys: next,
+      };
+    });
   };
 
   const handleUpdateSettings = (nextSettings: AppSettings) => {
@@ -606,7 +638,30 @@ export default function App() {
                   })
                 }
                 onUpdateEquipmentSlots={handleUpdateEquipmentSlots}
+                onLocateItem={(itemKey) => {
+                  setFocusedMapItemKey(itemKey);
+                  setActiveTab('map');
+                }}
                 loadingErdb={erdbLoading}
+              />
+            )}
+
+            {activeTab === 'map' && activeCharacter && (
+              <WorldMapView
+                character={activeCharacter}
+                weapons={weapons}
+                armor={armor}
+                talismans={talismans}
+                ammo={ammo}
+                spells={spells}
+                tools={tools}
+                locationsData={locationsData}
+                locationsLoading={locationsLoading}
+                locationsError={locationsError}
+                focusedItemKey={focusedMapItemKey}
+                onClearFocusedItem={() => setFocusedMapItemKey(null)}
+                onToggleAcquiredItem={handleToggleAcquiredItem}
+                onOpenEquipment={() => setActiveTab('equipment')}
               />
             )}
 
