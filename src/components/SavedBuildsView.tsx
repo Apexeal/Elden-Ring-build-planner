@@ -83,6 +83,8 @@ export const SavedBuildsView: React.FC<SavedBuildsViewProps> = ({
   onOpenStatus,
 }) => {
   const [search, setSearch] = useState('');
+  const [classFilter, setClassFilter] = useState<'all' | StartingClassId>('all');
+  const [levelFilter, setLevelFilter] = useState<'all' | 'low' | 'mid' | 'meta' | 'high'>('all');
   const [editingId, setEditingId] = useState<string | null>(null);
   const [renameDraft, setRenameDraft] = useState('');
   const [confirmDeleteId, setConfirmDeleteId] = useState<string | null>(null);
@@ -106,6 +108,14 @@ export const SavedBuildsView: React.FC<SavedBuildsViewProps> = ({
   const selectedOrigin = getStartingClass(newClassId);
 
   const filtered = characters.filter((c) => {
+    if (classFilter !== 'all' && c.startingClassId !== classFilter) return false;
+    if (levelFilter !== 'all') {
+      const lv = calculateLevelFromAttributes(c.currentAttributes);
+      if (levelFilter === 'low' && lv > 60) return false;
+      if (levelFilter === 'mid' && (lv < 61 || lv > 125)) return false;
+      if (levelFilter === 'meta' && (lv < 126 || lv > 150)) return false;
+      if (levelFilter === 'high' && lv < 151) return false;
+    }
     const q = search.trim().toLowerCase();
     if (!q) return true;
     const cls = getStartingClass(c.startingClassId);
@@ -194,6 +204,33 @@ export const SavedBuildsView: React.FC<SavedBuildsViewProps> = ({
             placeholder="Filter builds..."
             className="px-3 py-1.5 bg-[#111315] border border-[#665D4B] text-xs text-[#DDD9CC] placeholder:text-[#81745A] focus:outline-none focus:border-[#B49A62]"
           />
+          <select
+            value={classFilter}
+            onChange={(e) => setClassFilter(e.target.value as 'all' | StartingClassId)}
+            aria-label="Filter builds by origin class"
+            className="px-2.5 py-1.5 bg-[#111315] border border-[#665D4B] text-xs text-[#DDD9CC] focus:outline-none focus:border-[#B49A62]"
+          >
+            <option value="all">All Origins</option>
+            {STARTING_CLASSES.map((cls) => (
+              <option key={cls.id} value={cls.id}>
+                {cls.name}
+              </option>
+            ))}
+          </select>
+          <select
+            value={levelFilter}
+            onChange={(e) =>
+              setLevelFilter(e.target.value as 'all' | 'low' | 'mid' | 'meta' | 'high')
+            }
+            aria-label="Filter builds by level bracket"
+            className="px-2.5 py-1.5 bg-[#111315] border border-[#665D4B] text-xs text-[#DDD9CC] focus:outline-none focus:border-[#B49A62]"
+          >
+            <option value="all">All Levels</option>
+            <option value="low">RL 1–60</option>
+            <option value="mid">RL 61–125</option>
+            <option value="meta">RL 126–150</option>
+            <option value="high">RL 151+</option>
+          </select>
           <button
             type="button"
             onClick={() => setShowCreateForm((v) => !v)}

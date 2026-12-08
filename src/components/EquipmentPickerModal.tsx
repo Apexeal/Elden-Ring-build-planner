@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { Check, Search, X } from 'lucide-react';
+import { Check, Search, SlidersHorizontal, X } from 'lucide-react';
 import { getScalingGrade } from '../data/startingClasses';
 import {
   AmmoItem,
@@ -10,6 +10,26 @@ import {
   TalismanItem,
   WeaponItem,
 } from '../types/character';
+import {
+  DamageElementFilter,
+  MinScalingGradeFilter,
+  REQ_STAT_KEYS,
+  REQ_STAT_LABELS,
+  ReqStatKey,
+  ScalingStatFilter,
+  SpellPropertyFilter,
+  SpellSlotFilter,
+  StatRequirementFilters,
+  WeaponUpgradeFilter,
+  hasAnyStatRequirementFilter,
+  matchesAmmoFilters,
+  matchesArmorFilters,
+  matchesQuickItemFilters,
+  matchesSpellFilters,
+  matchesTalismanFilters,
+  matchesWeaponFilters,
+  parseOptionalFilterNum,
+} from '../utils/itemFilters';
 import { getSpellRequirementStatus, getWeaponRequirementStatus } from '../utils/validation';
 import { ItemSilhouetteIcon, SlotIconKind } from './ItemSilhouetteIcon';
 
@@ -43,7 +63,20 @@ interface EquipmentPickerModalProps {
   onClose: () => void;
 }
 
-type SortOption = 'default' | 'name' | 'weight' | 'power';
+type SortOption = 'default' | 'name' | 'weight' | 'power' | 'poise' | 'fp';
+
+interface StatTextBound {
+  min: string;
+  max: string;
+}
+
+const EMPTY_STAT_TEXT: Record<ReqStatKey, StatTextBound> = {
+  strength: { min: '', max: '' },
+  dexterity: { min: '', max: '' },
+  intelligence: { min: '', max: '' },
+  faith: { min: '', max: '' },
+  arcane: { min: '', max: '' },
+};
 
 export const EquipmentPickerModal: React.FC<EquipmentPickerModalProps> = ({
   target,
@@ -66,6 +99,25 @@ export const EquipmentPickerModal: React.FC<EquipmentPickerModalProps> = ({
   const [onlyEquippable, setOnlyEquippable] = useState(false);
   const [sortBy, setSortBy] = useState<SortOption>('default');
   const [highlightedId, setHighlightedId] = useState<number | null>(currentEquippedId);
+  const [showFilters, setShowFilters] = useState(false);
+
+  // Advanced filter states
+  const [statBoundsText, setStatBoundsText] = useState<Record<ReqStatKey, StatTextBound>>(
+    () => ({ ...EMPTY_STAT_TEXT })
+  );
+  const [requireNonZeroStats, setRequireNonZeroStats] = useState(false);
+  const [damageElement, setDamageElement] = useState<DamageElementFilter>('all');
+  const [scalingStat, setScalingStat] = useState<ScalingStatFilter>('all');
+  const [minScalingGrade, setMinScalingGrade] = useState<MinScalingGradeFilter>('any');
+  const [upgradeFilter, setUpgradeFilter] = useState<WeaponUpgradeFilter>('all');
+  const [maxWeightText, setMaxWeightText] = useState('');
+  const [minPoiseText, setMinPoiseText] = useState('');
+  const [minPhysNegText, setMinPhysNegText] = useState('');
+  const [maxFpText, setMaxFpText] = useState('');
+  const [spellSlotsFilter, setSpellSlotsFilter] = useState<SpellSlotFilter>('all');
+  const [spellPropertyFilter, setSpellPropertyFilter] = useState<SpellPropertyFilter>('all');
+  const [hideConflictingTalismans, setHideConflictingTalismans] = useState(false);
+  const [reusableQuickOnly, setReusableQuickOnly] = useState(false);
 
   useEffect(() => {
     const handleKey = (e: KeyboardEvent) => {
@@ -124,6 +176,132 @@ export const EquipmentPickerModal: React.FC<EquipmentPickerModalProps> = ({
     return ['All', ...Array.from(set).sort((a, b) => a.localeCompare(b))];
   }, [rawPool]);
 
+  const parsedStatBounds = useMemo<StatRequirementFilters>(() => {
+    const out: StatRequirementFilters = {};
+    for (const k of REQ_STAT_KEYS) {
+      const min = parseOptionalFilterNum(statBoundsText[k].min);
+      const max = parseOptionalFilterNum(statBoundsText[k].max);
+      if (min !== undefined || max !== undefined) {
+        out[k] = { min, max };
+      }
+    }
+    return out;
+  }, [statBoundsText]);
+
+  const parsedMaxWeight = parseOptionalFilterNum(maxWeightText);
+  const parsedMinPoise = parseOptionalFilterNum(minPoiseText);
+  const parsedMinPhysNeg = parseOptionalFilterNum(minPhysNegText);
+  const parsedMaxFp = parseOptionalFilterNum(maxFpText);
+
+  const isWeaponSlot = target.group === 'rightHand' || target.group === 'leftHand';
+  const isArmorSlot =
+    target.group === 'head' ||
+    target.group === 'chest' ||
+    target.group === 'arms' ||
+    target.group === 'legs';
+  const isSpellSlot = target.group === 'spells';
+  const isTalismanSlot = target.group === 'talismans';
+  const isAmmoSlot = target.group === 'arrows' || target.group === 'bolts';
+  const isQuickSlot = target.group === 'quickItems';
+
+  const activeAdvancedCount = useMemo(() => {
+    let count = 0;
+    if (isWeaponSlot || isSpellSlot) {
+      for (const k of REQ_STAT_KEYS) {
+        if (parsedStatBounds[k]) count++;
+      }
+    }
+    if (isWeaponSlot) {
+      if (damageElement !== 'all') count++;
+      if (scalingStat !== 'all' || minScalingGrade !== 'any') count++;
+      if (upgradeFilter !== 'all') count++;
+      if (parsedMaxWeight !== undefined) count++;
+    } else if (isSpellSlot) {
+      if (parsedMaxFp !== undefined) count++;
+      if (spellSlotsFilter !== 'all') count++;
+      if (spellPropertyFilter !== 'all') count++;
+    } else if (isArmorSlot) {
+      if (parsedMaxWeight !== undefined) count++;
+      if (parsedMinPoise !== undefined) count++;
+      if (parsedMinPhysNeg !== undefined) count++;
+    } else if (isTalismanSlot) {
+      if (parsedMaxWeight !== undefined) count++;
+      if (hideConflictingTalismans) count++;
+    } else if (isAmmoSlot) {
+      if (damageElement !== 'all') count++;
+    } else if (isQuickSlot) {
+      if (parsedMaxFp !== undefined) count++;
+      if (reusableQuickOnly) count++;
+    }
+    return count;
+  }, [
+    isWeaponSlot,
+    isSpellSlot,
+    isArmorSlot,
+    isTalismanSlot,
+    isAmmoSlot,
+    isQuickSlot,
+    parsedStatBounds,
+    damageElement,
+    scalingStat,
+    minScalingGrade,
+    upgradeFilter,
+    parsedMaxWeight,
+    parsedMaxFp,
+    spellSlotsFilter,
+    spellPropertyFilter,
+    parsedMinPoise,
+    parsedMinPhysNeg,
+    hideConflictingTalismans,
+    reusableQuickOnly,
+  ]);
+
+  const resetAllFilters = () => {
+    setSearch('');
+    setSubCategory('All');
+    setOnlyEquippable(false);
+    setSortBy('default');
+    setStatBoundsText({ ...EMPTY_STAT_TEXT });
+    setRequireNonZeroStats(false);
+    setDamageElement('all');
+    setScalingStat('all');
+    setMinScalingGrade('any');
+    setUpgradeFilter('all');
+    setMaxWeightText('');
+    setMinPoiseText('');
+    setMinPhysNegText('');
+    setMaxFpText('');
+    setSpellSlotsFilter('all');
+    setSpellPropertyFilter('all');
+    setHideConflictingTalismans(false);
+    setReusableQuickOnly(false);
+  };
+
+  const applyMyStatsAsMax = () => {
+    const next: Record<ReqStatKey, StatTextBound> = { ...EMPTY_STAT_TEXT };
+    if (isWeaponSlot) {
+      const effectiveStr = twoHandingStrength
+        ? Math.floor(attributes.strength * 1.5)
+        : attributes.strength;
+      next.strength = { min: statBoundsText.strength.min, max: String(effectiveStr) };
+      next.dexterity = { min: statBoundsText.dexterity.min, max: String(attributes.dexterity) };
+      next.intelligence = {
+        min: statBoundsText.intelligence.min,
+        max: String(attributes.intelligence),
+      };
+      next.faith = { min: statBoundsText.faith.min, max: String(attributes.faith) };
+      next.arcane = { min: statBoundsText.arcane.min, max: String(attributes.arcane) };
+    } else if (isSpellSlot) {
+      next.intelligence = {
+        min: statBoundsText.intelligence.min,
+        max: String(attributes.intelligence),
+      };
+      next.faith = { min: statBoundsText.faith.min, max: String(attributes.faith) };
+      next.arcane = { min: statBoundsText.arcane.min, max: String(attributes.arcane) };
+    }
+    setStatBoundsText(next);
+  };
+
   const filteredPool = useMemo(() => {
     const q = search.trim().toLowerCase();
     const list = rawPool.filter((entry) => {
@@ -143,6 +321,67 @@ export const EquipmentPickerModal: React.FC<EquipmentPickerModalProps> = ({
           if (!getSpellRequirementStatus(entry.item, attributes).met) return false;
         }
       }
+
+      if (entry.type === 'weapon') {
+        if (
+          !matchesWeaponFilters(entry.item, {
+            statBounds: parsedStatBounds,
+            requireNonZeroOnBounded: requireNonZeroStats,
+            damageElement,
+            scalingStat,
+            minScalingGrade,
+            upgradeFilter,
+            maxWeight: parsedMaxWeight,
+          })
+        ) {
+          return false;
+        }
+      } else if (entry.type === 'spell') {
+        if (
+          !matchesSpellFilters(entry.item, {
+            statBounds: parsedStatBounds,
+            requireNonZeroOnBounded: requireNonZeroStats,
+            maxFpCost: parsedMaxFp,
+            slotsFilter: spellSlotsFilter,
+            propertyFilter: spellPropertyFilter,
+          })
+        ) {
+          return false;
+        }
+      } else if (entry.type === 'armor') {
+        if (
+          !matchesArmorFilters(entry.item, {
+            maxWeight: parsedMaxWeight,
+            minPoise: parsedMinPoise,
+            minPhysicalNegation: parsedMinPhysNeg,
+          })
+        ) {
+          return false;
+        }
+      } else if (entry.type === 'talisman') {
+        if (
+          !matchesTalismanFilters(entry.item, {
+            maxWeight: parsedMaxWeight,
+            hideConflicting: hideConflictingTalismans,
+            currentEquippedId,
+            equippedConflictGroups: equippedTalismanConflictGroups,
+          })
+        ) {
+          return false;
+        }
+      } else if (entry.type === 'ammo') {
+        if (!matchesAmmoFilters(entry.item, damageElement)) return false;
+      } else if (entry.type === 'quickItem') {
+        if (
+          !matchesQuickItemFilters(entry.item, {
+            maxFpCost: parsedMaxFp,
+            reusableOnly: reusableQuickOnly,
+          })
+        ) {
+          return false;
+        }
+      }
+
       return true;
     });
 
@@ -153,6 +392,18 @@ export const EquipmentPickerModal: React.FC<EquipmentPickerModalProps> = ({
         const wa = 'weight' in a.item ? a.item.weight : 0;
         const wb = 'weight' in b.item ? b.item.weight : 0;
         return wa - wb;
+      });
+    } else if (sortBy === 'poise') {
+      list.sort((a, b) => {
+        const pa = a.type === 'armor' ? a.item.resistances.poise : 0;
+        const pb = b.type === 'armor' ? b.item.resistances.poise : 0;
+        return pb - pa;
+      });
+    } else if (sortBy === 'fp') {
+      list.sort((a, b) => {
+        const fa = 'fpCost' in a.item ? a.item.fpCost : 0;
+        const fb = 'fpCost' in b.item ? b.item.fpCost : 0;
+        return fa - fb;
       });
     } else if (sortBy === 'power') {
       list.sort((a, b) => {
@@ -176,7 +427,31 @@ export const EquipmentPickerModal: React.FC<EquipmentPickerModalProps> = ({
       });
     }
     return list;
-  }, [rawPool, search, subCategory, onlyEquippable, sortBy, attributes, twoHandingStrength]);
+  }, [
+    rawPool,
+    search,
+    subCategory,
+    onlyEquippable,
+    sortBy,
+    attributes,
+    twoHandingStrength,
+    parsedStatBounds,
+    requireNonZeroStats,
+    damageElement,
+    scalingStat,
+    minScalingGrade,
+    upgradeFilter,
+    parsedMaxWeight,
+    parsedMaxFp,
+    spellSlotsFilter,
+    spellPropertyFilter,
+    parsedMinPoise,
+    parsedMinPhysNeg,
+    hideConflictingTalismans,
+    currentEquippedId,
+    equippedTalismanConflictGroups,
+    reusableQuickOnly,
+  ]);
 
   const activeEntry =
     filteredPool.find((e) => e.item.id === highlightedId) ||
@@ -245,69 +520,444 @@ export const EquipmentPickerModal: React.FC<EquipmentPickerModalProps> = ({
         </div>
 
         {/* Filter Bar */}
-        <div className="px-5 py-2.5 border-b er-divider bg-[#202326] flex flex-wrap items-center gap-3">
-          <div className="relative flex-1 min-w-[200px]">
-            <Search className="w-3.5 h-3.5 text-[#969A98] absolute left-3 top-1/2 -translate-y-1/2" />
-            <input
-              type="search"
-              autoFocus
-              value={search}
-              onChange={(e) => setSearch(e.target.value)}
-              placeholder={`Search ${rawPool.length} items...`}
-              className="w-full pl-8 pr-3 py-1.5 bg-[#111315] border border-[#665D4B] text-xs sm:text-sm text-[#DDD9CC] placeholder-[#81745A] focus:outline-none focus:border-[#B49A62]"
-            />
-          </div>
+        <div className="px-5 py-2.5 border-b er-divider bg-[#202326] space-y-2.5">
+          <div className="flex flex-wrap items-center gap-2.5">
+            <div className="relative flex-1 min-w-[200px]">
+              <Search className="w-3.5 h-3.5 text-[#969A98] absolute left-3 top-1/2 -translate-y-1/2" />
+              <input
+                type="search"
+                autoFocus
+                value={search}
+                onChange={(e) => setSearch(e.target.value)}
+                placeholder={`Search ${rawPool.length} items...`}
+                className="w-full pl-8 pr-3 py-1.5 bg-[#111315] border border-[#665D4B] text-xs sm:text-sm text-[#DDD9CC] placeholder-[#81745A] focus:outline-none focus:border-[#B49A62]"
+              />
+            </div>
 
-          {categories.length > 2 && (
+            {categories.length > 2 && (
+              <select
+                value={subCategory}
+                onChange={(e) => setSubCategory(e.target.value)}
+                aria-label="Filter by subcategory"
+                className="px-2.5 py-1.5 bg-[#111315] border border-[#665D4B] text-xs text-[#DDD9CC] focus:outline-none focus:border-[#B49A62]"
+              >
+                {categories.map((cat) => (
+                  <option key={cat} value={cat}>
+                    {cat}
+                  </option>
+                ))}
+              </select>
+            )}
+
             <select
-              value={subCategory}
-              onChange={(e) => setSubCategory(e.target.value)}
-              aria-label="Filter by subcategory"
+              value={sortBy}
+              onChange={(e) => setSortBy(e.target.value as SortOption)}
+              aria-label="Sort items"
               className="px-2.5 py-1.5 bg-[#111315] border border-[#665D4B] text-xs text-[#DDD9CC] focus:outline-none focus:border-[#B49A62]"
             >
-              {categories.map((cat) => (
-                <option key={cat} value={cat}>
-                  {cat}
-                </option>
-              ))}
+              <option value="default">Sort: Default</option>
+              <option value="name">Sort: Name</option>
+              {(isWeaponSlot || isArmorSlot || isTalismanSlot) && (
+                <option value="weight">Sort: Weight</option>
+              )}
+              {isArmorSlot && <option value="poise">Sort: Poise</option>}
+              {(isSpellSlot || isQuickSlot) && <option value="fp">Sort: Lowest FP</option>}
+              <option value="power">Sort: Stats / Power</option>
             </select>
-          )}
 
-          <select
-            value={sortBy}
-            onChange={(e) => setSortBy(e.target.value as SortOption)}
-            aria-label="Sort items"
-            className="px-2.5 py-1.5 bg-[#111315] border border-[#665D4B] text-xs text-[#DDD9CC] focus:outline-none focus:border-[#B49A62]"
-          >
-            <option value="default">Sort: Default</option>
-            <option value="name">Sort: Name</option>
-            {(target.group === 'rightHand' ||
-              target.group === 'leftHand' ||
-              target.group === 'head' ||
-              target.group === 'chest' ||
-              target.group === 'arms' ||
-              target.group === 'legs' ||
-              target.group === 'talismans') && <option value="weight">Sort: Weight</option>}
-            <option value="power">Sort: Stats / Power</option>
-          </select>
+            {(isWeaponSlot || isSpellSlot) && (
+              <label className="inline-flex items-center gap-1.5 text-xs text-[#969A98] hover:text-[#DDD9CC] cursor-pointer select-none">
+                <input
+                  type="checkbox"
+                  checked={onlyEquippable}
+                  onChange={(e) => setOnlyEquippable(e.target.checked)}
+                  className="accent-[#B49A62] w-3.5 h-3.5 cursor-pointer"
+                />
+                <span>Usable Only</span>
+              </label>
+            )}
 
-          {(target.group === 'rightHand' ||
-            target.group === 'leftHand' ||
-            target.group === 'spells') && (
-            <label className="inline-flex items-center gap-1.5 text-xs text-[#969A98] hover:text-[#DDD9CC] cursor-pointer select-none">
-              <input
-                type="checkbox"
-                checked={onlyEquippable}
-                onChange={(e) => setOnlyEquippable(e.target.checked)}
-                className="accent-[#B49A62] w-3.5 h-3.5 cursor-pointer"
-              />
-              <span>Usable Only</span>
-            </label>
-          )}
+            <button
+              type="button"
+              onClick={() => setShowFilters((v) => !v)}
+              aria-expanded={showFilters}
+              className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 border text-xs transition-colors cursor-pointer ${
+                showFilters || activeAdvancedCount > 0
+                  ? 'border-[#B49A62] bg-[#34383A] text-[#B49A62]'
+                  : 'border-[#665D4B] bg-[#111315] text-[#DDD9CC] hover:border-[#B49A62]'
+              }`}
+            >
+              <SlidersHorizontal className="w-3.5 h-3.5" />
+              <span>
+                Filters{activeAdvancedCount > 0 ? ` (${activeAdvancedCount})` : ''}
+              </span>
+            </button>
 
-          <div className="font-mono-num text-xs text-[#969A98] ml-auto">
-            {filteredPool.length} shown
+            <div className="flex items-center gap-2 ml-auto">
+              {(activeAdvancedCount > 0 || search || subCategory !== 'All' || onlyEquippable) && (
+                <button
+                  type="button"
+                  onClick={resetAllFilters}
+                  className="text-[11px] text-[#B49A62] hover:underline cursor-pointer"
+                >
+                  Clear
+                </button>
+              )}
+              <span className="font-mono-num text-xs text-[#969A98]">
+                {filteredPool.length} shown
+              </span>
+            </div>
           </div>
+
+          {/* Expandable Context-Aware Attribute & Stat Filter Panel */}
+          {showFilters && (
+            <div className="border border-[#665D4B]/70 bg-[#111315] p-3 space-y-3 text-xs">
+              {(isWeaponSlot || isSpellSlot) && (
+                <div className="space-y-2">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <span className="text-[11px] uppercase tracking-wider text-[#B49A62]">
+                      Attribute Requirements (Min / Max)
+                    </span>
+                    <div className="flex flex-wrap items-center gap-3">
+                      <label className="inline-flex items-center gap-1.5 text-[11px] text-[#969A98] hover:text-[#DDD9CC] cursor-pointer select-none">
+                        <input
+                          type="checkbox"
+                          checked={requireNonZeroStats}
+                          onChange={(e) => setRequireNonZeroStats(e.target.checked)}
+                          className="accent-[#B49A62] w-3 h-3 cursor-pointer"
+                        />
+                        <span>Exclude 0-req for capped stats</span>
+                      </label>
+                      <button
+                        type="button"
+                        onClick={applyMyStatsAsMax}
+                        className="px-2 py-0.5 border border-[#665D4B] bg-[#202326] text-[11px] text-[#DDD9CC] hover:border-[#B49A62] hover:text-[#B49A62] cursor-pointer"
+                      >
+                        Cap Max to My Stats
+                      </button>
+                      {hasAnyStatRequirementFilter(parsedStatBounds) && (
+                        <button
+                          type="button"
+                          onClick={() => setStatBoundsText({ ...EMPTY_STAT_TEXT })}
+                          className="text-[11px] text-[#969A98] hover:text-[#B49A62] cursor-pointer"
+                        >
+                          Clear Stats
+                        </button>
+                      )}
+                    </div>
+                  </div>
+
+                  <div
+                    className={`grid gap-2 ${
+                      isWeaponSlot
+                        ? 'grid-cols-2 sm:grid-cols-5'
+                        : 'grid-cols-1 sm:grid-cols-3'
+                    }`}
+                  >
+                    {(isWeaponSlot
+                      ? REQ_STAT_KEYS
+                      : (['intelligence', 'faith', 'arcane'] as ReqStatKey[])
+                    ).map((statKey) => (
+                      <div
+                        key={statKey}
+                        className="border border-[#665D4B]/60 bg-[#202326]/70 px-2 py-1.5 space-y-1"
+                      >
+                        <div className="flex items-center justify-between text-[11px]">
+                          <span className="text-[#DDD9CC] font-medium">
+                            {REQ_STAT_LABELS[statKey].short} Req
+                          </span>
+                          <span className="text-[#81745A] font-mono-num">
+                            You:{' '}
+                            {statKey === 'strength' && isWeaponSlot && twoHandingStrength
+                              ? Math.floor(attributes.strength * 1.5)
+                              : attributes[statKey]}
+                          </span>
+                        </div>
+                        <div className="flex items-center gap-1">
+                          <input
+                            type="number"
+                            min={0}
+                            max={99}
+                            value={statBoundsText[statKey].min}
+                            onChange={(e) =>
+                              setStatBoundsText((prev) => ({
+                                ...prev,
+                                [statKey]: { ...prev[statKey], min: e.target.value },
+                              }))
+                            }
+                            placeholder="Min"
+                            aria-label={`${REQ_STAT_LABELS[statKey].label} minimum requirement`}
+                            className="w-1/2 px-1.5 py-1 bg-[#111315] border border-[#665D4B]/80 font-mono-num text-[11px] text-[#DDD9CC] placeholder-[#81745A] focus:outline-none focus:border-[#B49A62]"
+                          />
+                          <span className="text-[#81745A]">–</span>
+                          <input
+                            type="number"
+                            min={0}
+                            max={99}
+                            value={statBoundsText[statKey].max}
+                            onChange={(e) =>
+                              setStatBoundsText((prev) => ({
+                                ...prev,
+                                [statKey]: { ...prev[statKey], max: e.target.value },
+                              }))
+                            }
+                            placeholder="<= Max"
+                            aria-label={`${REQ_STAT_LABELS[statKey].label} maximum requirement`}
+                            className="w-1/2 px-1.5 py-1 bg-[#111315] border border-[#665D4B]/80 font-mono-num text-[11px] text-[#DDD9CC] placeholder-[#81745A] focus:outline-none focus:border-[#B49A62]"
+                          />
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
+
+              {/* Weapon Secondary Filters */}
+              {isWeaponSlot && (
+                <div className="grid grid-cols-2 sm:grid-cols-5 gap-2 pt-2 border-t er-divider">
+                  <label className="space-y-1">
+                    <span className="block text-[11px] text-[#969A98]">Damage Type</span>
+                    <select
+                      value={damageElement}
+                      onChange={(e) => setDamageElement(e.target.value as DamageElementFilter)}
+                      className="w-full px-2 py-1 bg-[#202326] border border-[#665D4B] text-xs text-[#DDD9CC] focus:outline-none focus:border-[#B49A62]"
+                    >
+                      <option value="all">All Types</option>
+                      <option value="physical">Physical</option>
+                      <option value="magic">Magic</option>
+                      <option value="fire">Fire</option>
+                      <option value="lightning">Lightning</option>
+                      <option value="holy">Holy</option>
+                    </select>
+                  </label>
+
+                  <label className="space-y-1">
+                    <span className="block text-[11px] text-[#969A98]">Scales With</span>
+                    <select
+                      value={scalingStat}
+                      onChange={(e) => setScalingStat(e.target.value as ScalingStatFilter)}
+                      className="w-full px-2 py-1 bg-[#202326] border border-[#665D4B] text-xs text-[#DDD9CC] focus:outline-none focus:border-[#B49A62]"
+                    >
+                      <option value="all">Any Stat</option>
+                      <option value="strength">Strength</option>
+                      <option value="dexterity">Dexterity</option>
+                      <option value="intelligence">Intelligence</option>
+                      <option value="faith">Faith</option>
+                      <option value="arcane">Arcane</option>
+                    </select>
+                  </label>
+
+                  <label className="space-y-1">
+                    <span className="block text-[11px] text-[#969A98]">Min Scaling</span>
+                    <select
+                      value={minScalingGrade}
+                      onChange={(e) => setMinScalingGrade(e.target.value as MinScalingGradeFilter)}
+                      className="w-full px-2 py-1 bg-[#202326] border border-[#665D4B] text-xs text-[#DDD9CC] focus:outline-none focus:border-[#B49A62]"
+                    >
+                      <option value="any">Any (&gt; 0)</option>
+                      <option value="E">E or better</option>
+                      <option value="D">D or better</option>
+                      <option value="C">C or better</option>
+                      <option value="B">B or better</option>
+                      <option value="A">A or better</option>
+                      <option value="S">S only</option>
+                    </select>
+                  </label>
+
+                  <label className="space-y-1">
+                    <span className="block text-[11px] text-[#969A98]">Upgrade / Ash</span>
+                    <select
+                      value={upgradeFilter}
+                      onChange={(e) => setUpgradeFilter(e.target.value as WeaponUpgradeFilter)}
+                      className="w-full px-2 py-1 bg-[#202326] border border-[#665D4B] text-xs text-[#DDD9CC] focus:outline-none focus:border-[#B49A62]"
+                    >
+                      <option value="all">All Armaments</option>
+                      <option value="infusable">Ash of War Infusable</option>
+                      <option value="smithing">Smithing Stone</option>
+                      <option value="somber">Somber Smithing</option>
+                    </select>
+                  </label>
+
+                  <label className="space-y-1">
+                    <span className="block text-[11px] text-[#969A98]">Max Weight &lt;=</span>
+                    <input
+                      type="number"
+                      min={0}
+                      step={0.5}
+                      value={maxWeightText}
+                      onChange={(e) => setMaxWeightText(e.target.value)}
+                      placeholder="Any"
+                      className="w-full px-2 py-1 bg-[#202326] border border-[#665D4B] font-mono-num text-xs text-[#DDD9CC] placeholder-[#81745A] focus:outline-none focus:border-[#B49A62]"
+                    />
+                  </label>
+                </div>
+              )}
+
+              {/* Spell Secondary Filters */}
+              {isSpellSlot && (
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 pt-2 border-t er-divider">
+                  <label className="space-y-1">
+                    <span className="block text-[11px] text-[#969A98]">Max FP Cost &lt;=</span>
+                    <input
+                      type="number"
+                      min={0}
+                      value={maxFpText}
+                      onChange={(e) => setMaxFpText(e.target.value)}
+                      placeholder="Any FP"
+                      className="w-full px-2 py-1 bg-[#202326] border border-[#665D4B] font-mono-num text-xs text-[#DDD9CC] placeholder-[#81745A] focus:outline-none focus:border-[#B49A62]"
+                    />
+                  </label>
+
+                  <label className="space-y-1">
+                    <span className="block text-[11px] text-[#969A98]">Memory Slots</span>
+                    <select
+                      value={spellSlotsFilter}
+                      onChange={(e) => setSpellSlotsFilter(e.target.value as SpellSlotFilter)}
+                      className="w-full px-2 py-1 bg-[#202326] border border-[#665D4B] text-xs text-[#DDD9CC] focus:outline-none focus:border-[#B49A62]"
+                    >
+                      <option value="all">Any Slots</option>
+                      <option value="1">1 Slot Only</option>
+                      <option value="le2">2 Slots or Less</option>
+                      <option value="ge2">2+ Slots</option>
+                    </select>
+                  </label>
+
+                  <label className="space-y-1">
+                    <span className="block text-[11px] text-[#969A98]">Spell Property</span>
+                    <select
+                      value={spellPropertyFilter}
+                      onChange={(e) =>
+                        setSpellPropertyFilter(e.target.value as SpellPropertyFilter)
+                      }
+                      className="w-full px-2 py-1 bg-[#202326] border border-[#665D4B] text-xs text-[#DDD9CC] focus:outline-none focus:border-[#B49A62]"
+                    >
+                      <option value="all">All Spells</option>
+                      <option value="charge">Chargeable</option>
+                      <option value="weaponBuff">Weapon Buff</option>
+                      <option value="horseback">Horseback Castable</option>
+                    </select>
+                  </label>
+                </div>
+              )}
+
+              {/* Armor Filters */}
+              {isArmorSlot && (
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                  <label className="space-y-1">
+                    <span className="block text-[11px] text-[#969A98]">Max Weight &lt;=</span>
+                    <input
+                      type="number"
+                      min={0}
+                      step={0.5}
+                      value={maxWeightText}
+                      onChange={(e) => setMaxWeightText(e.target.value)}
+                      placeholder="Any"
+                      className="w-full px-2 py-1 bg-[#202326] border border-[#665D4B] font-mono-num text-xs text-[#DDD9CC] placeholder-[#81745A] focus:outline-none focus:border-[#B49A62]"
+                    />
+                  </label>
+                  <label className="space-y-1">
+                    <span className="block text-[11px] text-[#969A98]">Min Poise &gt;=</span>
+                    <input
+                      type="number"
+                      min={0}
+                      value={minPoiseText}
+                      onChange={(e) => setMinPoiseText(e.target.value)}
+                      placeholder="Any"
+                      className="w-full px-2 py-1 bg-[#202326] border border-[#665D4B] font-mono-num text-xs text-[#DDD9CC] placeholder-[#81745A] focus:outline-none focus:border-[#B49A62]"
+                    />
+                  </label>
+                  <label className="space-y-1">
+                    <span className="block text-[11px] text-[#969A98]">
+                      Min Physical Negation &gt;=
+                    </span>
+                    <input
+                      type="number"
+                      min={0}
+                      step={0.5}
+                      value={minPhysNegText}
+                      onChange={(e) => setMinPhysNegText(e.target.value)}
+                      placeholder="Any"
+                      className="w-full px-2 py-1 bg-[#202326] border border-[#665D4B] font-mono-num text-xs text-[#DDD9CC] placeholder-[#81745A] focus:outline-none focus:border-[#B49A62]"
+                    />
+                  </label>
+                </div>
+              )}
+
+              {/* Talisman Filters */}
+              {isTalismanSlot && (
+                <div className="flex flex-wrap items-end gap-4">
+                  <label className="space-y-1 w-36">
+                    <span className="block text-[11px] text-[#969A98]">Max Weight &lt;=</span>
+                    <input
+                      type="number"
+                      min={0}
+                      step={0.1}
+                      value={maxWeightText}
+                      onChange={(e) => setMaxWeightText(e.target.value)}
+                      placeholder="Any"
+                      className="w-full px-2 py-1 bg-[#202326] border border-[#665D4B] font-mono-num text-xs text-[#DDD9CC] placeholder-[#81745A] focus:outline-none focus:border-[#B49A62]"
+                    />
+                  </label>
+                  <label className="inline-flex items-center gap-1.5 text-xs text-[#969A98] hover:text-[#DDD9CC] pb-1 cursor-pointer select-none">
+                    <input
+                      type="checkbox"
+                      checked={hideConflictingTalismans}
+                      onChange={(e) => setHideConflictingTalismans(e.target.checked)}
+                      className="accent-[#B49A62] w-3.5 h-3.5 cursor-pointer"
+                    />
+                    <span>Hide Conflicting Families</span>
+                  </label>
+                </div>
+              )}
+
+              {/* Ammo Filters */}
+              {isAmmoSlot && (
+                <div className="flex flex-wrap items-center gap-3">
+                  <label className="space-y-1 w-44">
+                    <span className="block text-[11px] text-[#969A98]">Damage Type</span>
+                    <select
+                      value={damageElement}
+                      onChange={(e) => setDamageElement(e.target.value as DamageElementFilter)}
+                      className="w-full px-2 py-1 bg-[#202326] border border-[#665D4B] text-xs text-[#DDD9CC] focus:outline-none focus:border-[#B49A62]"
+                    >
+                      <option value="all">All Types</option>
+                      <option value="physical">Physical</option>
+                      <option value="magic">Magic</option>
+                      <option value="fire">Fire</option>
+                      <option value="lightning">Lightning</option>
+                      <option value="holy">Holy</option>
+                    </select>
+                  </label>
+                </div>
+              )}
+
+              {/* Quick Item Filters */}
+              {isQuickSlot && (
+                <div className="flex flex-wrap items-end gap-4">
+                  <label className="space-y-1 w-36">
+                    <span className="block text-[11px] text-[#969A98]">Max FP Cost &lt;=</span>
+                    <input
+                      type="number"
+                      min={0}
+                      value={maxFpText}
+                      onChange={(e) => setMaxFpText(e.target.value)}
+                      placeholder="Any FP"
+                      className="w-full px-2 py-1 bg-[#202326] border border-[#665D4B] font-mono-num text-xs text-[#DDD9CC] placeholder-[#81745A] focus:outline-none focus:border-[#B49A62]"
+                    />
+                  </label>
+                  <label className="inline-flex items-center gap-1.5 text-xs text-[#969A98] hover:text-[#DDD9CC] pb-1 cursor-pointer select-none">
+                    <input
+                      type="checkbox"
+                      checked={reusableQuickOnly}
+                      onChange={(e) => setReusableQuickOnly(e.target.checked)}
+                      className="accent-[#B49A62] w-3.5 h-3.5 cursor-pointer"
+                    />
+                    <span>Reusable Only (Non-Consumable)</span>
+                  </label>
+                </div>
+              )}
+            </div>
+          )}
         </div>
 
         {/* Body: Left Item List + Right Comparison & Inspector */}

@@ -37,6 +37,11 @@ import {
   saveWorkspace,
 } from '../src/utils/persistence';
 import { ArmorItem, SpellItem, WeaponItem } from '../src/types/character';
+import {
+  matchesArmorFilters,
+  matchesSpellFilters,
+  matchesWeaponFilters,
+} from '../src/utils/itemFilters';
 
 test('Starting classes satisfy Elden Ring exact stat-to-level invariant (sum === 79 + level)', () => {
   assert.equal(STARTING_CLASSES.length, 10);
@@ -379,5 +384,153 @@ test('Equipment slot normalization and ID sync keep legacy arrays consistent', (
   assert.deepEqual(synced.equippedWeaponIds, [101, 102, 103, 201]);
   assert.deepEqual(synced.equippedSpellIds, [5001, 5002]);
 });
+
+test('Item requirement, scaling, damage, and armor filters work accurately', () => {
+  const moonveil: WeaponItem = {
+    id: 901,
+    name: 'Moonveil',
+    category: 'Katana',
+    weight: 6.5,
+    requirements: { strength: 12, dexterity: 18, intelligence: 23, faith: 0, arcane: 0 },
+    scaling: { strength: 0.25, dexterity: 0.72, intelligence: 0.95, faith: 0, arcane: 0 },
+    damage: { physical: 73, magic: 87, fire: 0, lightning: 0, holy: 0 },
+    upgradeMaterial: 'Somber Smithing Stone',
+    allowAshOfWar: false,
+    description: '',
+  };
+  const carianSword: WeaponItem = {
+    id: 902,
+    name: "Carian Knight's Sword",
+    category: 'Straight Sword',
+    weight: 4.0,
+    requirements: { strength: 10, dexterity: 10, intelligence: 18, faith: 0, arcane: 0 },
+    scaling: { strength: 0.45, dexterity: 0.45, intelligence: 0.65, faith: 0, arcane: 0 },
+    damage: { physical: 88, magic: 88, fire: 0, lightning: 0, holy: 0 },
+    upgradeMaterial: 'Somber Smithing Stone',
+    allowAshOfWar: false,
+    description: '',
+  };
+  const broadsword: WeaponItem = {
+    id: 903,
+    name: 'Broadsword',
+    category: 'Straight Sword',
+    weight: 4.0,
+    requirements: { strength: 10, dexterity: 10, intelligence: 0, faith: 0, arcane: 0 },
+    scaling: { strength: 0.52, dexterity: 0.36, intelligence: 0, faith: 0, arcane: 0 },
+    damage: { physical: 117, magic: 0, fire: 0, lightning: 0, holy: 0 },
+    upgradeMaterial: 'Smithing Stone',
+    allowAshOfWar: true,
+    description: '',
+  };
+
+  // INT <= 20 filter allows Carian Sword (18) and Broadsword (0), excludes Moonveil (23)
+  const intLe20 = [moonveil, carianSword, broadsword].filter((w) =>
+    matchesWeaponFilters(w, {
+      statBounds: { intelligence: { max: 20 } },
+      damageElement: 'all',
+      scalingStat: 'all',
+      minScalingGrade: 'any',
+      upgradeFilter: 'all',
+    })
+  );
+  assert.deepEqual(
+    intLe20.map((w) => w.name),
+    ["Carian Knight's Sword", 'Broadsword']
+  );
+
+  // Exclude 0-req with INT <= 20 leaves only Carian Knight's Sword
+  const int1To20 = [moonveil, carianSword, broadsword].filter((w) =>
+    matchesWeaponFilters(w, {
+      statBounds: { intelligence: { max: 20 } },
+      requireNonZeroOnBounded: true,
+      damageElement: 'all',
+      scalingStat: 'all',
+      minScalingGrade: 'any',
+      upgradeFilter: 'all',
+    })
+  );
+  assert.deepEqual(
+    int1To20.map((w) => w.name),
+    ["Carian Knight's Sword"]
+  );
+
+  // Scaling filter: INT B+ matches Moonveil (0.95 -> B), excludes Carian (0.65 -> C)
+  assert.equal(
+    matchesWeaponFilters(moonveil, {
+      statBounds: {},
+      damageElement: 'magic',
+      scalingStat: 'intelligence',
+      minScalingGrade: 'B',
+      upgradeFilter: 'somber',
+      maxWeight: 7,
+    }),
+    true
+  );
+  assert.equal(
+    matchesWeaponFilters(carianSword, {
+      statBounds: {},
+      damageElement: 'magic',
+      scalingStat: 'intelligence',
+      minScalingGrade: 'B',
+      upgradeFilter: 'somber',
+    }),
+    false
+  );
+
+  const scholarArmament: SpellItem = {
+    id: 950,
+    name: 'Scholar Armament',
+    category: 'Sorcery',
+    fpCost: 20,
+    fpExtra: 0,
+    spCost: 22,
+    slotsUsed: 1,
+    holdAction: 'None',
+    isWeaponBuff: true,
+    isShieldBuff: false,
+    isHorsebackCastable: true,
+    requirements: { intelligence: 12, faith: 0, arcane: 0 },
+    summary: '',
+    description: '',
+  };
+  assert.equal(
+    matchesSpellFilters(scholarArmament, {
+      statBounds: { intelligence: { max: 20 } },
+      requireNonZeroOnBounded: true,
+      maxFpCost: 20,
+      slotsFilter: '1',
+      propertyFilter: 'weaponBuff',
+    }),
+    true
+  );
+
+  const bullGoatHelm: ArmorItem = {
+    id: 980,
+    name: 'Bull-Goat Helm',
+    category: 'Head',
+    weight: 11.3,
+    absorptions: {
+      physical: 7.5,
+      strike: 6.8,
+      slash: 7.5,
+      pierce: 7.2,
+      magic: 5.0,
+      fire: 5.2,
+      lightning: 4.8,
+      holy: 5.0,
+    },
+    resistances: { immunity: 30, robustness: 40, focus: 20, vitality: 20, poise: 15 },
+    description: '',
+  };
+  assert.equal(
+    matchesArmorFilters(bullGoatHelm, { maxWeight: 12, minPoise: 15, minPhysicalNegation: 7 }),
+    true
+  );
+  assert.equal(
+    matchesArmorFilters(bullGoatHelm, { maxWeight: 10, minPoise: 15 }),
+    false
+  );
+});
+
 
 

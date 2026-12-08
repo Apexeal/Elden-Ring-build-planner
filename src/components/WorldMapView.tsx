@@ -1,5 +1,15 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { Check, Compass, Crosshair, MapPin, Minus, Plus, RotateCcw, Search } from 'lucide-react';
+import {
+  Check,
+  Compass,
+  Crosshair,
+  MapPin,
+  Minus,
+  Plus,
+  RotateCcw,
+  Search,
+  SlidersHorizontal,
+} from 'lucide-react';
 import {
   AmmoItem,
   ArmorItem,
@@ -12,9 +22,20 @@ import {
   TalismanItem,
   WeaponItem,
 } from '../types/character';
+import {
+  REQ_STAT_KEYS,
+  REQ_STAT_LABELS,
+  ReqStatKey,
+  StatRequirementFilters,
+  hasAnyStatRequirementFilter,
+  matchesStatRequirementBounds,
+  parseOptionalFilterNum,
+} from '../utils/itemFilters';
+import { getSpellRequirementStatus, getWeaponRequirementStatus } from '../utils/validation';
 import { ItemSilhouetteIcon, SlotIconKind } from './ItemSilhouetteIcon';
 
 export type CatalogItemKind = 'weapon' | 'armor' | 'talisman' | 'spell' | 'ammo' | 'tool';
+type MapTypeFilter = 'all' | 'statGear' | CatalogItemKind;
 
 interface MapItemRecord {
   itemKey: string; // e.g. "weapon:33200000"
@@ -26,6 +47,9 @@ interface MapItemRecord {
   slotLabels: string[];
   image?: string;
   locations: ItemLocationEntry[];
+  weaponItem?: WeaponItem;
+  spellItem?: SpellItem;
+  requirements?: Partial<Record<ReqStatKey, number>>;
 }
 
 interface WorldMapViewProps {
@@ -94,6 +118,22 @@ export const WorldMapView: React.FC<WorldMapViewProps> = ({
   const [listMode, setListMode] = useState<'build' | 'catalog'>('build');
   const [buildFilter, setBuildFilter] = useState<'all' | 'remaining' | 'obtained'>('all');
   const [catalogSearch, setCatalogSearch] = useState('');
+  const [showSidebarFilters, setShowSidebarFilters] = useState(false);
+  const [typeFilter, setTypeFilter] = useState<MapTypeFilter>('all');
+  const [sourceFilter, setSourceFilter] = useState<string>('all');
+  const [layerFilter, setLayerFilter] = useState<'all' | MapMaster>('all');
+  const [pinnedOnly, setPinnedOnly] = useState(false);
+  const [usableOnly, setUsableOnly] = useState(false);
+  const [requireNonZeroStats, setRequireNonZeroStats] = useState(false);
+  const [statBoundsText, setStatBoundsText] = useState<
+    Record<ReqStatKey, { min: string; max: string }>
+  >({
+    strength: { min: '', max: '' },
+    dexterity: { min: '', max: '' },
+    intelligence: { min: '', max: '' },
+    faith: { min: '', max: '' },
+    arcane: { min: '', max: '' },
+  });
   const [selectedItemKey, setSelectedItemKey] = useState<string | null>(null);
   const [selectedLocIndex, setSelectedLocIndex] = useState(0);
   const [viewportSize, setViewportSize] = useState<{ width: number; height: number }>({
@@ -163,6 +203,9 @@ export const WorldMapView: React.FC<WorldMapViewProps> = ({
       let name = `#${id}`;
       let subtitle: string = KIND_LABELS[kind];
       let image: string | undefined;
+      let weaponItem: WeaponItem | undefined;
+      let spellItem: SpellItem | undefined;
+      let requirements: Partial<Record<ReqStatKey, number>> | undefined;
 
       if (kind === 'weapon') {
         const w = weaponsById.get(id);
@@ -170,6 +213,8 @@ export const WorldMapView: React.FC<WorldMapViewProps> = ({
         name = w.name;
         subtitle = w.category;
         image = w.image;
+        weaponItem = w;
+        requirements = w.requirements;
       } else if (kind === 'armor') {
         const a = armorById.get(id);
         if (!a) return;
@@ -188,6 +233,8 @@ export const WorldMapView: React.FC<WorldMapViewProps> = ({
         name = s.name;
         subtitle = s.category;
         image = s.image;
+        spellItem = s;
+        requirements = s.requirements;
       } else if (kind === 'ammo') {
         const m = ammoById.get(id);
         if (!m) return;
@@ -212,6 +259,9 @@ export const WorldMapView: React.FC<WorldMapViewProps> = ({
         slotLabels: [slotLabel],
         image,
         locations: getLocations(itemKey),
+        weaponItem,
+        spellItem,
+        requirements,
       });
     };
 
@@ -239,10 +289,134 @@ export const WorldMapView: React.FC<WorldMapViewProps> = ({
     getLocations,
   ]);
 
+  const parsedStatBounds = useMemo<StatRequirementFilters>(() => {
+    const out: StatRequirementFilters = {};
+    for (const k of REQ_STAT_KEYS) {
+      const min = parseOptionalFilterNum(statBoundsText[k].min);
+      const max = parseOptionalFilterNum(statBoundsText[k].max);
+      if (min !== undefined || max !== undefined) {
+        out[k] = { min, max };
+      }
+    }
+    return out;
+  }, [statBoundsText]);
+
+  const hasStatBounds = useMemo(
+    () => hasAnyStatRequirementFilter(parsedStatBounds),
+    [parsedStatBounds]
+  );
+
+  const activeFilterCount = useMemo(() => {
+    let count = 0;
+    if (typeFilter !== 'all') count++;
+    if (sourceFilter !== 'all') count++;
+    if (layerFilter !== 'all') count++;
+    if (pinnedOnly) count++;
+    if (usableOnly) count++;
+    for (const k of REQ_STAT_KEYS) {
+      if (parsedStatBounds[k]) count++;
+    }
+    return count;
+  }, [typeFilter, sourceFilter, layerFilter, pinnedOnly, usableOnly, parsedStatBounds]);
+
+  const resetSidebarFilters = () => {
+    setCatalogSearch('');
+    setTypeFilter('all');
+    setSourceFilter('all');
+    setLayerFilter('all');
+    setPinnedOnly(false);
+    setUsableOnly(false);
+    setRequireNonZeroStats(false);
+    setStatBoundsText({
+      strength: { min: '', max: '' },
+      dexterity: { min: '', max: '' },
+      intelligence: { min: '', max: '' },
+      faith: { min: '', max: '' },
+      arcane: { min: '', max: '' },
+    });
+  };
+
+  const matchesSidebarFilters = useCallback(
+    (rec: MapItemRecord): boolean => {
+      const q = catalogSearch.trim().toLowerCase();
+      if (
+        q &&
+        !rec.name.toLowerCase().includes(q) &&
+        !rec.subtitle.toLowerCase().includes(q) &&
+        !rec.locations.some(
+          (l) => l.area.toLowerCase().includes(q) || l.note.toLowerCase().includes(q)
+        )
+      ) {
+        return false;
+      }
+
+      if (typeFilter === 'statGear') {
+        if (rec.kind !== 'weapon' && rec.kind !== 'spell') return false;
+      } else if (typeFilter !== 'all' && rec.kind !== typeFilter) {
+        return false;
+      }
+
+      if (pinnedOnly && rec.locations.length === 0) return false;
+      if (sourceFilter !== 'all' && !rec.locations.some((l) => l.source === sourceFilter)) {
+        return false;
+      }
+      if (layerFilter !== 'all' && !rec.locations.some((l) => l.master === layerFilter)) {
+        return false;
+      }
+
+      if (usableOnly) {
+        if (
+          rec.weaponItem &&
+          !getWeaponRequirementStatus(rec.weaponItem, character.currentAttributes).met
+        ) {
+          return false;
+        }
+        if (
+          rec.spellItem &&
+          !getSpellRequirementStatus(rec.spellItem, character.currentAttributes).met
+        ) {
+          return false;
+        }
+      }
+
+      if (hasStatBounds) {
+        // When filtering by stat requirements with All Types selected, focus on stat-requiring gear
+        if (typeFilter === 'all' && rec.kind !== 'weapon' && rec.kind !== 'spell') {
+          return false;
+        }
+        if (rec.kind === 'weapon' || rec.kind === 'spell') {
+          if (
+            !matchesStatRequirementBounds(
+              rec.requirements || {},
+              parsedStatBounds,
+              requireNonZeroStats
+            )
+          ) {
+            return false;
+          }
+        }
+      }
+
+      return true;
+    },
+    [
+      catalogSearch,
+      typeFilter,
+      pinnedOnly,
+      sourceFilter,
+      layerFilter,
+      usableOnly,
+      character.currentAttributes,
+      hasStatBounds,
+      parsedStatBounds,
+      requireNonZeroStats,
+    ]
+  );
+
   // Catalog search records (when user switches sidebar to Catalog Search)
   const catalogRecords = useMemo<MapItemRecord[]>(() => {
     if (listMode !== 'catalog') return [];
-    const q = catalogSearch.trim().toLowerCase();
+    const q = catalogSearch.trim();
     const out: MapItemRecord[] = [];
     const pushIfMatch = (
       kind: CatalogItemKind,
@@ -250,14 +424,16 @@ export const WorldMapView: React.FC<WorldMapViewProps> = ({
       id: number,
       name: string,
       subtitle: string,
-      image?: string
+      image?: string,
+      weaponItem?: WeaponItem,
+      spellItem?: SpellItem,
+      requirements?: Partial<Record<ReqStatKey, number>>
     ) => {
-      if (out.length >= 60) return;
-      if (q && !name.toLowerCase().includes(q) && !subtitle.toLowerCase().includes(q)) return;
+      if (out.length >= 150) return;
       const itemKey = `${kind}:${id}`;
       const locs = getLocations(itemKey);
-      if (!q && locs.length === 0) return;
-      out.push({
+      if (!q && activeFilterCount === 0 && locs.length === 0) return;
+      const rec: MapItemRecord = {
         itemKey,
         kind,
         slotKind,
@@ -267,27 +443,52 @@ export const WorldMapView: React.FC<WorldMapViewProps> = ({
         slotLabels: [KIND_LABELS[kind]],
         image,
         locations: locs,
-      });
+        weaponItem,
+        spellItem,
+        requirements,
+      };
+      if (!matchesSidebarFilters(rec)) return;
+      out.push(rec);
     };
 
-    for (const w of weapons) pushIfMatch('weapon', 'rightHand', w.id, w.name, w.category, w.image);
+    for (const w of weapons) {
+      pushIfMatch('weapon', 'rightHand', w.id, w.name, w.category, w.image, w, undefined, w.requirements);
+    }
+    for (const s of spells) {
+      pushIfMatch('spell', 'spell', s.id, s.name, s.category, s.image, undefined, s, s.requirements);
+    }
     for (const t of talismans) pushIfMatch('talisman', 'talisman', t.id, t.name, 'Talisman', t.image);
-    for (const s of spells) pushIfMatch('spell', 'spell', s.id, s.name, s.category, s.image);
     for (const a of armor) pushIfMatch('armor', 'chest', a.id, a.name, a.category, a.image);
     for (const m of ammo) pushIfMatch('ammo', 'arrows', m.id, m.name, m.category, m.image);
     for (const tool of tools) pushIfMatch('tool', 'quickItem', tool.id, tool.name, tool.category, tool.image);
 
     return out;
-  }, [listMode, catalogSearch, weapons, talismans, spells, armor, ammo, tools, getLocations]);
+  }, [
+    listMode,
+    catalogSearch,
+    activeFilterCount,
+    weapons,
+    spells,
+    talismans,
+    armor,
+    ammo,
+    tools,
+    getLocations,
+    matchesSidebarFilters,
+  ]);
+
+  const filteredBuildRecords = useMemo(() => {
+    return buildRecords.filter((r) => {
+      if (buildFilter === 'obtained' && !acquiredSet.has(r.itemKey)) return false;
+      if (buildFilter === 'remaining' && acquiredSet.has(r.itemKey)) return false;
+      return matchesSidebarFilters(r);
+    });
+  }, [buildRecords, buildFilter, acquiredSet, matchesSidebarFilters]);
 
   const activeRecords = useMemo(() => {
     if (listMode === 'catalog') return catalogRecords;
-    return buildRecords.filter((r) => {
-      if (buildFilter === 'obtained') return acquiredSet.has(r.itemKey);
-      if (buildFilter === 'remaining') return !acquiredSet.has(r.itemKey);
-      return true;
-    });
-  }, [listMode, catalogRecords, buildRecords, buildFilter, acquiredSet]);
+    return filteredBuildRecords;
+  }, [listMode, catalogRecords, filteredBuildRecords]);
 
   const recordByKey = useMemo(() => {
     const m = new Map<string, MapItemRecord>();
@@ -376,7 +577,7 @@ export const WorldMapView: React.FC<WorldMapViewProps> = ({
     onClearFocusedItem();
   }, [focusedItemKey, locationsData, buildRecords, selectItemAndCenter, onClearFocusedItem]);
 
-  // Pins rendered on active layer: build items + currently inspected catalog item (if outside build)
+  // Pins rendered on active layer: filtered build items + currently inspected catalog item (if outside build)
   const visibleMarkers = useMemo(() => {
     const list: Array<{
       record: MapItemRecord;
@@ -386,11 +587,9 @@ export const WorldMapView: React.FC<WorldMapViewProps> = ({
     }> = [];
     const buildSet = new Set(buildRecords.map((r) => r.itemKey));
 
-    buildRecords.forEach((rec) => {
-      if (buildFilter === 'obtained' && !acquiredSet.has(rec.itemKey)) return;
-      if (buildFilter === 'remaining' && acquiredSet.has(rec.itemKey)) return;
+    filteredBuildRecords.forEach((rec) => {
       rec.locations.forEach((loc, locIdx) => {
-        if (loc.master === layer) {
+        if (loc.master === layer && (sourceFilter === 'all' || loc.source === sourceFilter)) {
           list.push({ record: rec, loc, locIdx, isBuildItem: true });
         }
       });
@@ -408,7 +607,7 @@ export const WorldMapView: React.FC<WorldMapViewProps> = ({
     }
 
     return list;
-  }, [buildRecords, buildFilter, acquiredSet, layer, selectedItemKey, recordByKey]);
+  }, [filteredBuildRecords, buildRecords, sourceFilter, layer, selectedItemKey, recordByKey]);
 
   const layerPinCounts = useMemo(() => {
     let m00 = 0;
@@ -996,7 +1195,7 @@ export const WorldMapView: React.FC<WorldMapViewProps> = ({
             </div>
           </div>
 
-          {listMode === 'build' ? (
+          {listMode === 'build' && (
             <div className="flex items-center gap-1.5 text-[11px]">
               {(['all', 'remaining', 'obtained'] as const).map((f) => (
                 <button
@@ -1013,18 +1212,178 @@ export const WorldMapView: React.FC<WorldMapViewProps> = ({
                 </button>
               ))}
             </div>
-          ) : (
+          )}
+
+          {/* Shared Search + Type + Filters Bar */}
+          <div className="space-y-2">
             <div className="relative">
               <Search className="w-3.5 h-3.5 text-[#81745A] absolute left-2.5 top-1/2 -translate-y-1/2" />
               <input
                 type="search"
                 value={catalogSearch}
                 onChange={(e) => setCatalogSearch(e.target.value)}
-                placeholder="Search weapon, spell, talisman, armor..."
+                placeholder="Search item, category, or region..."
                 className="w-full pl-8 pr-3 py-1.5 bg-[#111315] border border-[#665D4B] text-xs text-[#DDD9CC] placeholder:text-[#81745A] focus:outline-none focus:border-[#B49A62]"
               />
             </div>
-          )}
+
+            <div className="flex items-center gap-2 text-xs">
+              <select
+                value={typeFilter}
+                onChange={(e) => setTypeFilter(e.target.value as MapTypeFilter)}
+                aria-label="Filter items by type"
+                className="flex-1 min-w-0 px-2 py-1 bg-[#111315] border border-[#665D4B] text-xs text-[#DDD9CC] focus:outline-none focus:border-[#B49A62]"
+              >
+                <option value="all">All Types</option>
+                <option value="statGear">Weapons &amp; Spells</option>
+                <option value="weapon">Armaments</option>
+                <option value="spell">Spells</option>
+                <option value="armor">Armor</option>
+                <option value="talisman">Talismans</option>
+                <option value="ammo">Ammo</option>
+                <option value="tool">Quick Items</option>
+              </select>
+
+              <button
+                type="button"
+                onClick={() => setShowSidebarFilters((v) => !v)}
+                aria-expanded={showSidebarFilters}
+                className={`inline-flex items-center gap-1.5 px-2.5 py-1 border text-xs shrink-0 cursor-pointer ${
+                  showSidebarFilters || activeFilterCount > 0
+                    ? 'border-[#B49A62] bg-[#34383A] text-[#B49A62]'
+                    : 'border-[#665D4B] bg-[#111315] text-[#DDD9CC] hover:border-[#B49A62]'
+                }`}
+              >
+                <SlidersHorizontal className="w-3 h-3" />
+                <span>Filters{activeFilterCount > 0 ? ` (${activeFilterCount})` : ''}</span>
+              </button>
+
+              {(activeFilterCount > 0 || catalogSearch) && (
+                <button
+                  type="button"
+                  onClick={resetSidebarFilters}
+                  className="text-[11px] text-[#B49A62] hover:underline shrink-0 cursor-pointer"
+                >
+                  Clear
+                </button>
+              )}
+            </div>
+
+            {showSidebarFilters && (
+              <div className="border border-[#665D4B]/70 bg-[#111315] p-2.5 space-y-2.5 text-[11px]">
+                <div className="grid grid-cols-2 gap-2">
+                  <label className="space-y-1">
+                    <span className="block text-[#969A98]">Source</span>
+                    <select
+                      value={sourceFilter}
+                      onChange={(e) => setSourceFilter(e.target.value)}
+                      className="w-full px-2 py-1 bg-[#202326] border border-[#665D4B] text-xs text-[#DDD9CC] focus:outline-none focus:border-[#B49A62]"
+                    >
+                      <option value="all">All Sources</option>
+                      <option value="treasure">World Pickup</option>
+                      <option value="boss">Boss Drop</option>
+                      <option value="shop">Merchant / Shop</option>
+                      <option value="enemy">Enemy Drop</option>
+                      <option value="quest">Quest Reward</option>
+                      <option value="remembrance">Remembrance</option>
+                    </select>
+                  </label>
+
+                  <label className="space-y-1">
+                    <span className="block text-[#969A98]">Map Layer</span>
+                    <select
+                      value={layerFilter}
+                      onChange={(e) => setLayerFilter(e.target.value as 'all' | MapMaster)}
+                      className="w-full px-2 py-1 bg-[#202326] border border-[#665D4B] text-xs text-[#DDD9CC] focus:outline-none focus:border-[#B49A62]"
+                    >
+                      <option value="all">All Layers</option>
+                      <option value="M00">Surface Only</option>
+                      <option value="M01">Underground Only</option>
+                    </select>
+                  </label>
+                </div>
+
+                <div className="flex flex-wrap items-center gap-3 pt-0.5">
+                  <label className="inline-flex items-center gap-1.5 text-[#969A98] hover:text-[#DDD9CC] cursor-pointer select-none">
+                    <input
+                      type="checkbox"
+                      checked={usableOnly}
+                      onChange={(e) => setUsableOnly(e.target.checked)}
+                      className="accent-[#B49A62] w-3 h-3 cursor-pointer"
+                    />
+                    <span>Usable by My Stats</span>
+                  </label>
+
+                  <label className="inline-flex items-center gap-1.5 text-[#969A98] hover:text-[#DDD9CC] cursor-pointer select-none">
+                    <input
+                      type="checkbox"
+                      checked={pinnedOnly}
+                      onChange={(e) => setPinnedOnly(e.target.checked)}
+                      className="accent-[#B49A62] w-3 h-3 cursor-pointer"
+                    />
+                    <span>Mapped Pins Only</span>
+                  </label>
+                </div>
+
+                <div className="pt-2 border-t er-divider space-y-1.5">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="uppercase tracking-wider text-[#B49A62]">
+                      Req Bounds (Min – Max)
+                    </span>
+                    <label className="inline-flex items-center gap-1 text-[#969A98] hover:text-[#DDD9CC] cursor-pointer select-none">
+                      <input
+                        type="checkbox"
+                        checked={requireNonZeroStats}
+                        onChange={(e) => setRequireNonZeroStats(e.target.checked)}
+                        className="accent-[#B49A62] w-3 h-3 cursor-pointer"
+                      />
+                      <span>Exclude 0-req</span>
+                    </label>
+                  </div>
+
+                  <div className="grid grid-cols-5 gap-1">
+                    {REQ_STAT_KEYS.map((statKey) => (
+                      <div key={statKey} className="space-y-0.5">
+                        <div className="text-[10px] text-[#969A98] text-center">
+                          {REQ_STAT_LABELS[statKey].short}
+                        </div>
+                        <input
+                          type="number"
+                          min={0}
+                          max={99}
+                          value={statBoundsText[statKey].min}
+                          onChange={(e) =>
+                            setStatBoundsText((prev) => ({
+                              ...prev,
+                              [statKey]: { ...prev[statKey], min: e.target.value },
+                            }))
+                          }
+                          placeholder="Min"
+                          aria-label={`Map ${REQ_STAT_LABELS[statKey].label} minimum requirement`}
+                          className="w-full px-1 py-0.5 bg-[#202326] border border-[#665D4B]/80 font-mono-num text-[10px] text-[#DDD9CC] placeholder-[#81745A] focus:outline-none focus:border-[#B49A62]"
+                        />
+                        <input
+                          type="number"
+                          min={0}
+                          max={99}
+                          value={statBoundsText[statKey].max}
+                          onChange={(e) =>
+                            setStatBoundsText((prev) => ({
+                              ...prev,
+                              [statKey]: { ...prev[statKey], max: e.target.value },
+                            }))
+                          }
+                          placeholder="<= Max"
+                          aria-label={`Map ${REQ_STAT_LABELS[statKey].label} maximum requirement`}
+                          className="w-full px-1 py-0.5 bg-[#202326] border border-[#665D4B]/80 font-mono-num text-[10px] text-[#DDD9CC] placeholder-[#81745A] focus:outline-none focus:border-[#B49A62]"
+                        />
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              </div>
+            )}
+          </div>
 
           {/* Items List */}
           <div className="max-h-[490px] overflow-y-auto divide-y divide-[#665D4B]/30 border border-[#665D4B]/70 bg-[#111315]">
