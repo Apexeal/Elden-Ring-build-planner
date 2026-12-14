@@ -532,5 +532,173 @@ test('Item requirement, scaling, damage, and armor filters work accurately', () 
   );
 });
 
+import fs from 'node:fs';
+import path from 'node:path';
+import {
+  ENEMY_TARGET_PRESETS,
+  calculateHitDamage,
+  calculateWeaponAttack,
+  compareWeaponAffinities,
+  mitigateByDefense,
+  rankWeaponsForBuild,
+} from '../src/utils/damageCalculator';
+import { ErdbCatalogResponse } from '../src/services/erdbClient';
+
+test('Damage calculator matches Regulation 1.10.0 AR, Spell Buff, Status Buildup, and 5-tier defense curve', () => {
+  const catalogPath = path.resolve(process.cwd(), 'public/data/erdb-catalog-1.10.0.json');
+  const catalog = JSON.parse(fs.readFileSync(catalogPath, 'utf-8')) as ErdbCatalogResponse;
+  const tables = {
+    calcGraphs: catalog.calcGraphs,
+    reinforceParams: catalog.reinforceParams,
+    attackElementCorrect: catalog.attackElementCorrect,
+    statusEffects: catalog.statusEffects,
+  };
+  const byName = new Map(catalog.weapons.map((w) => [w.name, w]));
+
+  const baseAttrs = {
+    vigor: 40,
+    mind: 20,
+    endurance: 25,
+    strength: 10,
+    dexterity: 10,
+    intelligence: 10,
+    faith: 10,
+    arcane: 10,
+  };
+
+  // Moonveil +10 at 12 STR / 18 DEX / 50 INT -> 224 Phys + 397 Mag = 622 total AR
+  const moonveil = byName.get('Moonveil')!;
+  const moonveilRes = calculateWeaponAttack(
+    moonveil,
+    { ...baseAttrs, strength: 12, dexterity: 18, intelligence: 50 },
+    { upgradeLevel: 10, ...tables }
+  );
+  assert.equal(moonveilRes.requirementsMet, true);
+  assert.equal(Math.floor(moonveilRes.elements.physical.total), 224);
+  assert.equal(Math.floor(moonveilRes.elements.magic.total), 397);
+  assert.equal(moonveilRes.displayAr, 622);
+
+  // Unmet requirements apply -40% base penalty and 0 scaling
+  const moonveilUnmet = calculateWeaponAttack(
+    moonveil,
+    { ...baseAttrs, strength: 10, dexterity: 10, intelligence: 10 },
+    { upgradeLevel: 10, ...tables }
+  );
+  assert.equal(moonveilUnmet.requirementsMet, false);
+  assert.equal(moonveilUnmet.scalingTotal, 0);
+  assert.ok(moonveilUnmet.displayAr < 300);
+
+  // Longsword [Heavy] +25 2H at 54 STR -> 546 AR
+  const longsword = byName.get('Longsword')!;
+  const heavyLongsword = calculateWeaponAttack(
+    longsword,
+    { ...baseAttrs, strength: 54, dexterity: 10 },
+    { affinity: 'heavy', upgradeLevel: 25, twoHanding: true, ...tables }
+  );
+  assert.equal(heavyLongsword.twoHandingApplied, true);
+  assert.equal(heavyLongsword.effectiveStrength, 81);
+  assert.equal(heavyLongsword.displayAr, 546);
+
+  // Paired weapon (Starscourge Greatsword) does not gain 1.5x 2H strength bonus
+  const starscourge = byName.get('Starscourge Greatsword')!;
+  const starRes = calculateWeaponAttack(
+    starscourge,
+    { ...baseAttrs, strength: 54, dexterity: 12, intelligence: 15 },
+    { upgradeLevel: 10, twoHanding: true, ...tables }
+  );
+  assert.equal(starRes.twoHandingApplied, false);
+  assert.equal(starRes.effectiveStrength, 54);
+
+  // Uchigatana [Occult] +25 @ 80 ARC -> 584 AR, 88 Bleed
+  const uchi = byName.get('Uchigatana')!;
+  const occultUchi = calculateWeaponAttack(
+    uchi,
+    { ...baseAttrs, strength: 11, dexterity: 15, arcane: 80 },
+    { affinity: 'occult', upgradeLevel: 25, ...tables }
+  );
+  assert.equal(occultUchi.displayAr, 584);
+  assert.equal(occultUchi.statusBuildup.blood, 88);
+
+  // Uchigatana [Blood] +25 @ 45 ARC -> 361 AR, 108 Bleed
+  const bloodUchi = calculateWeaponAttack(
+    uchi,
+    { ...baseAttrs, strength: 11, dexterity: 15, arcane: 45 },
+    { affinity: 'blood', upgradeLevel: 25, ...tables }
+  );
+  assert.equal(bloodUchi.displayAr, 361);
+  assert.equal(bloodUchi.statusBuildup.blood, 108);
+
+  // Catalysts Spell Buff
+  const carian = byName.get('Carian Regal Scepter')!;
+  const carianRes = calculateWeaponAttack(
+    carian,
+    { ...baseAttrs, strength: 8, dexterity: 10, intelligence: 80 },
+    { upgradeLevel: 10, ...tables }
+  );
+  assert.equal(carianRes.isCatalyst, true);
+  assert.equal(carianRes.spellBuff, 373);
+
+  const dragonSeal = byName.get('Dragon Communion Seal')!;
+  const dragonRes = calculateWeaponAttack(
+    dragonSeal,
+    { ...baseAttrs, faith: 30, arcane: 45 },
+    { upgradeLevel: 10, ...tables }
+  );
+  assert.equal(dragonRes.spellBuff, 318);
+
+  const goldenOrder = byName.get('Golden Order Seal')!;
+  const goldenRes = calculateWeaponAttack(
+    goldenOrder,
+    { ...baseAttrs, intelligence: 45, faith: 45 },
+    { upgradeLevel: 10, ...tables }
+  );
+  assert.equal(goldenRes.spellBuff, 338);
+
+  // 5-tier defense curve boundary checks
+  assert.equal(mitigateByDefense(10, 100), 1); // r = 0.1 < 0.125 -> 10%
+  assert.equal(Math.round(mitigateByDefense(100, 100) * 10) / 10, 40); // r = 1 -> 40%
+  assert.equal(Math.round(mitigateByDefense(250, 100) * 10) / 10, 175); // r = 2.5 -> 70%
+  assert.equal(Math.round(mitigateByDefense(800, 100) * 10) / 10, 720); // r = 8 -> 90%
+
+  // Hit damage calculation + Affinity comparison + Weapon ranker
+  const pvpTarget = ENEMY_TARGET_PRESETS.find((t) => t.id === 'pvp_150')!;
+  const hit = calculateHitDamage({
+    attack: heavyLongsword,
+    weapon: longsword,
+    target: pvpTarget,
+    motionPresetId: 'lightR1_2h',
+    activeModifierIds: ['golden_vow', 'fgms'],
+  });
+  assert.ok(hit.totalBuffedAr > heavyLongsword.totalAr);
+  assert.ok(hit.totalDamage > 350 && hit.totalDamage < hit.totalBuffedAr);
+
+  const affComp = compareWeaponAffinities({
+    weapon: longsword,
+    attributes: { ...baseAttrs, strength: 54, dexterity: 10 },
+    upgradeLevel: 25,
+    twoHanding: true,
+    target: pvpTarget,
+    motionPresetId: 'lightR1_2h',
+    activeModifierIds: [],
+    tables,
+  });
+  assert.equal(affComp[0].affinity, 'heavy');
+
+  const topStaves = rankWeaponsForBuild({
+    weapons: catalog.weapons,
+    attributes: { ...baseAttrs, strength: 10, dexterity: 12, intelligence: 80 },
+    category: 'Glintstone Staff',
+    twoHanding: false,
+    onlyMetRequirements: true,
+    target: pvpTarget,
+    motionPresetId: 'lightR1_1h',
+    activeModifierIds: [],
+    tables,
+    limit: 3,
+  });
+  assert.equal(topStaves[0].weapon.name, "Lusat's Glintstone Staff");
+});
+
+
 
 

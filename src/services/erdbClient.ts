@@ -1,10 +1,13 @@
 import {
   AmmoItem,
   ArmorItem,
+  AttackElementCorrectRow,
   CalcCorrectGraphRow,
   ErItemLocationsData,
   QuickItem,
+  ReinforceLevelRow,
   SpellItem,
+  StatusBuildupValues,
   TalismanItem,
   WeaponItem,
 } from '../types/character';
@@ -43,6 +46,9 @@ export interface ErdbCatalogResponse {
   ammo: AmmoItem[];
   tools: QuickItem[];
   calcGraphs: Record<number, CalcCorrectGraphRow>;
+  reinforceParams?: Record<number, ReinforceLevelRow>;
+  attackElementCorrect?: Record<number, AttackElementCorrectRow>;
+  statusEffects?: Record<number, StatusBuildupValues>;
   error?: string;
 }
 

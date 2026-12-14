@@ -9,11 +9,17 @@ import type {
   AmmoItem,
   ArmorCategory,
   ArmorItem,
+  AttackElementCorrectRow,
   CalcCorrectGraphRow,
   QuickItem,
+  ReinforceLevelRow,
   SpellCategory,
   SpellItem,
+  StatusBuildupValues,
   TalismanItem,
+  WeaponAffinityId,
+  WeaponAffinityVariant,
+  WeaponCorrectTypes,
   WeaponItem,
 } from './src/types/character.ts';
 
@@ -25,7 +31,7 @@ const ERDB_REPO_URL = 'https://github.com/EldenRingDatabase/erdb';
 const ERDB_GAMEDATA_URL =
   'https://raw.githubusercontent.com/EldenRingDatabase/erdb/master/src/erdb/data/gamedata/1.10.0.zip';
 const CACHE_DIR = path.resolve(__dirname, '.cache');
-const CACHE_FILE = path.join(CACHE_DIR, 'erdb-full-1.10.0-v2.json');
+const CACHE_FILE = path.join(CACHE_DIR, 'erdb-full-1.10.0-v3.json');
 const FANAPI_BASE_URL = 'https://eldenring.fanapis.com/api';
 const FANAPI_ICON_CACHE_FILE = path.join(CACHE_DIR, 'fanapi-icons-v1.json');
 
@@ -88,6 +94,22 @@ const ATTACK_ATTRIBUTE_LABELS: Record<number, string> = {
   253: 'Standard',
 };
 
+const AFFINITY_BY_OFFSET: Record<number, WeaponAffinityId> = {
+  0: 'standard',
+  100: 'heavy',
+  200: 'keen',
+  300: 'quality',
+  400: 'fire',
+  500: 'flameArt',
+  600: 'lightning',
+  700: 'sacred',
+  800: 'magic',
+  900: 'cold',
+  1000: 'poison',
+  1100: 'blood',
+  1200: 'occult',
+};
+
 interface CachedErdbPayload {
   sourceRepo: string;
   sourceZipUrl: string;
@@ -100,6 +122,9 @@ interface CachedErdbPayload {
   ammo: AmmoItem[];
   tools: QuickItem[];
   calcGraphs: Record<number, CalcCorrectGraphRow>;
+  reinforceParams: Record<number, ReinforceLevelRow>;
+  attackElementCorrect: Record<number, AttackElementCorrectRow>;
+  statusEffects: Record<number, StatusBuildupValues>;
 }
 
 let memoryCache: CachedErdbPayload | null = null;
@@ -344,6 +369,8 @@ async function fetchAndParseErdbData(forceRefresh = false): Promise<CachedErdbPa
     const [
       weaponCsv,
       reinforceCsv,
+      attackElementCorrectCsv,
+      spEffectCsv,
       swordArtsCsv,
       weaponNameXml,
       weaponCaptionXml,
@@ -363,6 +390,8 @@ async function fetchAndParseErdbData(forceRefresh = false): Promise<CachedErdbPa
     ] = await Promise.all([
       readText('EquipParamWeapon.csv', true),
       readText('ReinforceParamWeapon.csv', true),
+      readText('AttackElementCorrectParam.csv', true),
+      readText('SpEffectParam.csv', true),
       readText('SwordArtsParam.csv'),
       readText('WeaponName.fmg.xml', true),
       readText('WeaponCaption.fmg.xml'),
@@ -412,12 +441,138 @@ async function fetchAndParseErdbData(forceRefresh = false): Promise<CachedErdbPa
       }
     }
 
-    // Parse ReinforceParamWeapon IDs
+    // Parse ReinforceParamWeapon rows
     const reinforceParsed = parseSemicolonCsv(reinforceCsv);
+    const rIdx = (col: string) => reinforceParsed.headers.indexOf(col);
     const reinforceIds = new Set<number>();
+    const allReinforceRows = new Map<number, ReinforceLevelRow>();
+    const colRId = rIdx('Row ID');
+    const colRPhysAtk = rIdx('physicsAtkRate');
+    const colRMagAtk = rIdx('magicAtkRate');
+    const colRFireAtk = rIdx('fireAtkRate');
+    const colRLightAtk = rIdx('thunderAtkRate');
+    const colRDarkAtk = rIdx('darkAtkRate');
+    const colRStr = rIdx('correctStrengthRate');
+    const colRDex = rIdx('correctAgilityRate');
+    const colRInt = rIdx('correctMagicRate');
+    const colRFai = rIdx('correctFaithRate');
+    const colRArc = rIdx('correctLuckRate');
+    const colRSp1 = rIdx('spEffectId1');
+    const colRSp2 = rIdx('spEffectId2');
+    const colRSp3 = rIdx('spEffectId3');
     for (const r of reinforceParsed.rows) {
-      const id = toInt(r[0], -1);
-      if (id >= 0) reinforceIds.add(id);
+      const id = toInt(r[colRId], -1);
+      if (id < 0) continue;
+      reinforceIds.add(id);
+      allReinforceRows.set(id, {
+        physicsAtkRate: toFloat(r[colRPhysAtk], 1),
+        magicAtkRate: toFloat(r[colRMagAtk], 1),
+        fireAtkRate: toFloat(r[colRFireAtk], 1),
+        thunderAtkRate: toFloat(r[colRLightAtk], 1),
+        darkAtkRate: toFloat(r[colRDarkAtk], 1),
+        correctStrengthRate: toFloat(r[colRStr], 1),
+        correctAgilityRate: toFloat(r[colRDex], 1),
+        correctMagicRate: toFloat(r[colRInt], 1),
+        correctFaithRate: toFloat(r[colRFai], 1),
+        correctLuckRate: toFloat(r[colRArc], 1),
+        spEffectId1: toInt(r[colRSp1], 0),
+        spEffectId2: toInt(r[colRSp2], 0),
+        spEffectId3: toInt(r[colRSp3], 0),
+      });
+    }
+
+    // Parse AttackElementCorrectParam rows
+    const aecParsed = parseSemicolonCsv(attackElementCorrectCsv);
+    const aecIdx = (col: string) => aecParsed.headers.indexOf(col);
+    const allAecRows = new Map<number, AttackElementCorrectRow>();
+    const ELEM_NAMES = ['Physics', 'Magic', 'Fire', 'Thunder', 'Dark'] as const;
+    const parseAecBoolTuple = (row: string[], statName: string): [boolean, boolean, boolean, boolean, boolean] => [
+      toInt(row[aecIdx(`is${statName}Correct_by${ELEM_NAMES[0]}`)], 0) === 1,
+      toInt(row[aecIdx(`is${statName}Correct_by${ELEM_NAMES[1]}`)], 0) === 1,
+      toInt(row[aecIdx(`is${statName}Correct_by${ELEM_NAMES[2]}`)], 0) === 1,
+      toInt(row[aecIdx(`is${statName}Correct_by${ELEM_NAMES[3]}`)], 0) === 1,
+      toInt(row[aecIdx(`is${statName}Correct_by${ELEM_NAMES[4]}`)], 0) === 1,
+    ];
+    const parseAecNumTuple = (
+      row: string[],
+      prefix: string,
+      statName: string,
+      defaultVal: number
+    ): [number, number, number, number, number] | undefined => {
+      const tuple: [number, number, number, number, number] = [
+        toFloat(row[aecIdx(`${prefix}${statName}CorrectRate_by${ELEM_NAMES[0]}`)], defaultVal),
+        toFloat(row[aecIdx(`${prefix}${statName}CorrectRate_by${ELEM_NAMES[1]}`)], defaultVal),
+        toFloat(row[aecIdx(`${prefix}${statName}CorrectRate_by${ELEM_NAMES[2]}`)], defaultVal),
+        toFloat(row[aecIdx(`${prefix}${statName}CorrectRate_by${ELEM_NAMES[3]}`)], defaultVal),
+        toFloat(row[aecIdx(`${prefix}${statName}CorrectRate_by${ELEM_NAMES[4]}`)], defaultVal),
+      ];
+      return tuple.some((v) => v !== defaultVal) ? tuple : undefined;
+    };
+    const colAecId = aecIdx('Row ID');
+    for (const r of aecParsed.rows) {
+      const id = toInt(r[colAecId], -1);
+      if (id < 0) continue;
+      const entry: AttackElementCorrectRow = {
+        id,
+        isStrength: parseAecBoolTuple(r, 'Strength'),
+        isDexterity: parseAecBoolTuple(r, 'Dexterity'),
+        isIntelligence: parseAecBoolTuple(r, 'Magic'),
+        isFaith: parseAecBoolTuple(r, 'Faith'),
+        isArcane: parseAecBoolTuple(r, 'Luck'),
+      };
+      const owStr = parseAecNumTuple(r, 'overwrite', 'Strength', -1);
+      const owDex = parseAecNumTuple(r, 'overwrite', 'Dexterity', -1);
+      const owInt = parseAecNumTuple(r, 'overwrite', 'Magic', -1);
+      const owFai = parseAecNumTuple(r, 'overwrite', 'Faith', -1);
+      const owArc = parseAecNumTuple(r, 'overwrite', 'Luck', -1);
+      if (owStr) entry.overwriteStrength = owStr;
+      if (owDex) entry.overwriteDexterity = owDex;
+      if (owInt) entry.overwriteIntelligence = owInt;
+      if (owFai) entry.overwriteFaith = owFai;
+      if (owArc) entry.overwriteArcane = owArc;
+      const infStr = parseAecNumTuple(r, 'Influence', 'Strength', 100);
+      const infDex = parseAecNumTuple(r, 'Influence', 'Dexterity', 100);
+      const infInt = parseAecNumTuple(r, 'Influence', 'Magic', 100);
+      const infFai = parseAecNumTuple(r, 'Influence', 'Faith', 100);
+      const infArc = parseAecNumTuple(r, 'Influence', 'Luck', 100);
+      if (infStr) entry.influenceStrength = infStr;
+      if (infDex) entry.influenceDexterity = infDex;
+      if (infInt) entry.influenceIntelligence = infInt;
+      if (infFai) entry.influenceFaith = infFai;
+      if (infArc) entry.influenceArcane = infArc;
+      allAecRows.set(id, entry);
+    }
+
+    // Parse SpEffectParam status buildup values
+    const spParsed = parseSemicolonCsv(spEffectCsv);
+    const spIdx = (col: string) => spParsed.headers.indexOf(col);
+    const allStatusEffects = new Map<number, StatusBuildupValues>();
+    const colSpId = spIdx('Row ID');
+    const colSpPoison = spIdx('poizonAttackPower');
+    const colSpRot = spIdx('diseaseAttackPower');
+    const colSpBlood = spIdx('bloodAttackPower');
+    const colSpFrost = spIdx('freezeAttackPower');
+    const colSpSleep = spIdx('sleepAttackPower');
+    const colSpMadness = spIdx('madnessAttackPower');
+    for (const r of spParsed.rows) {
+      const id = toInt(r[colSpId], -1);
+      if (id < 0) continue;
+      const poison = toInt(r[colSpPoison], 0);
+      const scarletRot = toInt(r[colSpRot], 0);
+      const blood = toInt(r[colSpBlood], 0);
+      const frost = toInt(r[colSpFrost], 0);
+      const sleep = toInt(r[colSpSleep], 0);
+      const madness = toInt(r[colSpMadness], 0);
+      if (poison > 0 || scarletRot > 0 || blood > 0 || frost > 0 || sleep > 0 || madness > 0) {
+        const val: StatusBuildupValues = {};
+        if (poison > 0) val.poison = poison;
+        if (scarletRot > 0) val.scarletRot = scarletRot;
+        if (blood > 0) val.blood = blood;
+        if (frost > 0) val.frost = frost;
+        if (sleep > 0) val.sleep = sleep;
+        if (madness > 0) val.madness = madness;
+        allStatusEffects.set(id, val);
+      }
     }
 
     // Parse Weapons & Ammo from EquipParamWeapon.csv
@@ -426,9 +581,11 @@ async function fetchAndParseErdbData(forceRefresh = false): Promise<CachedErdbPa
     const colWRowId = wIdx('Row ID');
     const colWSortId = wIdx('sortId');
     const colWWepType = wIdx('wepType');
+    const colWDualBlade = wIdx('isDualBlade');
     const colWWeight = wIdx('weight');
     const colWGemMount = wIdx('gemMountType');
     const colWReinforce = wIdx('reinforceTypeId');
+    const colWAecId = wIdx('attackElementCorrectId');
     const colWSwordArts = wIdx('swordArtsParamId');
     const colWThrowRate = wIdx('throwAtkRate');
     const colWAtkAttr1 = wIdx('atkAttribute');
@@ -454,11 +611,47 @@ async function fetchAndParseErdbData(forceRefresh = false): Promise<CachedErdbPa
     const colWGuardLight = wIdx('thunGuardCutRate');
     const colWGuardHoly = wIdx('darkGuardCutRate');
     const colWGuardBoost = wIdx('staminaGuardDef');
+    const colWCtPhys = wIdx('correctType_Physics');
+    const colWCtMag = wIdx('correctType_Magic');
+    const colWCtFire = wIdx('correctType_Fire');
+    const colWCtLight = wIdx('correctType_Thunder');
+    const colWCtHoly = wIdx('correctType_Dark');
+    const colWCtPoison = wIdx('correctType_Poison');
+    const colWCtBlood = wIdx('correctType_Blood');
+    const colWCtSleep = wIdx('correctType_Sleep');
+    const colWCtMadness = wIdx('correctType_Madness');
+    const colWSp0 = wIdx('spEffectBehaviorId0');
+    const colWSp1 = wIdx('spEffectBehaviorId1');
+    const colWSp2 = wIdx('spEffectBehaviorId2');
 
     const weapons: WeaponItem[] = [];
+    const weaponsByBaseId = new Map<number, WeaponItem>();
+    const affinitiesByBaseId = new Map<number, WeaponAffinityVariant[]>();
     const ammo: AmmoItem[] = [];
     const seenWeaponNames = new Set<string>();
     const seenAmmoNames = new Set<string>();
+    const usedReinforceTypeIds = new Set<number>();
+    const usedAecIds = new Set<number>();
+
+    const extractCorrectTypes = (row: string[]): WeaponCorrectTypes => ({
+      physical: toInt(row[colWCtPhys], 0),
+      magic: toInt(row[colWCtMag], 0),
+      fire: toInt(row[colWCtFire], 0),
+      lightning: toInt(row[colWCtLight], 0),
+      holy: toInt(row[colWCtHoly], 0),
+      poison: toInt(row[colWCtPoison], 6),
+      blood: toInt(row[colWCtBlood], 6),
+      sleep: toInt(row[colWCtSleep], 6),
+      madness: toInt(row[colWCtMadness], 6),
+    });
+
+    const extractSpEffects = (row: string[]): [number, number, number] | undefined => {
+      const s0 = toInt(row[colWSp0], -1);
+      const s1 = toInt(row[colWSp1], -1);
+      const s2 = toInt(row[colWSp2], -1);
+      if (s0 <= 0 && s1 <= 0 && s2 <= 0) return undefined;
+      return [s0, s1, s2];
+    };
 
     for (const row of weaponParsed.rows) {
       const id = toInt(row[colWRowId], -1);
@@ -492,68 +685,157 @@ async function fetchAndParseErdbData(forceRefresh = false): Promise<CachedErdbPa
         continue;
       }
 
-      // Base Armaments (1,000,000 <= id <= 49,000,000, id % 10000 === 0)
-      if (id < 1000000 || id > 49000000 || id % 10000 !== 0) {
-        continue;
-      }
+      if (id < 1000000 || id > 49000000) continue;
 
-      const category = ARMAMENT_CATEGORY_BY_WEP_TYPE[wepType];
-      if (!category) continue;
-
-      const name = weaponNames.get(id);
-      if (!name || seenWeaponNames.has(name)) continue;
-      seenWeaponNames.add(name);
-
+      const offset = id % 10000;
+      const baseId = id - offset;
       const reinforceTypeId = toInt(row[colWReinforce], 0);
-      const gemMountType = toInt(row[colWGemMount], 0);
-      const skillId = toInt(row[colWSwordArts], -1);
-      const skillInfo = skillById.get(skillId);
+      const attackElementCorrectId = toInt(row[colWAecId], 10000);
+      const correctTypes = extractCorrectTypes(row);
+      const spEffectIds = extractSpEffects(row);
+      const damage = {
+        physical: toInt(row[colWDmgPhys], 0),
+        magic: toInt(row[colWDmgMag], 0),
+        fire: toInt(row[colWDmgFire], 0),
+        lightning: toInt(row[colWDmgLight], 0),
+        holy: toInt(row[colWDmgHoly], 0),
+      };
+      const scaling = {
+        strength: Math.round(toFloat(row[colWScaleStr], 0)) / 100,
+        dexterity: Math.round(toFloat(row[colWScaleDex], 0)) / 100,
+        intelligence: Math.round(toFloat(row[colWScaleInt], 0)) / 100,
+        faith: Math.round(toFloat(row[colWScaleFai], 0)) / 100,
+        arcane: Math.round(toFloat(row[colWScaleArc], 0)) / 100,
+      };
 
-      weapons.push({
-        id,
-        name,
-        category,
-        weight: Math.round(toFloat(row[colWWeight], 0) * 10) / 10,
-        requirements: {
-          strength: toInt(row[colWReqStr], 0),
-          dexterity: toInt(row[colWReqDex], 0),
-          intelligence: toInt(row[colWReqInt], 0),
-          faith: toInt(row[colWReqFai], 0),
-          arcane: toInt(row[colWReqArc], 0),
-        },
-        scaling: {
-          strength: Math.round(toFloat(row[colWScaleStr], 0)) / 100,
-          dexterity: Math.round(toFloat(row[colWScaleDex], 0)) / 100,
-          intelligence: Math.round(toFloat(row[colWScaleInt], 0)) / 100,
-          faith: Math.round(toFloat(row[colWScaleFai], 0)) / 100,
-          arcane: Math.round(toFloat(row[colWScaleArc], 0)) / 100,
-        },
-        damage: {
-          physical: toInt(row[colWDmgPhys], 0),
-          magic: toInt(row[colWDmgMag], 0),
-          fire: toInt(row[colWDmgFire], 0),
-          lightning: toInt(row[colWDmgLight], 0),
-          holy: toInt(row[colWDmgHoly], 0),
-        },
-        guard: {
-          physical: Math.round(toFloat(row[colWGuardPhys], 0) * 10) / 10,
-          magic: Math.round(toFloat(row[colWGuardMag], 0) * 10) / 10,
-          fire: Math.round(toFloat(row[colWGuardFire], 0) * 10) / 10,
-          lightning: Math.round(toFloat(row[colWGuardLight], 0) * 10) / 10,
-          holy: Math.round(toFloat(row[colWGuardHoly], 0) * 10) / 10,
-          guardBoost: toInt(row[colWGuardBoost], 0),
-        },
-        critical: 100 + toInt(row[colWThrowRate], 0),
-        attackAttributes: parseAttackAttributes(
-          toInt(row[colWAtkAttr1], 0),
-          toInt(row[colWAtkAttr2], 253)
-        ),
-        skillName: skillInfo?.name,
-        skillFpCost: skillInfo?.fpCost,
-        upgradeMaterial: determineUpgradeMaterial(reinforceTypeId, reinforceIds),
-        allowAshOfWar: gemMountType === 2,
-        description: (weaponCaptions.get(id) || '').replace(/\n+/g, ' ').trim(),
-      });
+      // Base Armament (offset === 0)
+      if (offset === 0) {
+        const category = ARMAMENT_CATEGORY_BY_WEP_TYPE[wepType];
+        if (!category) continue;
+
+        const name = weaponNames.get(id);
+        if (!name || seenWeaponNames.has(name)) continue;
+        seenWeaponNames.add(name);
+
+        usedReinforceTypeIds.add(reinforceTypeId);
+        usedAecIds.add(attackElementCorrectId);
+
+        const gemMountType = toInt(row[colWGemMount], 0);
+        const skillId = toInt(row[colWSwordArts], -1);
+        const skillInfo = skillById.get(skillId);
+
+        const weapon: WeaponItem = {
+          id,
+          name,
+          category,
+          wepType,
+          isDualBlade: toInt(row[colWDualBlade], 0) === 1,
+          weight: Math.round(toFloat(row[colWWeight], 0) * 10) / 10,
+          requirements: {
+            strength: toInt(row[colWReqStr], 0),
+            dexterity: toInt(row[colWReqDex], 0),
+            intelligence: toInt(row[colWReqInt], 0),
+            faith: toInt(row[colWReqFai], 0),
+            arcane: toInt(row[colWReqArc], 0),
+          },
+          scaling,
+          damage,
+          guard: {
+            physical: Math.round(toFloat(row[colWGuardPhys], 0) * 10) / 10,
+            magic: Math.round(toFloat(row[colWGuardMag], 0) * 10) / 10,
+            fire: Math.round(toFloat(row[colWGuardFire], 0) * 10) / 10,
+            lightning: Math.round(toFloat(row[colWGuardLight], 0) * 10) / 10,
+            holy: Math.round(toFloat(row[colWGuardHoly], 0) * 10) / 10,
+            guardBoost: toInt(row[colWGuardBoost], 0),
+          },
+          critical: 100 + toInt(row[colWThrowRate], 0),
+          attackAttributes: parseAttackAttributes(
+            toInt(row[colWAtkAttr1], 0),
+            toInt(row[colWAtkAttr2], 253)
+          ),
+          skillName: skillInfo?.name,
+          skillFpCost: skillInfo?.fpCost,
+          upgradeMaterial: determineUpgradeMaterial(reinforceTypeId, reinforceIds),
+          allowAshOfWar: gemMountType === 2,
+          reinforceTypeId,
+          attackElementCorrectId,
+          correctTypes,
+          spEffectIds,
+          description: (weaponCaptions.get(id) || '').replace(/\n+/g, ' ').trim(),
+        };
+        weapons.push(weapon);
+        weaponsByBaseId.set(id, weapon);
+      } else {
+        const affinity = AFFINITY_BY_OFFSET[offset];
+        if (!affinity) continue;
+        usedReinforceTypeIds.add(reinforceTypeId);
+        usedAecIds.add(attackElementCorrectId);
+        const list = affinitiesByBaseId.get(baseId) ?? [];
+        list.push({
+          id,
+          affinity,
+          reinforceTypeId,
+          attackElementCorrectId,
+          damage,
+          scaling,
+          correctTypes,
+          spEffectIds,
+        });
+        affinitiesByBaseId.set(baseId, list);
+      }
+    }
+
+    // Attach affinities & collect used Reinforce, AEC, and StatusEffect rows
+    const reinforceParams: Record<number, ReinforceLevelRow> = {};
+    const attackElementCorrect: Record<number, AttackElementCorrectRow> = {};
+    const statusEffects: Record<number, StatusBuildupValues> = {};
+
+    const collectVariantSpEffects = (
+      spEffectIds: [number, number, number] | undefined,
+      reinforceTypeId: number,
+      maxUpg: number
+    ) => {
+      for (let u = 0; u <= maxUpg; u++) {
+        const rId = reinforceTypeId + u;
+        const rRow = allReinforceRows.get(rId);
+        if (!rRow) continue;
+        reinforceParams[rId] = rRow;
+        if (!spEffectIds) continue;
+        const candidates = [
+          spEffectIds[0] > 0 ? spEffectIds[0] + rRow.spEffectId1 : -1,
+          spEffectIds[1] > 0 ? spEffectIds[1] + rRow.spEffectId2 : -1,
+          spEffectIds[2] > 0 ? spEffectIds[2] + rRow.spEffectId3 : -1,
+        ];
+        for (const sid of candidates) {
+          if (sid > 0 && allStatusEffects.has(sid)) {
+            statusEffects[sid] = allStatusEffects.get(sid)!;
+          }
+        }
+      }
+    };
+
+    for (const w of weapons) {
+      const maxUpg =
+        w.upgradeMaterial === 'Smithing Stone'
+          ? 25
+          : w.upgradeMaterial === 'Somber Smithing Stone'
+            ? 10
+            : 0;
+      collectVariantSpEffects(w.spEffectIds, w.reinforceTypeId ?? 0, maxUpg);
+      if (w.allowAshOfWar) {
+        const variants = affinitiesByBaseId.get(w.id);
+        if (variants && variants.length > 0) {
+          w.affinities = variants;
+          for (const v of variants) {
+            collectVariantSpEffects(v.spEffectIds, v.reinforceTypeId, maxUpg);
+          }
+        }
+      }
+    }
+
+    for (const aecId of usedAecIds) {
+      const row = allAecRows.get(aecId);
+      if (row) attackElementCorrect[aecId] = row;
     }
 
     weapons.sort((a, b) => a.name.localeCompare(b.name));
@@ -847,6 +1129,9 @@ async function fetchAndParseErdbData(forceRefresh = false): Promise<CachedErdbPa
       ammo,
       tools,
       calcGraphs,
+      reinforceParams,
+      attackElementCorrect,
+      statusEffects,
     };
 
     try {
@@ -911,6 +1196,9 @@ async function startServer() {
         ammo: payload.ammo,
         tools: payload.tools,
         calcGraphs: payload.calcGraphs,
+        reinforceParams: payload.reinforceParams,
+        attackElementCorrect: payload.attackElementCorrect,
+        statusEffects: payload.statusEffects,
       });
     } catch (err) {
       res.status(502).json({

@@ -1,6 +1,7 @@
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { Save } from 'lucide-react';
 import { BuildOverviewView } from './components/BuildOverviewView';
+import { DamageCalculatorView } from './components/DamageCalculatorView';
 import { EquipmentSlotMenuView } from './components/EquipmentSlotMenuView';
 import { LevelUpMenuView } from './components/LevelUpMenuView';
 import { SavedBuildsView } from './components/SavedBuildsView';
@@ -12,6 +13,7 @@ import {
   AmmoItem,
   AppSettings,
   ArmorItem,
+  AttackElementCorrectRow,
   Attributes,
   CalcCorrectGraphRow,
   CharacterProfile,
@@ -21,9 +23,12 @@ import {
   ProgressionMilestone,
   ProgressionPlan,
   QuickItem,
+  ReinforceLevelRow,
   SpellItem,
+  StatusBuildupValues,
   TalismanItem,
   WeaponItem,
+  WeaponUpgradeConfig,
   WorkspaceBackup,
 } from './types/character';
 import { DEFAULT_CALC_GRAPHS } from './utils/derivedStats';
@@ -59,6 +64,7 @@ function downloadJsonFile(filename: string, content: string) {
 const MENU_TABS: Array<{ id: MenuTab; label: string }> = [
   { id: 'status', label: 'Status' },
   { id: 'equipment', label: 'Equipment' },
+  { id: 'damage', label: 'Damage Calc' },
   { id: 'map', label: 'Map' },
   { id: 'levelup', label: 'Level Up' },
   { id: 'overview', label: 'Build Overview' },
@@ -106,6 +112,11 @@ export default function App() {
   const [tools, setTools] = useState<QuickItem[]>([]);
   const [calcGraphs, setCalcGraphs] =
     useState<Record<number, CalcCorrectGraphRow>>(DEFAULT_CALC_GRAPHS);
+  const [reinforceParams, setReinforceParams] = useState<Record<number, ReinforceLevelRow>>({});
+  const [attackElementCorrect, setAttackElementCorrect] = useState<
+    Record<number, AttackElementCorrectRow>
+  >({});
+  const [statusEffects, setStatusEffects] = useState<Record<number, StatusBuildupValues>>({});
   const [erdbLoading, setErdbLoading] = useState(true);
   const [erdbError, setErdbError] = useState<string | null>(null);
   const [erdbRepo, setErdbRepo] = useState('https://github.com/EldenRingDatabase/erdb');
@@ -139,6 +150,9 @@ export default function App() {
       if (catalog.calcGraphs && Object.keys(catalog.calcGraphs).length > 0) {
         setCalcGraphs(catalog.calcGraphs);
       }
+      if (catalog.reinforceParams) setReinforceParams(catalog.reinforceParams);
+      if (catalog.attackElementCorrect) setAttackElementCorrect(catalog.attackElementCorrect);
+      if (catalog.statusEffects) setStatusEffects(catalog.statusEffects);
       setErdbRepo(catalog.sourceRepo);
       setErdbVersion(catalog.regulationVersion);
     } catch (err) {
@@ -393,6 +407,16 @@ export default function App() {
     });
   };
 
+  const handleUpdateWeaponConfig = (weaponId: number, config: WeaponUpgradeConfig) => {
+    updateActiveCharacter((char) => ({
+      ...char,
+      weaponConfigs: {
+        ...(char.weaponConfigs || {}),
+        [String(weaponId)]: config,
+      },
+    }));
+  };
+
   const handleUpdateSettings = (nextSettings: AppSettings) => {
     commitWorkspaceUpdate((prev) => ({ ...prev, settings: nextSettings }));
   };
@@ -610,6 +634,9 @@ export default function App() {
                 armor={armor}
                 talismans={talismans}
                 calcGraphs={calcGraphs}
+                reinforceParams={reinforceParams}
+                attackElementCorrect={attackElementCorrect}
+                statusEffects={statusEffects}
                 twoHandingStrength={workspace.settings.twoHandingStrengthBonus}
                 onToggleTwoHanding={() =>
                   handleUpdateSettings({
@@ -642,6 +669,29 @@ export default function App() {
                   setFocusedMapItemKey(itemKey);
                   setActiveTab('map');
                 }}
+                loadingErdb={erdbLoading}
+              />
+            )}
+
+            {activeTab === 'damage' && activeCharacter && (
+              <DamageCalculatorView
+                character={activeCharacter}
+                weapons={weapons}
+                talismans={talismans}
+                ammo={ammo}
+                spells={spells}
+                calcGraphs={calcGraphs}
+                reinforceParams={reinforceParams}
+                attackElementCorrect={attackElementCorrect}
+                statusEffects={statusEffects}
+                twoHandingStrength={workspace.settings.twoHandingStrengthBonus}
+                onToggleTwoHanding={() =>
+                  handleUpdateSettings({
+                    ...workspace.settings,
+                    twoHandingStrengthBonus: !workspace.settings.twoHandingStrengthBonus,
+                  })
+                }
+                onUpdateWeaponConfig={handleUpdateWeaponConfig}
                 loadingErdb={erdbLoading}
               />
             )}

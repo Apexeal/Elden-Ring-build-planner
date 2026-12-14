@@ -8,11 +8,19 @@ import {
 } from '../data/startingClasses';
 import {
   ArmorItem,
+  AttackElementCorrectRow,
   CalcCorrectGraphRow,
   CharacterProfile,
+  ReinforceLevelRow,
+  StatusBuildupValues,
   TalismanItem,
   WeaponItem,
 } from '../types/character';
+import {
+  AFFINITY_LABEL_MAP,
+  calculateWeaponAttack,
+  getDefaultUpgradeLevel,
+} from '../utils/damageCalculator';
 import { calculateDerivedStats } from '../utils/derivedStats';
 import { getWeaponRequirementStatus } from '../utils/validation';
 
@@ -22,6 +30,9 @@ interface StatusMenuViewProps {
   armor: ArmorItem[];
   talismans: TalismanItem[];
   calcGraphs: Record<number, CalcCorrectGraphRow>;
+  reinforceParams?: Record<number, ReinforceLevelRow>;
+  attackElementCorrect?: Record<number, AttackElementCorrectRow>;
+  statusEffects?: Record<number, StatusBuildupValues>;
   twoHandingStrength: boolean;
   onToggleTwoHanding: () => void;
 }
@@ -32,6 +43,9 @@ export const StatusMenuView: React.FC<StatusMenuViewProps> = ({
   armor,
   talismans,
   calcGraphs,
+  reinforceParams = {},
+  attackElementCorrect = {},
+  statusEffects = {},
   twoHandingStrength,
   onToggleTwoHanding,
 }) => {
@@ -78,19 +92,35 @@ export const StatusMenuView: React.FC<StatusMenuViewProps> = ({
       );
     }
 
-    const baseAttack =
-      weapon.damage.physical +
-      weapon.damage.magic +
-      weapon.damage.fire +
-      weapon.damage.lightning +
-      weapon.damage.holy;
-    const req = getWeaponRequirementStatus(weapon, activeAttrs, twoHandingStrength);
+    const cfg = character.weaponConfigs?.[String(weapon.id)];
+    const affinity = cfg?.affinity ?? 'standard';
+    const upgradeLevel = cfg?.upgradeLevel ?? getDefaultUpgradeLevel(weapon);
+    const atk = calculateWeaponAttack(weapon, activeAttrs, {
+      affinity,
+      upgradeLevel,
+      twoHanding: twoHandingStrength,
+      calcGraphs,
+      reinforceParams,
+      attackElementCorrect,
+      statusEffects,
+    });
+    const req = getWeaponRequirementStatus(
+      weapon,
+      activeAttrs,
+      twoHandingStrength && !weapon.isDualBlade
+    );
+    const suffix =
+      (affinity !== 'standard' ? ` ${AFFINITY_LABEL_MAP[affinity]}` : '') +
+      (atk.maxUpgradeLevel > 0 ? ` +${atk.upgradeLevel}` : '');
 
     return (
       <div key={label} className="flex items-center justify-between gap-4 py-0.5 text-sm">
         <div className="min-w-0 flex items-baseline gap-2">
           <span className="text-[#DDD9CC] shrink-0">{label}</span>
-          <span className="text-xs text-[#969A98] truncate">({weapon.name})</span>
+          <span className="text-xs text-[#969A98] truncate">
+            ({weapon.name}
+            {suffix})
+          </span>
         </div>
         <span
           className={`font-mono-num shrink-0 ${
@@ -98,11 +128,13 @@ export const StatusMenuView: React.FC<StatusMenuViewProps> = ({
           }`}
           title={
             req.met
-              ? `Base Attack Power of ${weapon.name}`
+              ? atk.isCatalyst
+                ? `${weapon.name}${suffix} · Spell Buff ${atk.spellBuff}`
+                : `${weapon.name}${suffix} · ${Math.floor(atk.baseTotal)} Base + ${Math.floor(atk.scalingTotal)} Scaling`
               : `Missing requirements: ${req.missing.map((m) => `${m.label} ${m.required}`).join(', ')}`
           }
         >
-          {baseAttack}
+          {atk.isCatalyst ? `${atk.spellBuff} SB` : atk.displayAr}
           {!req.met ? ' !' : ''}
         </span>
       </div>
@@ -267,13 +299,13 @@ export const StatusMenuView: React.FC<StatusMenuViewProps> = ({
 
         {/* RIGHT COLUMN: Attack Power, Defense/Damage Negation, Resistance */}
         <div className="lg:col-span-7 space-y-5 lg:border-l lg:border-[#665D4B]/50 lg:pl-8">
-          {/* Attack Power (Base Damage from ERDB) */}
+          {/* Attack Power (Scaled AR from ERDB) */}
           <div className="space-y-1.5 border-b er-divider pb-4">
             <div className="flex items-center justify-between pb-1">
               <span className="text-xs uppercase tracking-wider text-[#B49A62]">
-                Attack Power (Base)
+                Attack Power
               </span>
-              <span className="text-[11px] text-[#969A98]">Equipped Armaments</span>
+              <span className="text-[11px] text-[#969A98]">Scaled AR / Spell Buff</span>
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-1">
               <div className="space-y-1">

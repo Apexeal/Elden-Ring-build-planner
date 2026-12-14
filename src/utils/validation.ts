@@ -546,6 +546,8 @@ export function normalizeCharacterProfile(
     acquiredItemKeys: Array.isArray(raw.acquiredItemKeys)
       ? raw.acquiredItemKeys.map((k) => String(k).trim()).filter(Boolean)
       : [],
+    weaponConfigs:
+      raw.weaponConfigs && typeof raw.weaponConfigs === 'object' ? raw.weaponConfigs : undefined,
     createdAt: raw.createdAt || now,
     updatedAt: raw.updatedAt || now,
   };

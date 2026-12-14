@@ -66,6 +66,26 @@ export interface EquipmentSlots {
   quickItems: Array<number | null>;
 }
 
+export type WeaponAffinityId =
+  | 'standard'
+  | 'heavy'
+  | 'keen'
+  | 'quality'
+  | 'fire'
+  | 'flameArt'
+  | 'lightning'
+  | 'sacred'
+  | 'magic'
+  | 'cold'
+  | 'poison'
+  | 'blood'
+  | 'occult';
+
+export interface WeaponUpgradeConfig {
+  affinity: WeaponAffinityId;
+  upgradeLevel: number;
+}
+
 export interface CharacterProfile {
   id: string;
   schemaVersion: number;
@@ -84,6 +104,7 @@ export interface CharacterProfile {
   goals: string;
   tags: string[];
   acquiredItemKeys?: string[];
+  weaponConfigs?: Record<string, WeaponUpgradeConfig>;
   createdAt: string;
   updatedAt: string;
 }
@@ -136,10 +157,80 @@ export interface WeaponGuard {
   guardBoost: number;
 }
 
+export interface WeaponCorrectTypes {
+  physical: number;
+  magic: number;
+  fire: number;
+  lightning: number;
+  holy: number;
+  poison: number;
+  blood: number;
+  sleep: number;
+  madness: number;
+}
+
+export interface StatusBuildupValues {
+  poison?: number;
+  scarletRot?: number;
+  blood?: number;
+  frost?: number;
+  sleep?: number;
+  madness?: number;
+}
+
+export interface WeaponAffinityVariant {
+  id: number;
+  affinity: WeaponAffinityId;
+  reinforceTypeId: number;
+  attackElementCorrectId: number;
+  damage: WeaponDamage;
+  scaling: WeaponScaling;
+  correctTypes: WeaponCorrectTypes;
+  spEffectIds?: [number, number, number];
+}
+
+export interface ReinforceLevelRow {
+  physicsAtkRate: number;
+  magicAtkRate: number;
+  fireAtkRate: number;
+  thunderAtkRate: number;
+  darkAtkRate: number;
+  correctStrengthRate: number;
+  correctAgilityRate: number;
+  correctMagicRate: number;
+  correctFaithRate: number;
+  correctLuckRate: number;
+  spEffectId1: number;
+  spEffectId2: number;
+  spEffectId3: number;
+}
+
+export interface AttackElementCorrectRow {
+  id: number;
+  // Order: [physical, magic, fire, lightning, holy]
+  isStrength: [boolean, boolean, boolean, boolean, boolean];
+  isDexterity: [boolean, boolean, boolean, boolean, boolean];
+  isIntelligence: [boolean, boolean, boolean, boolean, boolean];
+  isFaith: [boolean, boolean, boolean, boolean, boolean];
+  isArcane: [boolean, boolean, boolean, boolean, boolean];
+  overwriteStrength?: [number, number, number, number, number];
+  overwriteDexterity?: [number, number, number, number, number];
+  overwriteIntelligence?: [number, number, number, number, number];
+  overwriteFaith?: [number, number, number, number, number];
+  overwriteArcane?: [number, number, number, number, number];
+  influenceStrength?: [number, number, number, number, number];
+  influenceDexterity?: [number, number, number, number, number];
+  influenceIntelligence?: [number, number, number, number, number];
+  influenceFaith?: [number, number, number, number, number];
+  influenceArcane?: [number, number, number, number, number];
+}
+
 export interface WeaponItem {
   id: number;
   name: string;
   category: string;
+  wepType?: number;
+  isDualBlade?: boolean;
   weight: number;
   requirements: WeaponRequirements;
   scaling: WeaponScaling;
@@ -151,6 +242,11 @@ export interface WeaponItem {
   skillFpCost?: number;
   upgradeMaterial: 'None' | 'Smithing Stone' | 'Somber Smithing Stone';
   allowAshOfWar: boolean;
+  reinforceTypeId?: number;
+  attackElementCorrectId?: number;
+  correctTypes?: WeaponCorrectTypes;
+  spEffectIds?: [number, number, number];
+  affinities?: WeaponAffinityVariant[];
   description: string;
   image?: string;
 }
@@ -299,11 +395,12 @@ export interface ErItemLocationsData {
   items: Record<string, ItemLocationEntry[]>;
 }
 
-export type MenuTab = 'status' | 'equipment' | 'map' | 'levelup' | 'overview' | 'builds';
+export type MenuTab = 'status' | 'equipment' | 'damage' | 'map' | 'levelup' | 'overview' | 'builds';
 
 export type AppSection =
   | 'status'
   | 'equipment'
+  | 'damage'
   | 'map'
   | 'levelup'
   | 'overview'
