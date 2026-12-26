@@ -1,5 +1,7 @@
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { Save } from 'lucide-react';
+import { BackgroundMusicPlayer } from './components/BackgroundMusicPlayer';
+import { BossDirectoryView } from './components/BossDirectoryView';
 import { BuildOverviewView } from './components/BuildOverviewView';
 import { DamageCalculatorView } from './components/DamageCalculatorView';
 import { EquipmentSlotMenuView } from './components/EquipmentSlotMenuView';
@@ -8,6 +10,7 @@ import { SavedBuildsView } from './components/SavedBuildsView';
 import { StatusMenuView } from './components/StatusMenuView';
 import { WorldMapView } from './components/WorldMapView';
 import { calculateLevelFromAttributes, getStartingClass } from './data/startingClasses';
+import { fetchErBossDatabase } from './services/bossClient';
 import { fetchErdbCatalog, fetchErItemLocations } from './services/erdbClient';
 import {
   AmmoItem,
@@ -15,6 +18,7 @@ import {
   ArmorItem,
   AttackElementCorrectRow,
   Attributes,
+  BossRecord,
   CalcCorrectGraphRow,
   CharacterProfile,
   EquipmentSlots,
@@ -31,6 +35,7 @@ import {
   WeaponUpgradeConfig,
   WorkspaceBackup,
 } from './types/character';
+import { ErdbCatalogMaps, buildBossesByItemKeyMap } from './utils/bossIndex';
 import { DEFAULT_CALC_GRAPHS } from './utils/derivedStats';
 import {
   ImportResult,
@@ -64,12 +69,25 @@ function downloadJsonFile(filename: string, content: string) {
 const MENU_TABS: Array<{ id: MenuTab; label: string }> = [
   { id: 'status', label: 'Status' },
   { id: 'equipment', label: 'Equipment' },
+  { id: 'bosses', label: 'Bosses' },
   { id: 'damage', label: 'Damage Calc' },
   { id: 'map', label: 'Map' },
   { id: 'levelup', label: 'Level Up' },
   { id: 'overview', label: 'Build Overview' },
   { id: 'builds', label: 'Saved Builds' },
 ];
+
+function parseBossHash(hash: string): { tab: 'bosses'; bossId: string | null } | null {
+  const cleaned = hash.replace(/^#/, '');
+  if (cleaned === 'bosses' || cleaned === 'bosses/') {
+    return { tab: 'bosses', bossId: null };
+  }
+  if (cleaned.startsWith('bosses/')) {
+    const id = decodeURIComponent(cleaned.slice('bosses/'.length).trim());
+    return { tab: 'bosses', bossId: id || null };
+  }
+  return null;
+}
 
 export default function App() {
   const initialLoad = useMemo(() => loadWorkspace(), []);
@@ -94,7 +112,15 @@ export default function App() {
     return seeded;
   });
 
-  const [activeTab, setActiveTab] = useState<MenuTab>('equipment');
+  const initialBossHash = useMemo(
+    () => (typeof window !== 'undefined' ? parseBossHash(window.location.hash) : null),
+    []
+  );
+  const [activeTab, setActiveTab] = useState<MenuTab>(initialBossHash ? 'bosses' : 'equipment');
+  const [selectedBossId, setSelectedBossId] = useState<string | null>(
+    initialBossHash?.bossId ?? null
+  );
+  const [focusedDamagePresetId, setFocusedDamagePresetId] = useState<string | null>(null);
   const [hasUnsavedChanges, setHasUnsavedChanges] = useState(false);
   const [lastSavedAt, setLastSavedAt] = useState<string | null>(
     initialLoad.workspace.exportedAt || null
@@ -127,6 +153,11 @@ export default function App() {
   const [locationsLoading, setLocationsLoading] = useState(true);
   const [locationsError, setLocationsError] = useState<string | null>(null);
   const [focusedMapItemKey, setFocusedMapItemKey] = useState<string | null>(null);
+
+  // Boss database state
+  const [bosses, setBosses] = useState<BossRecord[]>([]);
+  const [bossesLoading, setBossesLoading] = useState(true);
+  const [bossesError, setBossesError] = useState<string | null>(null);
 
   const activeCharacter = useMemo(
     () =>
@@ -164,8 +195,24 @@ export default function App() {
     }
   }, []);
 
+  const loadBossData = useCallback(async (forceRefresh = false) => {
+    setBossesLoading(true);
+    setBossesError(null);
+    try {
+      const db = await fetchErBossDatabase(forceRefresh);
+      setBosses(db.bosses);
+    } catch (err) {
+      setBossesError(
+        err instanceof Error ? err.message : 'Unable to load boss database.'
+      );
+    } finally {
+      setBossesLoading(false);
+    }
+  }, []);
+
   useEffect(() => {
     loadErdbData(false);
+    loadBossData(false);
     setLocationsLoading(true);
     fetchErItemLocations()
       .then((data) => {
@@ -176,7 +223,64 @@ export default function App() {
         setLocationsError(err instanceof Error ? err.message : 'Unable to load map coordinates.');
       })
       .finally(() => setLocationsLoading(false));
-  }, [loadErdbData]);
+  }, [loadErdbData, loadBossData]);
+
+  // Keep #bosses and #bosses/<id> synced for direct links and Back/Forward navigation.
+  useEffect(() => {
+    const onHashChange = () => {
+      const parsed = parseBossHash(window.location.hash);
+      if (parsed) {
+        setActiveTab('bosses');
+        setSelectedBossId(parsed.bossId);
+      }
+    };
+    window.addEventListener('hashchange', onHashChange);
+    return () => window.removeEventListener('hashchange', onHashChange);
+  }, []);
+
+  const handleSelectBoss = useCallback((bossId: string | null) => {
+    setSelectedBossId(bossId);
+    setActiveTab('bosses');
+    if (typeof window !== 'undefined') {
+      const targetHash = bossId ? `#bosses/${encodeURIComponent(bossId)}` : '#bosses';
+      if (window.location.hash !== targetHash) {
+        window.history.pushState(null, '', targetHash);
+      }
+    }
+  }, []);
+
+  const handleSelectTab = useCallback((tab: MenuTab) => {
+    setActiveTab(tab);
+    if (typeof window !== 'undefined') {
+      if (tab === 'bosses') {
+        const targetHash = selectedBossId
+          ? `#bosses/${encodeURIComponent(selectedBossId)}`
+          : '#bosses';
+        if (window.location.hash !== targetHash) {
+          window.history.replaceState(null, '', targetHash);
+        }
+      } else if (parseBossHash(window.location.hash)) {
+        window.history.replaceState(null, '', window.location.pathname + window.location.search);
+      }
+    }
+  }, [selectedBossId]);
+
+  const catalogMaps = useMemo<ErdbCatalogMaps>(
+    () => ({
+      weaponsById: new Map(weapons.map((w) => [w.id, w])),
+      armorById: new Map(armor.map((a) => [a.id, a])),
+      talismansById: new Map(talismans.map((t) => [t.id, t])),
+      spellsById: new Map(spells.map((s) => [s.id, s])),
+      ammoById: new Map(ammo.map((a) => [a.id, a])),
+      toolsById: new Map(tools.map((q) => [q.id, q])),
+    }),
+    [weapons, armor, talismans, spells, ammo, tools]
+  );
+
+  const bossesByItemKey = useMemo(
+    () => buildBossesByItemKeyMap(bosses),
+    [bosses]
+  );
 
   const showToast = useCallback((msg: string) => {
     setToastMessage(msg);
@@ -525,8 +629,8 @@ export default function App() {
                 <button
                   key={tab.id}
                   type="button"
-                  onClick={() => setActiveTab(tab.id)}
-                  className={`px-3 sm:px-3.5 py-1.5 text-xs sm:text-sm font-display tracking-wide transition-colors whitespace-nowrap cursor-pointer border-b-2 ${
+                  onClick={() => handleSelectTab(tab.id)}
+                  className={`px-2.5 sm:px-3 py-1.5 text-xs sm:text-[13px] font-display tracking-wide transition-colors whitespace-nowrap cursor-pointer border-b-2 ${
                     active
                       ? 'border-[#B49A62] text-[#DDD9CC] bg-[#34383A]/85'
                       : 'border-transparent text-[#81745A] hover:text-[#DDD9CC] hover:bg-[#34383A]/40'
@@ -554,6 +658,8 @@ export default function App() {
                 ))}
               </select>
             )}
+
+            <BackgroundMusicPlayer />
 
             <button
               type="button"
@@ -610,7 +716,7 @@ export default function App() {
           </div>
         )}
 
-        {!activeCharacter && activeTab !== 'builds' ? (
+        {!activeCharacter && activeTab !== 'builds' && activeTab !== 'bosses' ? (
           <div className="er-panel p-8 text-center space-y-3">
             <div className="font-display text-base text-[#B49A62]">No Active Character Selected</div>
             <p className="text-xs text-[#969A98]">
@@ -667,9 +773,32 @@ export default function App() {
                 onUpdateEquipmentSlots={handleUpdateEquipmentSlots}
                 onLocateItem={(itemKey) => {
                   setFocusedMapItemKey(itemKey);
-                  setActiveTab('map');
+                  handleSelectTab('map');
                 }}
+                bossesByItemKey={bossesByItemKey}
+                onOpenBoss={(bossId) => handleSelectBoss(bossId)}
                 loadingErdb={erdbLoading}
+              />
+            )}
+
+            {activeTab === 'bosses' && (
+              <BossDirectoryView
+                bosses={bosses}
+                loading={bossesLoading}
+                error={bossesError}
+                selectedBossId={selectedBossId}
+                onSelectBoss={handleSelectBoss}
+                onRetry={() => loadBossData(true)}
+                catalogMaps={catalogMaps}
+                locationsData={locationsData}
+                onLocateItem={(itemKey) => {
+                  setFocusedMapItemKey(itemKey);
+                  handleSelectTab('map');
+                }}
+                onOpenDamageCalc={(presetId) => {
+                  setFocusedDamagePresetId(presetId);
+                  handleSelectTab('damage');
+                }}
               />
             )}
 
@@ -692,6 +821,8 @@ export default function App() {
                   })
                 }
                 onUpdateWeaponConfig={handleUpdateWeaponConfig}
+                focusedTargetPresetId={focusedDamagePresetId}
+                onClearFocusedTargetPreset={() => setFocusedDamagePresetId(null)}
                 loadingErdb={erdbLoading}
               />
             )}

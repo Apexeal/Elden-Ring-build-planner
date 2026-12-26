@@ -1,0 +1,3062 @@
+{
+  "version": "1.10.0-phase1",
+  "schemaVersion": 1,
+  "updatedAt": "2026-12-22",
+  "bosses": [
+    {
+      "id": "godrick-the-grafted",
+      "name": "Godrick the Grafted",
+      "title": "Lord of Stormveil",
+      "image": "https://eldenring.fanapis.com/images/bosses/17f6953f0d5l0i1uthl5j30bc50wdo.png",
+      "description": "The Shardbearer ruling Stormveil Castle in Limgrave, infamous for grafting the limbs of Tarnished and eventually a dragon head onto his body.",
+      "category": "Shardbearer",
+      "region": "Limgrave",
+      "subLocation": "Stormveil Castle",
+      "optional": true,
+      "requirementNote": "Optional individually, but defeating any two Shardbearers is required to break the seal on Leyndell, Royal Capital.",
+      "prerequisites": [
+        "Reach Stormveil Castle in Stormhill (recommended after Margit, the Fell Omen)."
+      ],
+      "encounters": [
+        {
+          "id": "godrick-stormveil",
+          "label": "Primary Encounter",
+          "region": "Limgrave",
+          "subLocation": "Stormveil Castle",
+          "nearestGrace": "Godrick the Grafted",
+          "isPrimary": true,
+          "coordinates": {
+            "master": "M00",
+            "px": 3100,
+            "py": 6463
+          }
+        }
+      ],
+      "health": {
+        "total": 6080,
+        "ngCycle": "NG",
+        "note": "Single health bar spanning both phases."
+      },
+      "defense": null,
+      "negations": null,
+      "resistances": [],
+      "resistancesUnknown": true,
+      "immunities": [],
+      "immunitiesUnknown": true,
+      "weaknesses": [
+        "Slash",
+        "Pierce",
+        "Hemorrhage (Bleed)",
+        "Frostbite",
+        "Scarlet Rot"
+      ],
+      "rewards": {
+        "runes": 20000,
+        "remembrance": "Remembrance of the Grafted",
+        "greatRune": "Godrick's Great Rune",
+        "otherDrops": []
+      },
+      "associatedEquipment": [
+        {
+          "itemKey": "weapon:15040000",
+          "kind": "weapon",
+          "id": 15040000,
+          "relation": "remembrance_weapon",
+          "acquisitionNote": "Remembrance of the Grafted"
+        },
+        {
+          "itemKey": "weapon:21060000",
+          "kind": "weapon",
+          "id": 21060000,
+          "relation": "remembrance_weapon",
+          "acquisitionNote": "Remembrance of the Grafted (2,000 Runes)"
+        },
+        {
+          "itemKey": "weapon:5030000",
+          "kind": "weapon",
+          "id": 5030000,
+          "relation": "quest_reward",
+          "acquisitionNote": "Gifted by Sorcerer Rogier (+8) after defeating Godrick"
+        }
+      ],
+      "associatedSpells": [],
+      "combatNotes": [
+        "Transitions into Phase 2 at roughly half health by grafting a severed dragon head to his left arm.",
+        "Defeating him unlocks the Divine Tower of Limgrave to restore Godrick's Great Rune."
+      ],
+      "dataVerification": {
+        "statsSource": "partial",
+        "notes": "HP and equipment links verified; exact numeric negation percentages pending datamine import."
+      }
+    },
+    {
+      "id": "rennala-queen-of-the-full-moon",
+      "name": "Rennala, Queen of the Full Moon",
+      "title": "Head of the Carian Royal Family",
+      "image": null,
+      "description": "The Shardbearer residing in the Grand Library of the Academy of Raya Lucaria, wielding full-moon sorcery in defense of her amber egg.",
+      "category": "Shardbearer",
+      "region": "Liurnia of the Lakes",
+      "subLocation": "Academy of Raya Lucaria",
+      "optional": true,
+      "requirementNote": "Optional individually, but defeating any two Shardbearers unlocks Leyndell, Royal Capital. Required to unlock stat rebirth.",
+      "prerequisites": [
+        "Obtain an Academy Glintstone Key to enter the Academy of Raya Lucaria.",
+        "Defeat the Red Wolf of Radagon."
+      ],
+      "encounters": [
+        {
+          "id": "rennala-academy",
+          "label": "Grand Library",
+          "region": "Liurnia of the Lakes",
+          "subLocation": "Academy of Raya Lucaria",
+          "nearestGrace": "Raya Lucaria Grand Library",
+          "isPrimary": true,
+          "coordinates": null
+        }
+      ],
+      "health": {
+        "total": null,
+        "ngCycle": "NG",
+        "note": "Two distinct phase health bars; exact verified values pending datamine import."
+      },
+      "defense": null,
+      "negations": null,
+      "resistances": [
+        "Magic"
+      ],
+      "immunities": [],
+      "immunitiesUnknown": true,
+      "weaknesses": [
+        "Physical damage (Standard, Slash, Pierce)"
+      ],
+      "rewards": {
+        "runes": 40000,
+        "remembrance": "Remembrance of the Full Moon Queen",
+        "greatRune": "Great Rune of the Unborn",
+        "otherDrops": [
+          "Unlocks Attribute Rebirth (with Larval Tear)"
+        ]
+      },
+      "associatedEquipment": [
+        {
+          "itemKey": "weapon:33090000",
+          "kind": "weapon",
+          "id": 33090000,
+          "relation": "remembrance_weapon",
+          "acquisitionNote": "Remembrance of The Full Moon Queen"
+        },
+        {
+          "itemKey": "armor:510200",
+          "kind": "armor",
+          "id": 510200,
+          "relation": "boss_shop_unlock",
+          "acquisitionNote": "Enia - Rennala (7,000 Runes)"
+        },
+        {
+          "itemKey": "armor:510000",
+          "kind": "armor",
+          "id": 510000,
+          "relation": "boss_shop_unlock",
+          "acquisitionNote": "Enia - Rennala (7,000 Runes)"
+        },
+        {
+          "itemKey": "armor:510300",
+          "kind": "armor",
+          "id": 510300,
+          "relation": "boss_shop_unlock",
+          "acquisitionNote": "Enia - Rennala (7,000 Runes)"
+        },
+        {
+          "itemKey": "armor:510100",
+          "kind": "armor",
+          "id": 510100,
+          "relation": "boss_shop_unlock",
+          "acquisitionNote": "Enia - Rennala (10,000 Runes)"
+        }
+      ],
+      "associatedSpells": [
+        {
+          "itemKey": "spell:4360",
+          "kind": "spell",
+          "id": 4360,
+          "relation": "remembrance_spell",
+          "acquisitionNote": "Remembrance of The Full Moon Queen"
+        }
+      ],
+      "combatNotes": [
+        "Phase 1 requires breaking the glowing aura of singing juvenile scholars to lower her protective barrier.",
+        "Very high Magic resistance; physical backup armaments are recommended for sorcery builds."
+      ],
+      "dataVerification": {
+        "statsSource": "partial",
+        "notes": "Equipment/armor links and general Magic resistance verified; exact numeric HP and negation table pending."
+      }
+    },
+    {
+      "id": "starscourge-radahn",
+      "name": "Starscourge Radahn",
+      "title": "Conqueror of the Stars",
+      "image": "https://eldenring.fanapis.com/images/bosses/17f69dc74fdl0i1v1wz3qrzn19aps8.png",
+      "description": "A colossal Shardbearer holding the very stars in stasis across the Wailing Dunes of Caelid, stricken mad by Scarlet Rot.",
+      "category": "Shardbearer",
+      "region": "Caelid",
+      "subLocation": "Wailing Dunes (Redmane Castle)",
+      "optional": true,
+      "requirementNote": "Optional individually, but counts as one of the two Shardbearers for Leyndell. Required to open Nokron, Eternal City.",
+      "prerequisites": [
+        "Trigger the Radahn Festival at Redmane Castle (via Ranni's questline or reaching Altus Plateau)."
+      ],
+      "encounters": [
+        {
+          "id": "radahn-wailing-dunes",
+          "label": "Wailing Dunes",
+          "region": "Caelid",
+          "subLocation": "Wailing Dunes",
+          "nearestGrace": "Starscourge Radahn",
+          "isPrimary": true,
+          "coordinates": {
+            "master": "M00",
+            "px": 6229,
+            "py": 6826
+          }
+        }
+      ],
+      "health": {
+        "total": null,
+        "ngCycle": "NG",
+        "note": "Single health bar; exact verified NG HP pending datamine confirmation."
+      },
+      "defense": null,
+      "negations": null,
+      "resistances": [],
+      "resistancesUnknown": true,
+      "immunities": [],
+      "immunitiesUnknown": true,
+      "weaknesses": [
+        "Scarlet Rot",
+        "Hemorrhage (Bleed)",
+        "Frostbite"
+      ],
+      "rewards": {
+        "runes": 70000,
+        "remembrance": "Remembrance of the Starscourge",
+        "greatRune": "Radahn's Great Rune",
+        "otherDrops": []
+      },
+      "associatedEquipment": [
+        {
+          "itemKey": "weapon:42000000",
+          "kind": "weapon",
+          "id": 42000000,
+          "relation": "remembrance_weapon",
+          "acquisitionNote": "Remembrance of the Starscourge"
+        },
+        {
+          "itemKey": "weapon:4050000",
+          "kind": "weapon",
+          "id": 4050000,
+          "relation": "remembrance_weapon",
+          "acquisitionNote": "Remembrance of the Starscourge"
+        },
+        {
+          "itemKey": "armor:470200",
+          "kind": "armor",
+          "id": 470200,
+          "relation": "boss_shop_unlock",
+          "acquisitionNote": "Enia - Radahn (8,000 Runes)"
+        },
+        {
+          "itemKey": "armor:470300",
+          "kind": "armor",
+          "id": 470300,
+          "relation": "boss_shop_unlock",
+          "acquisitionNote": "Enia - Radahn (8,000 Runes)"
+        },
+        {
+          "itemKey": "armor:470100",
+          "kind": "armor",
+          "id": 470100,
+          "relation": "boss_shop_unlock",
+          "acquisitionNote": "Enia - Radahn (12,000 Runes)"
+        },
+        {
+          "itemKey": "armor:471100",
+          "kind": "armor",
+          "id": 471100,
+          "relation": "boss_shop_unlock",
+          "acquisitionNote": "Enia - Radahn (12,000 Runes) — Alter Radahn's Lion Armor"
+        },
+        {
+          "itemKey": "armor:470000",
+          "kind": "armor",
+          "id": 470000,
+          "relation": "boss_shop_unlock",
+          "acquisitionNote": "Enia - Radahn (8,000 Runes)"
+        },
+        {
+          "itemKey": "ammo:51040000",
+          "kind": "ammo",
+          "id": 51040000,
+          "relation": "boss_shop_unlock",
+          "acquisitionNote": "Enia - Radahn (800 Runes)"
+        }
+      ],
+      "associatedSpells": [],
+      "combatNotes": [
+        "Multiple NPC festival champions can be summoned via golden signs scattered across the dunes.",
+        "Defeating Radahn triggers a falling star that opens the crater to Nokron, Eternal City in Limgrave."
+      ],
+      "dataVerification": {
+        "statsSource": "partial",
+        "notes": "Map grace coordinate, remembrance drops, and Enia shop armor/ammo verified from repo data."
+      }
+    },
+    {
+      "id": "rykard-lord-of-blasphemy",
+      "name": "Rykard, Lord of Blasphemy",
+      "title": "Praetor of Volcano Manor",
+      "image": "https://eldenring.fanapis.com/images/bosses/17f696d979al0i1v1775oof02bi8oh.png",
+      "description": "The Shardbearer who fed himself to the God-Devouring Serpent beneath Volcano Manor on Mt. Gelmir.",
+      "category": "Shardbearer",
+      "region": "Mt. Gelmir",
+      "subLocation": "Volcano Manor (Audience Pathway)",
+      "optional": true,
+      "requirementNote": "Optional individually, but counts as one of the two Shardbearers for Leyndell.",
+      "prerequisites": [
+        "Reach the Audience Pathway via Volcano Manor contracts or exploring the Prison Town legacy dungeon."
+      ],
+      "encounters": [
+        {
+          "id": "rykard-volcano-manor",
+          "label": "Audience Pathway",
+          "region": "Mt. Gelmir",
+          "subLocation": "Volcano Manor",
+          "nearestGrace": "Rykard, Lord of Blasphemy",
+          "isPrimary": true,
+          "coordinates": {
+            "master": "M00",
+            "px": 2282,
+            "py": 2950
+          }
+        }
+      ],
+      "health": {
+        "total": null,
+        "ngCycle": "NG",
+        "note": "Two full phase health bars (God-Devouring Serpent and Rykard, Lord of Blasphemy); exact values pending datamine confirmation."
+      },
+      "defense": null,
+      "negations": null,
+      "resistances": [
+        "Fire"
+      ],
+      "immunities": [
+        "Death Blight",
+        "Madness"
+      ],
+      "weaknesses": [
+        "Serpent-Hunter (arena weapon)",
+        "Frostbite"
+      ],
+      "rewards": {
+        "runes": 130000,
+        "remembrance": "Remembrance of the Blasphemous",
+        "greatRune": "Rykard's Great Rune",
+        "otherDrops": []
+      },
+      "associatedEquipment": [
+        {
+          "itemKey": "weapon:3140000",
+          "kind": "weapon",
+          "id": 3140000,
+          "relation": "remembrance_weapon",
+          "acquisitionNote": "Remembrance of the Blasphemous"
+        },
+        {
+          "itemKey": "weapon:17030000",
+          "kind": "weapon",
+          "id": 17030000,
+          "relation": "arena_pickup",
+          "acquisitionNote": "World Pickup inside Rykard's Arena (Volcano Manor)"
+        }
+      ],
+      "associatedSpells": [
+        {
+          "itemKey": "spell:4830",
+          "kind": "spell",
+          "id": 4830,
+          "relation": "remembrance_spell",
+          "acquisitionNote": "Remembrance of the Blasphemous"
+        }
+      ],
+      "combatNotes": [
+        "The Serpent-Hunter great spear sits inside the arena entrance and gains extended wind blades exclusively against this boss.",
+        "Very high Fire resistance; avoid fire-only setups when not using the Serpent-Hunter."
+      ],
+      "dataVerification": {
+        "statsSource": "partial",
+        "notes": "Map grace coordinate, Serpent-Hunter arena pickup, and Remembrance items verified from repo data."
+      }
+    },
+    {
+      "id": "morgott-the-omen-king",
+      "name": "Morgott, the Omen King",
+      "title": "Lord of Leyndell",
+      "image": null,
+      "description": "The true identity of Margit, ruling Leyndell as the veiled monarch and last loyal guardian of the Erdtree.",
+      "category": "Shardbearer",
+      "region": "Leyndell, Royal Capital",
+      "subLocation": "Elden Throne",
+      "optional": false,
+      "requirementNote": "Required main progression boss to advance to the Mountaintops of the Giants.",
+      "prerequisites": [
+        "Defeat at least two Shardbearers to break the seal into Leyndell.",
+        "Defeat Godfrey, First Elden Lord (Golden Shade)."
+      ],
+      "encounters": [
+        {
+          "id": "morgott-elden-throne",
+          "label": "Elden Throne",
+          "region": "Leyndell, Royal Capital",
+          "subLocation": "Elden Throne",
+          "nearestGrace": "Elden Throne",
+          "isPrimary": true,
+          "coordinates": {
+            "master": "M00",
+            "px": 4534,
+            "py": 3737
+          }
+        }
+      ],
+      "health": {
+        "total": 10399,
+        "ngCycle": "NG"
+      },
+      "defense": 114,
+      "negations": {
+        "standard": 0,
+        "slash": null,
+        "strike": null,
+        "pierce": null,
+        "magic": 0,
+        "fire": 0,
+        "lightning": 0,
+        "holy": 40
+      },
+      "resistances": [
+        "Holy"
+      ],
+      "immunities": [
+        "Madness"
+      ],
+      "weaknesses": [
+        "Slash",
+        "Margit's Shackle (Phase 1)"
+      ],
+      "damageCalcPresetId": "morgott",
+      "rewards": {
+        "runes": 120000,
+        "remembrance": "Remembrance of the Omen King",
+        "greatRune": "Morgott's Great Rune",
+        "otherDrops": []
+      },
+      "associatedEquipment": [
+        {
+          "itemKey": "weapon:8100000",
+          "kind": "weapon",
+          "id": 8100000,
+          "relation": "remembrance_weapon",
+          "acquisitionNote": "Remembrance of the Omen King"
+        },
+        {
+          "itemKey": "tool:3011",
+          "kind": "tool",
+          "id": 3011,
+          "relation": "remembrance_tool",
+          "acquisitionNote": "Remembrance of the Omen King (5,000 Runes)"
+        }
+      ],
+      "associatedSpells": [],
+      "combatNotes": [
+        "Margit's Shackle can still bind Morgott temporarily during Phase 1.",
+        "Defense and elemental negations match the ERG Damage Calculator preset for Morgott."
+      ],
+      "dataVerification": {
+        "statsSource": "verified_repo",
+        "notes": "Defense (114) and elemental negations pulled directly from src/utils/damageCalculator.ts preset; individual physical sub-type negations left unknown."
+      }
+    },
+    {
+      "id": "mohg-lord-of-blood",
+      "name": "Mohg, Lord of Blood",
+      "title": "Lord of the Mohgwyn Dynasty",
+      "image": "https://eldenring.fanapis.com/images/bosses/17f697f4363l0i1uy2tk9e7g2jqcu.png",
+      "description": "Omen twin of Morgott and Shardbearer residing atop the Mohgwyn Dynasty Mausoleum, serving the Formless Mother.",
+      "category": "Shardbearer",
+      "region": "Mohgwyn Palace",
+      "subLocation": "Mohgwyn Dynasty Mausoleum",
+      "optional": true,
+      "prerequisites": [
+        "Reach Mohgwyn Palace via White Mask Varré's questline or the sending gate in Consecrated Snowfield."
+      ],
+      "encounters": [
+        {
+          "id": "mohg-palace",
+          "label": "Mohgwyn Dynasty Mausoleum",
+          "region": "Mohgwyn Palace",
+          "subLocation": "Mohgwyn Dynasty Mausoleum",
+          "nearestGrace": "Cocoon of the Empyrean",
+          "isPrimary": true,
+          "coordinates": null
+        }
+      ],
+      "health": {
+        "total": 18389,
+        "ngCycle": "NG"
+      },
+      "defense": 119,
+      "negations": {
+        "standard": 10,
+        "slash": null,
+        "strike": null,
+        "pierce": null,
+        "magic": 40,
+        "fire": 80,
+        "lightning": 40,
+        "holy": 40
+      },
+      "resistances": [
+        "Fire",
+        "Magic",
+        "Lightning",
+        "Holy"
+      ],
+      "immunities": [
+        "Madness"
+      ],
+      "weaknesses": [
+        "Physical damage"
+      ],
+      "damageCalcPresetId": "mohg",
+      "rewards": {
+        "runes": 420000,
+        "remembrance": "Remembrance of the Blood Lord",
+        "greatRune": "Mohg's Great Rune",
+        "otherDrops": []
+      },
+      "associatedEquipment": [
+        {
+          "itemKey": "weapon:17010000",
+          "kind": "weapon",
+          "id": 17010000,
+          "relation": "remembrance_weapon",
+          "acquisitionNote": "Remembrance of the Blood Lord"
+        },
+        {
+          "itemKey": "armor:480100",
+          "kind": "armor",
+          "id": 480100,
+          "relation": "boss_shop_unlock",
+          "acquisitionNote": "Enia - Mohg (20,000 Runes)"
+        },
+        {
+          "itemKey": "armor:481100",
+          "kind": "armor",
+          "id": 481100,
+          "relation": "boss_shop_unlock",
+          "acquisitionNote": "Enia - Mohg (20,000 Runes) — Alter Lord of Blood's Robe"
+        }
+      ],
+      "associatedSpells": [
+        {
+          "itemKey": "spell:6310",
+          "kind": "spell",
+          "id": 6310,
+          "relation": "remembrance_spell",
+          "acquisitionNote": "Remembrance of the Blood Lord"
+        }
+      ],
+      "combatNotes": [
+        "The Purifying Crystal Tear in the Flask of Wondrous Physick counters the blood-loss curse during his Phase 2 transition.",
+        "Mohg's Shackle can bind him during Phase 1.",
+        "Defense and elemental negations match the ERG Damage Calculator preset (80% Fire negation)."
+      ],
+      "dataVerification": {
+        "statsSource": "verified_repo",
+        "notes": "Defense (119), elemental negations, and linked items pulled from repo data."
+      }
+    },
+    {
+      "id": "malenia-blade-of-miquella",
+      "name": "Malenia, Blade of Miquella",
+      "title": "Goddess of Rot",
+      "image": "https://eldenring.fanapis.com/images/bosses/17f69a48308l0i1ux3rigvv37tx84f.png",
+      "description": "An Empyrean Shardbearer hidden at the roots of Elphael, Brace of the Haligtree, undefeated swordswoman afflicted with the Scarlet Rot.",
+      "category": "Shardbearer",
+      "region": "Elphael, Brace of the Haligtree",
+      "subLocation": "Haligtree Roots",
+      "optional": true,
+      "prerequisites": [
+        "Assemble both halves of the Haligtree Secret Medallion to reach Consecrated Snowfield.",
+        "Complete Ordina, Liturgical Town and traverse Miquella's Haligtree."
+      ],
+      "encounters": [
+        {
+          "id": "malenia-roots",
+          "label": "Haligtree Roots",
+          "region": "Elphael, Brace of the Haligtree",
+          "subLocation": "Haligtree Roots",
+          "nearestGrace": "Malenia, Goddess of Rot",
+          "isPrimary": true,
+          "coordinates": {
+            "master": "M00",
+            "px": 5593,
+            "py": 881
+          }
+        }
+      ],
+      "health": {
+        "total": 33251,
+        "ngCycle": "NG",
+        "phases": [
+          {
+            "phase": "Phase 1 — Blade of Miquella",
+            "hp": 18473
+          },
+          {
+            "phase": "Phase 2 — Goddess of Rot",
+            "hp": 14778
+          }
+        ]
+      },
+      "defense": 119,
+      "negations": {
+        "standard": 10,
+        "slash": null,
+        "strike": null,
+        "pierce": null,
+        "magic": 20,
+        "fire": 0,
+        "lightning": 20,
+        "holy": 40
+      },
+      "resistances": [
+        "Holy",
+        "Scarlet Rot",
+        "Poison"
+      ],
+      "immunities": [
+        "Death Blight",
+        "Madness"
+      ],
+      "weaknesses": [
+        "Fire",
+        "Frostbite",
+        "Hemorrhage (Bleed)"
+      ],
+      "damageCalcPresetId": "malenia",
+      "rewards": {
+        "runes": 480000,
+        "remembrance": "Remembrance of the Rot Goddess",
+        "greatRune": "Malenia's Great Rune",
+        "otherDrops": []
+      },
+      "associatedEquipment": [
+        {
+          "itemKey": "weapon:9020000",
+          "kind": "weapon",
+          "id": 9020000,
+          "relation": "remembrance_weapon",
+          "acquisitionNote": "Remembrance of the Rot Goddess"
+        },
+        {
+          "itemKey": "armor:770100",
+          "kind": "armor",
+          "id": 770100,
+          "relation": "boss_shop_unlock",
+          "acquisitionNote": "Enia - Malenia (20,000 Runes)"
+        },
+        {
+          "itemKey": "armor:771100",
+          "kind": "armor",
+          "id": 771100,
+          "relation": "boss_shop_unlock",
+          "acquisitionNote": "Enia - Malenia (20,000 Runes) — Alter Malenia's Armor"
+        },
+        {
+          "itemKey": "armor:770200",
+          "kind": "armor",
+          "id": 770200,
+          "relation": "boss_shop_unlock",
+          "acquisitionNote": "Enia - Malenia (12,000 Runes)"
+        },
+        {
+          "itemKey": "armor:770300",
+          "kind": "armor",
+          "id": 770300,
+          "relation": "boss_shop_unlock",
+          "acquisitionNote": "Enia - Malenia (12,000 Runes)"
+        },
+        {
+          "itemKey": "armor:770000",
+          "kind": "armor",
+          "id": 770000,
+          "relation": "boss_shop_unlock",
+          "acquisitionNote": "Enia - Malenia (12,000 Runes)"
+        }
+      ],
+      "associatedSpells": [
+        {
+          "itemKey": "spell:7240",
+          "kind": "spell",
+          "id": 7240,
+          "relation": "remembrance_spell",
+          "acquisitionNote": "Remembrance of the Rot Goddess"
+        }
+      ],
+      "combatNotes": [
+        "Recovers HP whenever her melee strikes connect with the player, even against a raised shield.",
+        "Defense and elemental negations match the ERG Damage Calculator preset for Malenia."
+      ],
+      "dataVerification": {
+        "statsSource": "verified_repo",
+        "notes": "Defense (119), elemental negations, map grace coordinate, and Remembrance/armor links verified from repo data."
+      }
+    },
+    {
+      "id": "margit-the-fell-omen",
+      "name": "Margit, the Fell Omen",
+      "title": "Stormhill Gatekeeper",
+      "image": null,
+      "description": "The Omen sentinel guarding the entrance to Stormveil Castle, serving as the first major skill check on the main path.",
+      "category": "Great Enemy",
+      "region": "Stormhill",
+      "subLocation": "Castleward Tunnel Approach",
+      "optional": true,
+      "requirementNote": "Required to enter Stormveil Castle, though the castle itself can be bypassed via the eastern cliffside path into Liurnia.",
+      "prerequisites": [],
+      "encounters": [
+        {
+          "id": "margit-stormhill",
+          "label": "Stormveil Castle Approach",
+          "region": "Stormhill",
+          "subLocation": "Castleward Tunnel",
+          "nearestGrace": "Margit, the Fell Omen",
+          "isPrimary": true,
+          "coordinates": {
+            "master": "M00",
+            "px": 3303,
+            "py": 6829
+          }
+        }
+      ],
+      "health": {
+        "total": null,
+        "ngCycle": "NG",
+        "note": "Exact NG HP pending datamine confirmation."
+      },
+      "defense": null,
+      "negations": null,
+      "resistances": [],
+      "resistancesUnknown": true,
+      "immunities": [],
+      "immunitiesUnknown": true,
+      "weaknesses": [
+        "Margit's Shackle (Phase 1)"
+      ],
+      "rewards": {
+        "runes": 12000,
+        "remembrance": null,
+        "greatRune": null,
+        "otherDrops": [
+          "Talisman Pouch"
+        ]
+      },
+      "associatedEquipment": [
+        {
+          "itemKey": "armor:1050100",
+          "kind": "armor",
+          "id": 1050100,
+          "relation": "boss_shop_unlock",
+          "acquisitionNote": "Enia - Margit (12,000 Runes)"
+        }
+      ],
+      "associatedSpells": [],
+      "combatNotes": [
+        "Margit's Shackle (sold by Patches in Murkwater Cave) can briefly pin him to the ground during Phase 1.",
+        "Awards a Talisman Pouch on first defeat."
+      ],
+      "dataVerification": {
+        "statsSource": "partial",
+        "notes": "Map grace coordinate and Enia Fell Omen Cloak unlock verified from repo data."
+      }
+    },
+    {
+      "id": "red-wolf-of-radagon",
+      "name": "Red Wolf of Radagon",
+      "title": "Guardian of the Debate Parlor",
+      "image": "https://eldenring.fanapis.com/images/bosses/17f6992c3e3l0i1v0af3d14p4dcgzx.png",
+      "description": "An agile crimson wolf wielding glintstone sorcery inside the Debate Parlor of the Academy of Raya Lucaria.",
+      "category": "Great Enemy",
+      "region": "Liurnia of the Lakes",
+      "subLocation": "Academy of Raya Lucaria (Debate Parlor)",
+      "optional": true,
+      "requirementNote": "Required to reach Rennala, Queen of the Full Moon inside the Academy.",
+      "prerequisites": [
+        "Obtain an Academy Glintstone Key to enter Raya Lucaria."
+      ],
+      "encounters": [
+        {
+          "id": "red-wolf-academy",
+          "label": "Debate Parlor",
+          "region": "Liurnia of the Lakes",
+          "subLocation": "Academy of Raya Lucaria",
+          "nearestGrace": "Debate Parlor",
+          "isPrimary": true,
+          "coordinates": null
+        }
+      ],
+      "health": {
+        "total": null,
+        "ngCycle": "NG",
+        "note": "Exact NG HP pending datamine confirmation."
+      },
+      "defense": null,
+      "negations": null,
+      "resistances": [
+        "Magic"
+      ],
+      "immunities": [],
+      "immunitiesUnknown": true,
+      "weaknesses": [
+        "Slash"
+      ],
+      "rewards": {
+        "runes": 14000,
+        "remembrance": null,
+        "greatRune": null,
+        "otherDrops": [
+          "Memory Stone"
+        ]
+      },
+      "associatedEquipment": [],
+      "associatedSpells": [],
+      "combatNotes": [
+        "Awards a Memory Stone granting an additional spell slot."
+      ],
+      "dataVerification": {
+        "statsSource": "partial",
+        "notes": "Reward and location verified; exact numeric resistances pending."
+      }
+    },
+    {
+      "id": "godfrey-golden-shade",
+      "name": "Godfrey, First Elden Lord (Golden Shade)",
+      "title": "Spectral Illusion",
+      "image": "https://eldenring.fanapis.com/images/bosses/17f697d2396l0i1utcv9km3qxcnt6m.png",
+      "description": "A golden spectral echo of Godfrey guarding the Erdtree Sanctuary inside Leyndell, Royal Capital.",
+      "category": "Great Enemy",
+      "region": "Leyndell, Royal Capital",
+      "subLocation": "Erdtree Sanctuary",
+      "optional": false,
+      "requirementNote": "Required to reach Morgott, the Omen King.",
+      "prerequisites": [
+        "Enter Leyndell, Royal Capital."
+      ],
+      "encounters": [
+        {
+          "id": "godfrey-shade-leyndell",
+          "label": "Erdtree Sanctuary",
+          "region": "Leyndell, Royal Capital",
+          "subLocation": "Erdtree Sanctuary",
+          "nearestGrace": "Erdtree Sanctuary",
+          "isPrimary": true,
+          "coordinates": null
+        }
+      ],
+      "health": {
+        "total": null,
+        "ngCycle": "NG",
+        "note": "Exact NG HP pending datamine confirmation."
+      },
+      "defense": null,
+      "negations": null,
+      "resistances": [
+        "Holy"
+      ],
+      "immunities": [
+        "Poison",
+        "Scarlet Rot",
+        "Hemorrhage (Bleed)",
+        "Frostbite",
+        "Sleep",
+        "Madness",
+        "Death Blight"
+      ],
+      "weaknesses": [
+        "Lightning"
+      ],
+      "rewards": {
+        "runes": 80000,
+        "remembrance": null,
+        "greatRune": null,
+        "otherDrops": [
+          "Talisman Pouch"
+        ]
+      },
+      "associatedEquipment": [],
+      "associatedSpells": [],
+      "combatNotes": [
+        "Being a spectral phantom, it is completely immune to all status effects.",
+        "Awards a Talisman Pouch upon defeat."
+      ],
+      "dataVerification": {
+        "statsSource": "partial",
+        "notes": "Status immunities and Talisman Pouch reward confirmed; exact numeric HP and negations pending."
+      }
+    },
+    {
+      "id": "fire-giant",
+      "name": "Fire Giant",
+      "title": "Last Survivor of the Giants",
+      "image": "https://eldenring.fanapis.com/images/bosses/17f69ba1aa7l0i1us08w3dodkoeju.png",
+      "description": "The towering Legend guarding the Forge of the Giants atop Flame Peak in the Mountaintops of the Giants.",
+      "category": "Legend",
+      "region": "Mountaintops of the Giants",
+      "subLocation": "Flame Peak",
+      "optional": false,
+      "requirementNote": "Required main progression boss to kindle the Forge of the Giants.",
+      "prerequisites": [
+        "Defeat Morgott, the Omen King and obtain the Rold Medallion."
+      ],
+      "encounters": [
+        {
+          "id": "fire-giant-flame-peak",
+          "label": "Flame Peak",
+          "region": "Mountaintops of the Giants",
+          "subLocation": "Flame Peak",
+          "nearestGrace": "Fire Giant",
+          "isPrimary": true,
+          "coordinates": {
+            "master": "M00",
+            "px": 6444,
+            "py": 3174
+          }
+        }
+      ],
+      "health": {
+        "total": null,
+        "ngCycle": "NG",
+        "note": "Very large single shared health bar across two phases; exact NG value pending datamine verification."
+      },
+      "defense": null,
+      "negations": null,
+      "resistances": [
+        "Fire"
+      ],
+      "immunities": [
+        "Madness",
+        "Death Blight"
+      ],
+      "weaknesses": [
+        "Slash",
+        "Left ankle (Phase 1 weak spot)",
+        "Hands / eye (Phase 2 weak spots)"
+      ],
+      "rewards": {
+        "runes": 180000,
+        "remembrance": "Remembrance of the Fire Giant",
+        "greatRune": null,
+        "otherDrops": []
+      },
+      "associatedEquipment": [
+        {
+          "itemKey": "weapon:20060000",
+          "kind": "weapon",
+          "id": 20060000,
+          "relation": "remembrance_weapon",
+          "acquisitionNote": "Remembrance of the Fire Giant (10,000 Runes)"
+        }
+      ],
+      "associatedSpells": [
+        {
+          "itemKey": "spell:6120",
+          "kind": "spell",
+          "id": 6120,
+          "relation": "remembrance_spell",
+          "acquisitionNote": "Remembrance of the Fire Giant"
+        }
+      ],
+      "combatNotes": [
+        "Phase 1 centers around damaging his splinted left ankle until the brace breaks.",
+        "Defeating him grants access to the Forge of the Giants, which advances the story to Crumbling Farum Azula."
+      ],
+      "dataVerification": {
+        "statsSource": "partial",
+        "notes": "Map grace coordinate and Remembrance items verified from repo data."
+      }
+    },
+    {
+      "id": "godskin-duo",
+      "name": "Godskin Duo",
+      "title": "Apostle & Noble",
+      "image": "https://eldenring.fanapis.com/images/bosses/17f698b6791l0i1uvgjwlxwarfpe7a.png",
+      "description": "A paired encounter pairing a Godskin Apostle and Godskin Noble inside the Dragon Temple of Crumbling Farum Azula.",
+      "category": "Great Enemy",
+      "region": "Crumbling Farum Azula",
+      "subLocation": "Dragon Temple",
+      "optional": false,
+      "requirementNote": "Required main progression boss to advance toward Maliketh, the Black Blade.",
+      "prerequisites": [
+        "Reach Crumbling Farum Azula after the Forge of the Giants."
+      ],
+      "encounters": [
+        {
+          "id": "godskin-duo-farum",
+          "label": "Dragon Temple",
+          "region": "Crumbling Farum Azula",
+          "subLocation": "Dragon Temple",
+          "nearestGrace": "Dragon Temple Transept",
+          "isPrimary": true,
+          "coordinates": null
+        }
+      ],
+      "health": {
+        "total": null,
+        "ngCycle": "NG",
+        "note": "Shared boss health bar across respawning Apostle and Noble; exact NG value pending datamine verification."
+      },
+      "defense": null,
+      "negations": null,
+      "resistances": [],
+      "resistancesUnknown": true,
+      "immunities": [
+        "Madness"
+      ],
+      "weaknesses": [
+        "Sleep",
+        "Hemorrhage (Bleed)"
+      ],
+      "rewards": {
+        "runes": 170000,
+        "remembrance": null,
+        "greatRune": null,
+        "otherDrops": [
+          "Smithing-Stone Miner's Bell Bearing [4]",
+          "Ash of War: Black Flame Tornado"
+        ]
+      },
+      "associatedEquipment": [],
+      "associatedSpells": [],
+      "combatNotes": [
+        "Both bosses are highly susceptible to Sleep effects, which can separate the two-on-one fight.",
+        "Defeating one causes the other to respawn it until the shared health pool reaches zero."
+      ],
+      "dataVerification": {
+        "statsSource": "partial",
+        "notes": "Drops and Sleep susceptibility verified; exact numeric negation percentages pending."
+      }
+    },
+    {
+      "id": "maliketh-the-black-blade",
+      "name": "Maliketh, the Black Blade",
+      "title": "Queen Marika's Shadow",
+      "image": "https://eldenring.fanapis.com/images/bosses/17f69dbf58cl0i1ux7vft8wsk6ejbb.png",
+      "description": "Bound as the Beast Clergyman inside Crumbling Farum Azula, Maliketh unleashes the Rune of Death in his second phase.",
+      "category": "Legend",
+      "region": "Crumbling Farum Azula",
+      "subLocation": "Beside the Great Bridge",
+      "optional": false,
+      "requirementNote": "Required main progression boss; defeating him transforms Leyndell into the Ashen Capital.",
+      "prerequisites": [
+        "Defeat the Godskin Duo in Crumbling Farum Azula."
+      ],
+      "encounters": [
+        {
+          "id": "maliketh-farum",
+          "label": "Great Bridge Sanctum",
+          "region": "Crumbling Farum Azula",
+          "subLocation": "Beside the Great Bridge",
+          "nearestGrace": "Maliketh, the Black Blade",
+          "isPrimary": true,
+          "coordinates": {
+            "master": "M00",
+            "px": 7009,
+            "py": 2578
+          }
+        }
+      ],
+      "health": {
+        "total": null,
+        "ngCycle": "NG",
+        "note": "Shared health bar spanning Beast Clergyman (Phase 1) and Maliketh (Phase 2); exact NG value pending datamine verification."
+      },
+      "defense": null,
+      "negations": null,
+      "resistances": [
+        "Holy"
+      ],
+      "immunities": [],
+      "immunitiesUnknown": true,
+      "weaknesses": [
+        "Blasphemous Claw (parry item for golden blade glints in Phase 2)"
+      ],
+      "rewards": {
+        "runes": 220000,
+        "remembrance": "Remembrance of the Black Blade",
+        "greatRune": null,
+        "otherDrops": []
+      },
+      "associatedEquipment": [
+        {
+          "itemKey": "weapon:4020000",
+          "kind": "weapon",
+          "id": 4020000,
+          "relation": "remembrance_weapon",
+          "acquisitionNote": "Remembrance of the Black Blade"
+        },
+        {
+          "itemKey": "armor:760100",
+          "kind": "armor",
+          "id": 760100,
+          "relation": "boss_shop_unlock",
+          "acquisitionNote": "Enia - Maliketh (15,000 Runes)"
+        },
+        {
+          "itemKey": "armor:761100",
+          "kind": "armor",
+          "id": 761100,
+          "relation": "boss_shop_unlock",
+          "acquisitionNote": "Enia - Maliketh (15,000 Runes) — Alter Maliketh's Armor"
+        },
+        {
+          "itemKey": "armor:760200",
+          "kind": "armor",
+          "id": 760200,
+          "relation": "boss_shop_unlock",
+          "acquisitionNote": "Enia - Maliketh (10,000 Runes)"
+        },
+        {
+          "itemKey": "armor:760300",
+          "kind": "armor",
+          "id": 760300,
+          "relation": "boss_shop_unlock",
+          "acquisitionNote": "Enia - Maliketh (10,000 Runes)"
+        },
+        {
+          "itemKey": "armor:760000",
+          "kind": "armor",
+          "id": 760000,
+          "relation": "boss_shop_unlock",
+          "acquisitionNote": "Enia - Maliketh (10,000 Runes)"
+        }
+      ],
+      "associatedSpells": [
+        {
+          "itemKey": "spell:7530",
+          "kind": "spell",
+          "id": 7530,
+          "relation": "remembrance_spell",
+          "acquisitionNote": "Remembrance of the Black Blade"
+        }
+      ],
+      "combatNotes": [
+        "The Blasphemous Claw tool can parry Maliketh's glowing golden blade attacks during Phase 2.",
+        "Defeating Maliketh permanently advances Leyndell, Royal Capital into Leyndell, Ashen Capital."
+      ],
+      "dataVerification": {
+        "statsSource": "partial",
+        "notes": "Map grace coordinate, Remembrance drops, and Enia armor set verified from repo data."
+      }
+    },
+    {
+      "id": "sir-gideon-ofnir",
+      "name": "Sir Gideon Ofnir, the All-Knowing",
+      "title": "Leader of the Roundtable Hold",
+      "image": "https://eldenring.fanapis.com/images/bosses/17f69ca8b2al0i1v1pg987jdl4cd68.png",
+      "description": "The All-Knowing Tarnished who confronts you in the Ashen Capital, casting a repertoire of spells shaped by the Shardbearers you have defeated.",
+      "category": "Great Enemy",
+      "region": "Leyndell, Ashen Capital",
+      "subLocation": "Erdtree Sanctuary",
+      "optional": false,
+      "requirementNote": "Required main progression boss before Godfrey, First Elden Lord.",
+      "prerequisites": [
+        "Defeat Maliketh, the Black Blade to enter Leyndell, Ashen Capital."
+      ],
+      "encounters": [
+        {
+          "id": "gideon-ashen",
+          "label": "Erdtree Sanctuary (Ashen)",
+          "region": "Leyndell, Ashen Capital",
+          "subLocation": "Erdtree Sanctuary",
+          "nearestGrace": "Erdtree Sanctuary",
+          "isPrimary": true,
+          "coordinates": null
+        }
+      ],
+      "health": {
+        "total": null,
+        "ngCycle": "NG",
+        "note": "Exact NG HP pending datamine confirmation."
+      },
+      "defense": null,
+      "negations": null,
+      "resistances": [],
+      "resistancesUnknown": true,
+      "immunities": [],
+      "immunitiesUnknown": true,
+      "weaknesses": [
+        "Strike",
+        "Low poise / easily interrupted"
+      ],
+      "rewards": {
+        "runes": 150000,
+        "remembrance": null,
+        "greatRune": null,
+        "otherDrops": []
+      },
+      "associatedEquipment": [
+        {
+          "itemKey": "weapon:11110000",
+          "kind": "weapon",
+          "id": 11110000,
+          "relation": "direct_drop",
+          "acquisitionNote": "Dropped by Sir Gideon Ofnir, the All-Knowing"
+        },
+        {
+          "itemKey": "armor:590000",
+          "kind": "armor",
+          "id": 590000,
+          "relation": "direct_drop",
+          "acquisitionNote": "Dropped by Sir Gideon Ofnir, the All-Knowing"
+        },
+        {
+          "itemKey": "armor:590100",
+          "kind": "armor",
+          "id": 590100,
+          "relation": "direct_drop",
+          "acquisitionNote": "Dropped by Sir Gideon Ofnir, the All-Knowing"
+        },
+        {
+          "itemKey": "armor:591100",
+          "kind": "armor",
+          "id": 591100,
+          "relation": "direct_drop",
+          "acquisitionNote": "Altered version of All-Knowing Armor"
+        },
+        {
+          "itemKey": "armor:590200",
+          "kind": "armor",
+          "id": 590200,
+          "relation": "direct_drop",
+          "acquisitionNote": "Dropped by Sir Gideon Ofnir, the All-Knowing"
+        },
+        {
+          "itemKey": "armor:590300",
+          "kind": "armor",
+          "id": 590300,
+          "relation": "direct_drop",
+          "acquisitionNote": "Dropped by Sir Gideon Ofnir, the All-Knowing"
+        }
+      ],
+      "associatedSpells": [],
+      "combatNotes": [
+        "Spell repertoire expands based on which optional demigods you defeated before entering the Ashen Capital."
+      ],
+      "dataVerification": {
+        "statsSource": "partial",
+        "notes": "Linked ERDB Scepter & All-Knowing armor IDs verified; exact stats pending."
+      }
+    },
+    {
+      "id": "godfrey-first-elden-lord",
+      "name": "Godfrey, First Elden Lord",
+      "title": "Hoarah Loux, Chieftain of the Badlands",
+      "image": "https://eldenring.fanapis.com/images/bosses/17f69a82a2el0i1uta5rxvqv53g7e.png",
+      "description": "The returning First Elden Lord who challenges you on the steps to the Elden Throne, shedding Serosh to fight as Hoarah Loux, Warrior.",
+      "category": "Legend",
+      "region": "Leyndell, Ashen Capital",
+      "subLocation": "Elden Throne",
+      "optional": false,
+      "requirementNote": "Required main progression boss before Radagon and Elden Beast.",
+      "prerequisites": [
+        "Defeat Sir Gideon Ofnir, the All-Knowing."
+      ],
+      "encounters": [
+        {
+          "id": "godfrey-ashen-throne",
+          "label": "Elden Throne",
+          "region": "Leyndell, Ashen Capital",
+          "subLocation": "Elden Throne",
+          "nearestGrace": "Queen's Bedchamber",
+          "isPrimary": true,
+          "coordinates": null
+        }
+      ],
+      "health": {
+        "total": 21903,
+        "ngCycle": "NG",
+        "note": "Single shared health bar across Godfrey and Hoarah Loux phases."
+      },
+      "defense": null,
+      "negations": null,
+      "resistances": [
+        "Holy"
+      ],
+      "immunities": [],
+      "immunitiesUnknown": true,
+      "weaknesses": [
+        "Lightning",
+        "Pierce (Phase 1)"
+      ],
+      "rewards": {
+        "runes": 300000,
+        "remembrance": "Remembrance of Hoarah Loux",
+        "greatRune": null,
+        "otherDrops": []
+      },
+      "associatedEquipment": [
+        {
+          "itemKey": "weapon:23050000",
+          "kind": "weapon",
+          "id": 23050000,
+          "relation": "remembrance_weapon",
+          "acquisitionNote": "Remembrance of Hoarah Loux"
+        },
+        {
+          "itemKey": "armor:460100",
+          "kind": "armor",
+          "id": 460100,
+          "relation": "boss_shop_unlock",
+          "acquisitionNote": "Enia - Godfrey (20,000 Runes)"
+        },
+        {
+          "itemKey": "armor:461100",
+          "kind": "armor",
+          "id": 461100,
+          "relation": "boss_shop_unlock",
+          "acquisitionNote": "Enia - Godfrey (20,000 Runes) — Alter Elden Lord Armor"
+        },
+        {
+          "itemKey": "armor:460200",
+          "kind": "armor",
+          "id": 460200,
+          "relation": "boss_shop_unlock",
+          "acquisitionNote": "Enia - Godfrey (12,000 Runes)"
+        },
+        {
+          "itemKey": "armor:460000",
+          "kind": "armor",
+          "id": 460000,
+          "relation": "boss_shop_unlock",
+          "acquisitionNote": "Enia - Godfrey (12,000 Runes)"
+        },
+        {
+          "itemKey": "armor:460300",
+          "kind": "armor",
+          "id": 460300,
+          "relation": "boss_shop_unlock",
+          "acquisitionNote": "Enia - Godfrey (12,000 Runes)"
+        }
+      ],
+      "associatedSpells": [],
+      "combatNotes": [
+        "Transitions to Hoarah Loux, Warrior halfway through the fight, shifting from axe strikes to wrestling grabs and shockwaves."
+      ],
+      "dataVerification": {
+        "statsSource": "partial",
+        "notes": "Total HP, Remembrance weapon, and Enia Elden Lord set verified; exact negation percentages pending."
+      }
+    },
+    {
+      "id": "radagon-of-the-golden-order",
+      "name": "Radagon of the Golden Order",
+      "title": "Phase 1 — Elden Throne",
+      "image": "https://eldenring.fanapis.com/images/bosses/17f69bc8bd6l0i1v03619u4s9j9ql.png",
+      "description": "First half of the final encounter inside the Erdtree, wielding Marika's hammer and Golden Order incantations.",
+      "category": "Final Boss",
+      "region": "Leyndell, Ashen Capital",
+      "subLocation": "Elden Throne (Within the Erdtree)",
+      "optional": false,
+      "requirementNote": "Required final encounter (immediately followed by Elden Beast).",
+      "prerequisites": [
+        "Defeat Godfrey, First Elden Lord."
+      ],
+      "encounters": [
+        {
+          "id": "radagon-erdtree",
+          "label": "Within the Erdtree",
+          "region": "Leyndell, Ashen Capital",
+          "subLocation": "Elden Throne",
+          "nearestGrace": "Elden Throne",
+          "isPrimary": true,
+          "coordinates": null
+        }
+      ],
+      "health": {
+        "total": null,
+        "ngCycle": "NG",
+        "note": "Exact NG HP pending datamine confirmation."
+      },
+      "defense": 120,
+      "negations": {
+        "standard": 20,
+        "slash": null,
+        "strike": null,
+        "pierce": null,
+        "magic": 20,
+        "fire": 0,
+        "lightning": 20,
+        "holy": 80
+      },
+      "resistances": [
+        "Holy"
+      ],
+      "immunities": [
+        "Hemorrhage (Bleed)",
+        "Sleep",
+        "Madness",
+        "Death Blight"
+      ],
+      "weaknesses": [
+        "Fire"
+      ],
+      "damageCalcPresetId": "radagon",
+      "rewards": {
+        "runes": null,
+        "remembrance": "Elden Remembrance (awarded after Elden Beast)",
+        "greatRune": null,
+        "otherDrops": []
+      },
+      "associatedEquipment": [
+        {
+          "itemKey": "weapon:11150000",
+          "kind": "weapon",
+          "id": 11150000,
+          "relation": "remembrance_weapon",
+          "acquisitionNote": "Elden Remembrance"
+        },
+        {
+          "itemKey": "weapon:3100000",
+          "kind": "weapon",
+          "id": 3100000,
+          "relation": "remembrance_weapon",
+          "acquisitionNote": "Elden Remembrance (20,000 Runes)"
+        }
+      ],
+      "associatedSpells": [],
+      "combatNotes": [
+        "No checkpoint occurs between defeating Radagon and facing the Elden Beast.",
+        "Defense and elemental negations match the ERG Damage Calculator preset (0% Fire, 80% Holy)."
+      ],
+      "dataVerification": {
+        "statsSource": "verified_repo",
+        "notes": "Defense (120) and elemental negations pulled directly from src/utils/damageCalculator.ts preset."
+      }
+    },
+    {
+      "id": "elden-beast",
+      "name": "Elden Beast",
+      "title": "Phase 2 — Elden Throne",
+      "image": "https://eldenring.fanapis.com/images/bosses/17f699dadfbl0i1uqmgi50oii11eaj.png",
+      "description": "The vassal beast of the Greater Will and final boss of Elden Ring, fought immediately after Radagon of the Golden Order.",
+      "category": "Final Boss",
+      "region": "Leyndell, Ashen Capital",
+      "subLocation": "Elden Throne (Within the Erdtree)",
+      "optional": false,
+      "requirementNote": "Required final boss to complete the main story.",
+      "prerequisites": [
+        "Defeat Radagon of the Golden Order in the same uninterrupted encounter."
+      ],
+      "encounters": [
+        {
+          "id": "elden-beast-erdtree",
+          "label": "Within the Erdtree",
+          "region": "Leyndell, Ashen Capital",
+          "subLocation": "Elden Throne",
+          "nearestGrace": "Fractured Marika",
+          "isPrimary": true,
+          "coordinates": null
+        }
+      ],
+      "health": {
+        "total": null,
+        "ngCycle": "NG",
+        "note": "Exact NG HP pending datamine confirmation."
+      },
+      "defense": 120,
+      "negations": {
+        "standard": 10,
+        "slash": null,
+        "strike": null,
+        "pierce": null,
+        "magic": 40,
+        "fire": 40,
+        "lightning": 40,
+        "holy": 80
+      },
+      "resistances": [
+        "Magic",
+        "Fire",
+        "Lightning",
+        "Holy"
+      ],
+      "immunities": [
+        "Poison",
+        "Scarlet Rot",
+        "Hemorrhage (Bleed)",
+        "Frostbite",
+        "Sleep",
+        "Madness",
+        "Death Blight"
+      ],
+      "weaknesses": [
+        "Physical damage"
+      ],
+      "damageCalcPresetId": "elden_beast",
+      "rewards": {
+        "runes": 500000,
+        "remembrance": "Elden Remembrance",
+        "greatRune": null,
+        "otherDrops": []
+      },
+      "associatedEquipment": [
+        {
+          "itemKey": "weapon:11150000",
+          "kind": "weapon",
+          "id": 11150000,
+          "relation": "remembrance_weapon",
+          "acquisitionNote": "Elden Remembrance"
+        },
+        {
+          "itemKey": "weapon:3100000",
+          "kind": "weapon",
+          "id": 3100000,
+          "relation": "remembrance_weapon",
+          "acquisitionNote": "Elden Remembrance (20,000 Runes)"
+        }
+      ],
+      "associatedSpells": [],
+      "combatNotes": [
+        "Immune to all status effects and heavily resists Holy damage (80% negation).",
+        "Defense and elemental negations match the ERG Damage Calculator preset for Elden Beast."
+      ],
+      "dataVerification": {
+        "statsSource": "verified_repo",
+        "notes": "Defense (120) and elemental negations pulled directly from src/utils/damageCalculator.ts preset."
+      }
+    },
+    {
+      "id": "dragonlord-placidusax",
+      "name": "Dragonlord Placidusax",
+      "title": "Lord Beyond Time",
+      "image": "https://eldenring.fanapis.com/images/bosses/17f69bf3366l0i1uqds10qc8exqn1ik.png",
+      "description": "A secret ancient dragon boss hidden in the storm at the heart of Crumbling Farum Azula, sleeping outside of time.",
+      "category": "Legend",
+      "region": "Crumbling Farum Azula",
+      "subLocation": "Beside the Great Bridge (Secret Platform)",
+      "optional": true,
+      "prerequisites": [
+        "Reach Crumbling Farum Azula and lie down inside the empty grave platform below the Great Bridge."
+      ],
+      "encounters": [
+        {
+          "id": "placidusax-arena",
+          "label": "Eye of the Storm",
+          "region": "Crumbling Farum Azula",
+          "subLocation": "Eye of the Storm",
+          "nearestGrace": "Dragonlord Placidusax",
+          "isPrimary": true,
+          "coordinates": {
+            "master": "M00",
+            "px": 6799,
+            "py": 2614
+          }
+        }
+      ],
+      "health": {
+        "total": 26651,
+        "ngCycle": "NG"
+      },
+      "defense": null,
+      "negations": null,
+      "resistances": [],
+      "resistancesUnknown": true,
+      "immunities": [
+        "Sleep",
+        "Madness"
+      ],
+      "weaknesses": [
+        "Pierce",
+        "Head weak spot"
+      ],
+      "rewards": {
+        "runes": 280000,
+        "remembrance": "Remembrance of the Dragonlord",
+        "greatRune": null,
+        "otherDrops": []
+      },
+      "associatedEquipment": [
+        {
+          "itemKey": "weapon:6040000",
+          "kind": "weapon",
+          "id": 6040000,
+          "relation": "remembrance_weapon",
+          "acquisitionNote": "Remembrance of the Dragonlord (20,000 Runes)"
+        }
+      ],
+      "associatedSpells": [
+        {
+          "itemKey": "spell:7050",
+          "kind": "spell",
+          "id": 7050,
+          "relation": "remembrance_spell",
+          "acquisitionNote": "Remembrance of the Dragonlord"
+        }
+      ],
+      "combatNotes": [
+        "Defeating Placidusax unlocks the arena required to use Miquella's Needle."
+      ],
+      "dataVerification": {
+        "statsSource": "partial",
+        "notes": "HP, map grace coordinate, and Remembrance items verified."
+      }
+    },
+    {
+      "id": "lichdragon-fortissax",
+      "name": "Lichdragon Fortissax",
+      "title": "Dragon of the Prince of Death",
+      "image": "https://eldenring.fanapis.com/images/bosses/17f699223e7l0i1uwcol7wflmcgajb.png",
+      "description": "An ancient dragon corrupted by Deathblight inside Godwyn's dream in Deeproot Depths.",
+      "category": "Legend",
+      "region": "Deeproot Depths",
+      "subLocation": "Prince of Death's Throne",
+      "optional": true,
+      "prerequisites": [
+        "Progress Fia's questline and reach Deeproot Depths.",
+        "Defeat Fia's Champions and enter her Deathbed Dream."
+      ],
+      "encounters": [
+        {
+          "id": "fortissax-dream",
+          "label": "Deathbed Dream",
+          "region": "Deeproot Depths",
+          "subLocation": "Prince of Death's Throne",
+          "nearestGrace": "Prince of Death's Throne",
+          "isPrimary": true,
+          "coordinates": null
+        }
+      ],
+      "health": {
+        "total": 12903,
+        "ngCycle": "NG"
+      },
+      "defense": null,
+      "negations": null,
+      "resistances": [
+        "Lightning",
+        "Holy"
+      ],
+      "immunities": [
+        "Death Blight"
+      ],
+      "weaknesses": [
+        "Pierce",
+        "Head weak spot"
+      ],
+      "rewards": {
+        "runes": 90000,
+        "remembrance": "Remembrance of the Lichdragon",
+        "greatRune": null,
+        "otherDrops": []
+      },
+      "associatedEquipment": [],
+      "associatedSpells": [
+        {
+          "itemKey": "spell:5040",
+          "kind": "spell",
+          "id": 5040,
+          "relation": "remembrance_spell",
+          "acquisitionNote": "Remembrance of the Lichdragon"
+        },
+        {
+          "itemKey": "spell:6941",
+          "kind": "spell",
+          "id": 6941,
+          "relation": "remembrance_spell",
+          "acquisitionNote": "Remembrance of the Lichdragon"
+        }
+      ],
+      "combatNotes": [
+        "Heavily resists Lightning and Holy damage; physical Pierce attacks targeting the head deal bonus damage."
+      ],
+      "dataVerification": {
+        "statsSource": "partial",
+        "notes": "HP and Remembrance incantation links verified."
+      }
+    },
+    {
+      "id": "astel-naturalborn-of-the-void",
+      "name": "Astel, Naturalborn of the Void",
+      "title": "Malformed Star",
+      "image": null,
+      "description": "A cosmic horror awaiting beyond the Lake of Rot and Grand Cloister, guarding the path to the Moonlight Altar.",
+      "category": "Legend",
+      "region": "Ainsel River",
+      "subLocation": "Grand Cloister (Beyond Lake of Rot)",
+      "optional": true,
+      "prerequisites": [
+        "Reach the Grand Cloister via the Lake of Rot (through Ranni's questline or the coffin in Deeproot Depths)."
+      ],
+      "encounters": [
+        {
+          "id": "astel-naturalborn-cloister",
+          "label": "Grand Cloister Coffin Arena",
+          "region": "Ainsel River",
+          "subLocation": "Grand Cloister",
+          "nearestGrace": "Astel, Naturalborn of the Void",
+          "isPrimary": true,
+          "coordinates": {
+            "master": "M01",
+            "px": 1600,
+            "py": 6094
+          }
+        }
+      ],
+      "health": {
+        "total": 11170,
+        "ngCycle": "NG"
+      },
+      "defense": null,
+      "negations": null,
+      "resistances": [
+        "Magic",
+        "Fire",
+        "Lightning",
+        "Holy"
+      ],
+      "immunities": [
+        "Frostbite",
+        "Sleep",
+        "Madness"
+      ],
+      "weaknesses": [
+        "Physical damage",
+        "Head weak spot"
+      ],
+      "rewards": {
+        "runes": 80000,
+        "remembrance": "Remembrance of the Naturalborn",
+        "greatRune": null,
+        "otherDrops": []
+      },
+      "associatedEquipment": [
+        {
+          "itemKey": "weapon:13030000",
+          "kind": "weapon",
+          "id": 13030000,
+          "relation": "remembrance_weapon",
+          "acquisitionNote": "Remembrance of the Naturalborn (10,000 Runes)"
+        }
+      ],
+      "associatedSpells": [],
+      "combatNotes": [
+        "Completely immune to Frostbite; striking its skull deals significantly higher damage.",
+        "Passing through the barrier behind Astel requires the Dark Moon Ring from Ranni's questline."
+      ],
+      "dataVerification": {
+        "statsSource": "partial",
+        "notes": "HP, map grace coordinate, and Remembrance weapon link verified."
+      }
+    },
+    {
+      "id": "regal-ancestor-spirit",
+      "name": "Regal Ancestor Spirit",
+      "title": "Sovereign of Nokron",
+      "image": "https://eldenring.fanapis.com/images/bosses/17f69ae5092l0i1v0k714w3s2jz8tj.png",
+      "description": "An ethereal horned spirit awakened inside the Hallowhorn Grounds of Nokron, Eternal City after lighting six flame pillars.",
+      "category": "Legend",
+      "region": "Nokron, Eternal City",
+      "subLocation": "Hallowhorn Grounds",
+      "optional": true,
+      "prerequisites": [
+        "Defeat Starscourge Radahn to open Nokron, Eternal City.",
+        "Light all six braziers in the Hallowhorn Grounds."
+      ],
+      "encounters": [
+        {
+          "id": "regal-ancestor-nokron",
+          "label": "Hallowhorn Grounds",
+          "region": "Nokron, Eternal City",
+          "subLocation": "Hallowhorn Grounds",
+          "nearestGrace": "Ancestral Woods",
+          "isPrimary": true,
+          "coordinates": null
+        }
+      ],
+      "health": {
+        "total": null,
+        "ngCycle": "NG",
+        "note": "Exact NG HP pending datamine confirmation."
+      },
+      "defense": null,
+      "negations": null,
+      "resistances": [
+        "Magic"
+      ],
+      "immunities": [],
+      "immunitiesUnknown": true,
+      "weaknesses": [
+        "Fire",
+        "Holy",
+        "Slash"
+      ],
+      "rewards": {
+        "runes": 24000,
+        "remembrance": "Remembrance of the Regal Ancestor",
+        "greatRune": null,
+        "otherDrops": []
+      },
+      "associatedEquipment": [
+        {
+          "itemKey": "weapon:15110000",
+          "kind": "weapon",
+          "id": 15110000,
+          "relation": "remembrance_weapon",
+          "acquisitionNote": "Remembrance of the Regal Ancestor (3,000 Runes)"
+        },
+        {
+          "itemKey": "talisman:6110",
+          "kind": "talisman",
+          "id": 6110,
+          "relation": "remembrance_talisman",
+          "acquisitionNote": "Remembrance of the Regal Ancestor (3,000 Runes)"
+        }
+      ],
+      "associatedSpells": [],
+      "combatNotes": [
+        "Periodically teleports and drains energy from surrounding spirit animals to restore health."
+      ],
+      "dataVerification": {
+        "statsSource": "partial",
+        "notes": "Remembrance weapon and talisman links verified from repo data."
+      }
+    },
+    {
+      "id": "loretta-knight-of-the-haligtree",
+      "name": "Loretta, Knight of the Haligtree",
+      "title": "Haligtree Guardian",
+      "image": null,
+      "description": "The real Loretta guarding the bridge into Elphael, Brace of the Haligtree, mounted atop a warhorse and wielding glintstone sorceries.",
+      "category": "Great Enemy",
+      "region": "Miquella's Haligtree",
+      "subLocation": "Haligtree Promenade",
+      "optional": true,
+      "prerequisites": [
+        "Access Miquella's Haligtree via Ordina, Liturgical Town in Consecrated Snowfield."
+      ],
+      "encounters": [
+        {
+          "id": "loretta-haligtree-promenade",
+          "label": "Haligtree Promenade",
+          "region": "Miquella's Haligtree",
+          "subLocation": "Haligtree Promenade",
+          "nearestGrace": "Haligtree Promenade",
+          "isPrimary": true,
+          "coordinates": null
+        }
+      ],
+      "health": {
+        "total": null,
+        "ngCycle": "NG"
+      },
+      "defense": null,
+      "negations": null,
+      "resistances": [],
+      "resistancesUnknown": true,
+      "immunities": [],
+      "immunitiesUnknown": true,
+      "weaknesses": [],
+      "weaknessesUnknown": true,
+      "rewards": {
+        "runes": 200000,
+        "remembrance": null,
+        "greatRune": null,
+        "otherDrops": []
+      },
+      "associatedEquipment": [
+        {
+          "itemKey": "weapon:18100000",
+          "kind": "weapon",
+          "id": 18100000,
+          "relation": "direct_drop",
+          "acquisitionNote": "Dropped by Loretta, Knight of the Haligtree"
+        }
+      ],
+      "associatedSpells": [
+        {
+          "itemKey": "spell:4381",
+          "kind": "spell",
+          "id": 4381,
+          "relation": "direct_drop",
+          "acquisitionNote": "Dropped by Loretta, Knight of the Haligtree"
+        }
+      ],
+      "combatNotes": [
+        "Guards the direct entrance elevator leading down into Elphael, Brace of the Haligtree."
+      ],
+      "dataVerification": {
+        "statsSource": "partial",
+        "notes": "Direct weapon drop (Loretta's War Sickle) and rune reward verified from er-item-locations.json."
+      }
+    },
+    {
+      "id": "royal-knight-loretta",
+      "name": "Royal Knight Loretta",
+      "title": "Spectral Sentinel of Caria",
+      "image": "https://eldenring.fanapis.com/images/bosses/17f69b19e80l0i1v0x2eima4yhdbd.png",
+      "description": "A ghostly projection defending the Moongazing Grounds at the top of Caria Manor in Liurnia of the Lakes.",
+      "category": "Great Enemy",
+      "region": "Liurnia of the Lakes",
+      "subLocation": "Caria Manor (Moongazing Grounds)",
+      "optional": true,
+      "prerequisites": [
+        "Traverse Caria Manor in northern Liurnia of the Lakes."
+      ],
+      "encounters": [
+        {
+          "id": "royal-loretta-caria",
+          "label": "Moongazing Grounds",
+          "region": "Liurnia of the Lakes",
+          "subLocation": "Caria Manor",
+          "nearestGrace": "Royal Moongazing Grounds",
+          "isPrimary": true,
+          "coordinates": null
+        }
+      ],
+      "health": {
+        "total": null,
+        "ngCycle": "NG"
+      },
+      "defense": null,
+      "negations": null,
+      "resistances": [],
+      "resistancesUnknown": true,
+      "immunities": [],
+      "immunitiesUnknown": true,
+      "weaknesses": [],
+      "weaknessesUnknown": true,
+      "rewards": {
+        "runes": 10000,
+        "remembrance": null,
+        "greatRune": null,
+        "otherDrops": [
+          "Ash of War: Loretta's Slash"
+        ]
+      },
+      "associatedEquipment": [
+        {
+          "itemKey": "armor:280100",
+          "kind": "armor",
+          "id": 280100,
+          "relation": "boss_shop_unlock",
+          "acquisitionNote": "Enia - Royal Knight Loretta (6,000 Runes)"
+        },
+        {
+          "itemKey": "armor:281100",
+          "kind": "armor",
+          "id": 281100,
+          "relation": "boss_shop_unlock",
+          "acquisitionNote": "Enia - Royal Knight Loretta (6,000 Runes) — Alter Royal Knight Armor"
+        },
+        {
+          "itemKey": "armor:280200",
+          "kind": "armor",
+          "id": 280200,
+          "relation": "boss_shop_unlock",
+          "acquisitionNote": "Enia - Royal Knight Loretta (4,000 Runes)"
+        },
+        {
+          "itemKey": "armor:280300",
+          "kind": "armor",
+          "id": 280300,
+          "relation": "boss_shop_unlock",
+          "acquisitionNote": "Enia - Royal Knight Loretta (4,000 Runes)"
+        },
+        {
+          "itemKey": "armor:280000",
+          "kind": "armor",
+          "id": 280000,
+          "relation": "boss_shop_unlock",
+          "acquisitionNote": "Enia - Royal Knight Loretta (4,000 Runes)"
+        }
+      ],
+      "associatedSpells": [
+        {
+          "itemKey": "spell:4380",
+          "kind": "spell",
+          "id": 4380,
+          "relation": "direct_drop",
+          "acquisitionNote": "Dropped by Royal Knight Loretta"
+        }
+      ],
+      "combatNotes": [
+        "Defeating her opens access to Three Sisters and Ranni's Rise."
+      ],
+      "dataVerification": {
+        "statsSource": "partial",
+        "notes": "Enia Royal Knight armor set unlocks verified from er-item-locations.json."
+      }
+    },
+    {
+      "id": "commander-niall",
+      "name": "Commander Niall",
+      "title": "Veteran of Castle Sol",
+      "image": "https://eldenring.fanapis.com/images/bosses/17f698b7d2fl0i1umtkf7cu5a21hdw.png",
+      "description": "A frost-and-lightning knight commanding two spectral Banished Knights atop Castle Sol in the Mountaintops of the Giants.",
+      "category": "Great Enemy",
+      "region": "Mountaintops of the Giants",
+      "subLocation": "Castle Sol",
+      "optional": true,
+      "prerequisites": [
+        "Reach the Mountaintops of the Giants after Morgott, the Omen King."
+      ],
+      "encounters": [
+        {
+          "id": "niall-castle-sol",
+          "label": "Castle Sol Rooftop",
+          "region": "Mountaintops of the Giants",
+          "subLocation": "Castle Sol",
+          "nearestGrace": "Castle Sol Rooftop",
+          "isPrimary": true,
+          "coordinates": null
+        }
+      ],
+      "health": {
+        "total": null,
+        "ngCycle": "NG"
+      },
+      "defense": null,
+      "negations": null,
+      "resistances": [],
+      "resistancesUnknown": true,
+      "immunities": [],
+      "immunitiesUnknown": true,
+      "weaknesses": [],
+      "weaknessesUnknown": true,
+      "rewards": {
+        "runes": 90000,
+        "remembrance": null,
+        "greatRune": null,
+        "otherDrops": [
+          "Haligtree Secret Medallion (Left) in tower behind arena"
+        ]
+      },
+      "associatedEquipment": [
+        {
+          "itemKey": "weapon:21120000",
+          "kind": "weapon",
+          "id": 21120000,
+          "relation": "direct_drop",
+          "acquisitionNote": "Dropped by Commander Niall"
+        },
+        {
+          "itemKey": "armor:780100",
+          "kind": "armor",
+          "id": 780100,
+          "relation": "boss_shop_unlock",
+          "acquisitionNote": "Enia - Commander Niall (6,000 Runes)"
+        },
+        {
+          "itemKey": "armor:781100",
+          "kind": "armor",
+          "id": 781100,
+          "relation": "boss_shop_unlock",
+          "acquisitionNote": "Enia - Commander Niall (6,000 Runes) — Alter Veteran's Armor"
+        },
+        {
+          "itemKey": "armor:780200",
+          "kind": "armor",
+          "id": 780200,
+          "relation": "boss_shop_unlock",
+          "acquisitionNote": "Enia - Commander Niall (4,000 Runes)"
+        },
+        {
+          "itemKey": "armor:780300",
+          "kind": "armor",
+          "id": 780300,
+          "relation": "boss_shop_unlock",
+          "acquisitionNote": "Enia - Commander Niall (4,000 Runes)"
+        },
+        {
+          "itemKey": "armor:780000",
+          "kind": "armor",
+          "id": 780000,
+          "relation": "boss_shop_unlock",
+          "acquisitionNote": "Enia - Commander Niall (4,000 Runes)"
+        }
+      ],
+      "associatedSpells": [],
+      "combatNotes": [
+        "Defeating Niall opens the tower holding the left half of the Haligtree Secret Medallion."
+      ],
+      "dataVerification": {
+        "statsSource": "partial",
+        "notes": "Enia Veteran armor set unlocks verified from er-item-locations.json."
+      }
+    },
+    {
+      "id": "elemer-of-the-briar",
+      "name": "Elemer of the Briar",
+      "title": "Lord of the Shaded Castle",
+      "image": "https://eldenring.fanapis.com/images/bosses/17f695cb903l0i1uqqf40ik8th6wqw.png",
+      "description": "The infamous Bell Bearing Hunter occupying the throne room of The Shaded Castle on the northern edge of Altus Plateau.",
+      "category": "Great Enemy",
+      "region": "Altus Plateau",
+      "subLocation": "The Shaded Castle",
+      "optional": true,
+      "prerequisites": [
+        "Reach Altus Plateau and enter The Shaded Castle."
+      ],
+      "encounters": [
+        {
+          "id": "elemer-shaded-castle",
+          "label": "Castellan's Hall",
+          "region": "Altus Plateau",
+          "subLocation": "The Shaded Castle",
+          "nearestGrace": "Castellan's Hall",
+          "isPrimary": true,
+          "coordinates": {
+            "master": "M00",
+            "px": 2897,
+            "py": 2632
+          }
+        }
+      ],
+      "health": {
+        "total": null,
+        "ngCycle": "NG"
+      },
+      "defense": null,
+      "negations": null,
+      "resistances": [],
+      "resistancesUnknown": true,
+      "immunities": [],
+      "immunitiesUnknown": true,
+      "weaknesses": [],
+      "weaknessesUnknown": true,
+      "rewards": {
+        "runes": 24000,
+        "remembrance": null,
+        "greatRune": null,
+        "otherDrops": []
+      },
+      "associatedEquipment": [
+        {
+          "itemKey": "weapon:3150000",
+          "kind": "weapon",
+          "id": 3150000,
+          "relation": "direct_drop",
+          "acquisitionNote": "Dropped by Elemer of the Briar"
+        },
+        {
+          "itemKey": "weapon:32050000",
+          "kind": "weapon",
+          "id": 32050000,
+          "relation": "direct_drop",
+          "acquisitionNote": "Dropped by Elemer of the Briar"
+        },
+        {
+          "itemKey": "armor:210100",
+          "kind": "armor",
+          "id": 210100,
+          "relation": "boss_shop_unlock",
+          "acquisitionNote": "Enia - Elemer of the Briar (6,000 Runes)"
+        },
+        {
+          "itemKey": "armor:210200",
+          "kind": "armor",
+          "id": 210200,
+          "relation": "boss_shop_unlock",
+          "acquisitionNote": "Enia - Elemer of the Briar (4,000 Runes)"
+        },
+        {
+          "itemKey": "armor:210300",
+          "kind": "armor",
+          "id": 210300,
+          "relation": "boss_shop_unlock",
+          "acquisitionNote": "Enia - Elemer of the Briar (4,000 Runes)"
+        },
+        {
+          "itemKey": "armor:210000",
+          "kind": "armor",
+          "id": 210000,
+          "relation": "boss_shop_unlock",
+          "acquisitionNote": "Enia - Elemer of the Briar (4,000 Runes)"
+        }
+      ],
+      "associatedSpells": [],
+      "combatNotes": [
+        "Shares the floating red-energy greatsword moveset with the nocturnal Bell Bearing Hunter encounters."
+      ],
+      "dataVerification": {
+        "statsSource": "partial",
+        "notes": "Map grace coordinate (Castellan's Hall) and Enia Briar armor set verified from repo data."
+      }
+    },
+    {
+      "id": "valiant-gargoyles",
+      "name": "Valiant Gargoyles",
+      "title": "Twin Guardians of the Basin",
+      "image": "https://eldenring.fanapis.com/images/bosses/17f697500cal0i1v2hh14qewvbrwrn.png",
+      "description": "A duo encounter guarding the Great Waterfall Basin at the end of Siofra Aqueduct.",
+      "category": "Great Enemy",
+      "region": "Siofra River",
+      "subLocation": "Siofra Aqueduct (Great Waterfall Basin)",
+      "optional": true,
+      "prerequisites": [
+        "Defeat Starscourge Radahn and descend through Nokron, Eternal City into Siofra Aqueduct."
+      ],
+      "encounters": [
+        {
+          "id": "valiant-gargoyles-basin",
+          "label": "Great Waterfall Basin",
+          "region": "Siofra River",
+          "subLocation": "Siofra Aqueduct",
+          "nearestGrace": "Great Waterfall Basin",
+          "isPrimary": true,
+          "coordinates": null
+        }
+      ],
+      "health": {
+        "total": null,
+        "ngCycle": "NG"
+      },
+      "defense": null,
+      "negations": null,
+      "resistances": [],
+      "resistancesUnknown": true,
+      "immunities": [],
+      "immunitiesUnknown": true,
+      "weaknesses": [],
+      "weaknessesUnknown": true,
+      "rewards": {
+        "runes": 30000,
+        "remembrance": null,
+        "greatRune": null,
+        "otherDrops": []
+      },
+      "associatedEquipment": [
+        {
+          "itemKey": "weapon:10080000",
+          "kind": "weapon",
+          "id": 10080000,
+          "relation": "direct_drop",
+          "acquisitionNote": "Dropped by Valiant Gargoyles (Siofra Aqueduct)"
+        }
+      ],
+      "associatedSpells": [],
+      "combatNotes": [
+        "Defeating them unlocks the stone coffin transport leading to Deeproot Depths."
+      ],
+      "dataVerification": {
+        "statsSource": "partial",
+        "notes": "Weapon drop (Gargoyle's Twinblade) and 30,000 rune drop verified from er-item-locations.json."
+      }
+    },
+    {
+      "id": "dragonkin-soldier-of-nokstella",
+      "name": "Dragonkin Soldier of Nokstella",
+      "title": "Frozen Lightning Sentinel",
+      "image": "https://eldenring.fanapis.com/images/bosses/17f699200d2l0i1uqbs9w1ijmp2ner.png",
+      "description": "An ancient failed-dragon warrior wielding frozen lightning deep within the Ainsel River basin.",
+      "category": "Great Enemy",
+      "region": "Ainsel River",
+      "subLocation": "Ainsel River Basin",
+      "optional": true,
+      "prerequisites": [
+        "Descend via the Ainsel River Well in eastern Liurnia of the Lakes."
+      ],
+      "encounters": [
+        {
+          "id": "dragonkin-nokstella-basin",
+          "label": "Ainsel River Boss Arena",
+          "region": "Ainsel River",
+          "subLocation": "Ainsel River",
+          "nearestGrace": "Dragonkin Soldier of Nokstella",
+          "isPrimary": true,
+          "coordinates": {
+            "master": "M01",
+            "px": 2262,
+            "py": 4419
+          }
+        }
+      ],
+      "health": {
+        "total": null,
+        "ngCycle": "NG"
+      },
+      "defense": null,
+      "negations": null,
+      "resistances": [],
+      "resistancesUnknown": true,
+      "immunities": [],
+      "immunitiesUnknown": true,
+      "weaknesses": [],
+      "weaknessesUnknown": true,
+      "rewards": {
+        "runes": 12000,
+        "remembrance": null,
+        "greatRune": null,
+        "otherDrops": []
+      },
+      "associatedEquipment": [
+        {
+          "itemKey": "weapon:18140000",
+          "kind": "weapon",
+          "id": 18140000,
+          "relation": "direct_drop",
+          "acquisitionNote": "Dropped by Dragonkin Soldier of Nokstella"
+        }
+      ],
+      "associatedSpells": [],
+      "combatNotes": [],
+      "dataVerification": {
+        "statsSource": "partial",
+        "notes": "Grace coordinate, Dragon Halberd drop, and 12,000 rune reward verified from er-item-locations.json."
+      }
+    },
+    {
+      "id": "magma-wyrm-makar",
+      "name": "Magma Wyrm Makar",
+      "title": "Guardian of the Precipice",
+      "image": "https://eldenring.fanapis.com/images/bosses/17f69d3101al0i1uyefex03ulrqazi.png",
+      "description": "A magma-spewing dragon guarding the alternative overland route from Liurnia of the Lakes up to Altus Plateau.",
+      "category": "Great Enemy",
+      "region": "Ruin-Strewn Precipice",
+      "subLocation": "Ruin-Strewn Precipice Overlook",
+      "optional": true,
+      "requirementNote": "Optional route to reach Altus Plateau without assembling the Dectus Medallion.",
+      "prerequisites": [
+        "Climb through the Ruin-Strewn Precipice north of Liurnia of the Lakes."
+      ],
+      "encounters": [
+        {
+          "id": "makar-precipice",
+          "label": "Ruin-Strewn Precipice",
+          "region": "Ruin-Strewn Precipice",
+          "subLocation": "Ruin-Strewn Precipice Overlook",
+          "nearestGrace": "Magma Wyrm Makar",
+          "isPrimary": true,
+          "coordinates": {
+            "master": "M00",
+            "px": 2357,
+            "py": 3593
+          }
+        }
+      ],
+      "health": {
+        "total": null,
+        "ngCycle": "NG"
+      },
+      "defense": null,
+      "negations": null,
+      "resistances": [],
+      "resistancesUnknown": true,
+      "immunities": [],
+      "immunitiesUnknown": true,
+      "weaknesses": [],
+      "weaknessesUnknown": true,
+      "rewards": {
+        "runes": null,
+        "remembrance": null,
+        "greatRune": null,
+        "otherDrops": [
+          "Dragon Heart"
+        ]
+      },
+      "associatedEquipment": [],
+      "associatedSpells": [],
+      "combatNotes": [
+        "Offers a direct elevator exit into Altus Plateau near Abandoned Coffin."
+      ],
+      "dataVerification": {
+        "statsSource": "partial",
+        "notes": "Map grace coordinate verified from er-item-locations.json; exact stats pending."
+      }
+    },
+    {
+      "id": "magma-wyrm-gael-tunnel",
+      "name": "Magma Wyrm (Gael Tunnel)",
+      "title": "Tunnel Guardian",
+      "image": "https://eldenring.fanapis.com/images/bosses/17f69bfa759l0i1uwfa0yrdvzcov1i.png",
+      "description": "A Magma Wyrm confined inside Gael Tunnel along the border between Limgrave and Caelid, guarding the coveted Moonveil katana.",
+      "category": "Dungeon Boss",
+      "region": "Caelid",
+      "subLocation": "Gael Tunnel",
+      "optional": true,
+      "prerequisites": [
+        "Enter Gael Tunnel from either Limgrave or Caelid."
+      ],
+      "encounters": [
+        {
+          "id": "wyrm-gael-tunnel",
+          "label": "Gael Tunnel Chamber",
+          "region": "Caelid",
+          "subLocation": "Gael Tunnel",
+          "nearestGrace": "Rear Gael Tunnel Entrance",
+          "isPrimary": true,
+          "coordinates": null
+        }
+      ],
+      "health": {
+        "total": null,
+        "ngCycle": "NG"
+      },
+      "defense": null,
+      "negations": null,
+      "resistances": [],
+      "resistancesUnknown": true,
+      "immunities": [],
+      "immunitiesUnknown": true,
+      "weaknesses": [],
+      "weaknessesUnknown": true,
+      "rewards": {
+        "runes": 7500,
+        "remembrance": null,
+        "greatRune": null,
+        "otherDrops": [
+          "Dragon Heart"
+        ]
+      },
+      "associatedEquipment": [
+        {
+          "itemKey": "weapon:9060000",
+          "kind": "weapon",
+          "id": 9060000,
+          "relation": "direct_drop",
+          "acquisitionNote": "Dropped by Magma Wyrm (Gael Tunnel)"
+        }
+      ],
+      "associatedSpells": [],
+      "combatNotes": [],
+      "dataVerification": {
+        "statsSource": "partial",
+        "notes": "Moonveil drop and 7,500 rune reward verified from er-item-locations.json."
+      }
+    },
+    {
+      "id": "full-grown-fallingstar-beast",
+      "name": "Full-Grown Fallingstar Beast",
+      "title": "Crater Monstrosity",
+      "image": null,
+      "description": "A matured gravity-wielding cosmic beast perched inside the summit crater of Mt. Gelmir.",
+      "category": "Field Boss",
+      "region": "Mt. Gelmir",
+      "subLocation": "Ninth Mt. Gelmir Campsite",
+      "optional": true,
+      "prerequisites": [
+        "Ascend Mt. Gelmir to the Ninth Mt. Gelmir Campsite."
+      ],
+      "encounters": [
+        {
+          "id": "fallingstar-gelmir-crater",
+          "label": "Summit Crater",
+          "region": "Mt. Gelmir",
+          "subLocation": "Ninth Mt. Gelmir Campsite",
+          "nearestGrace": "Ninth Mt. Gelmir Campsite",
+          "isPrimary": true,
+          "coordinates": null
+        }
+      ],
+      "health": {
+        "total": null,
+        "ngCycle": "NG"
+      },
+      "defense": null,
+      "negations": null,
+      "resistances": [],
+      "resistancesUnknown": true,
+      "immunities": [],
+      "immunitiesUnknown": true,
+      "weaknesses": [],
+      "weaknessesUnknown": true,
+      "rewards": {
+        "runes": 21000,
+        "remembrance": null,
+        "greatRune": null,
+        "otherDrops": []
+      },
+      "associatedEquipment": [
+        {
+          "itemKey": "weapon:23080000",
+          "kind": "weapon",
+          "id": 23080000,
+          "relation": "direct_drop",
+          "acquisitionNote": "Dropped by Full-Grown Fallingstar Beast"
+        }
+      ],
+      "associatedSpells": [],
+      "combatNotes": [
+        "Can be bypassed along the crater rim using the spirit spring or edge jump toward Volcano Manor."
+      ],
+      "dataVerification": {
+        "statsSource": "partial",
+        "notes": "Fallingstar Beast Jaw drop and 21,000 rune reward verified from er-item-locations.json."
+      }
+    },
+    {
+      "id": "black-blade-kindred",
+      "name": "Black Blade Kindred",
+      "title": "Servant of Destined Death",
+      "image": "https://eldenring.fanapis.com/images/bosses/17f69a61779l0i1ulv0a3ru8iy0zh5.png",
+      "description": "A towering gargoyle wielding corpse-wax armaments infused with Destined Death. Appears as a field boss in two separate regions.",
+      "category": "Field Boss",
+      "region": "Greyoll's Dragonbarrow",
+      "subLocation": "Bestial Sanctum",
+      "optional": true,
+      "prerequisites": [],
+      "encounters": [
+        {
+          "id": "bbk-bestial-sanctum",
+          "label": "Bestial Sanctum (Primary)",
+          "region": "Greyoll's Dragonbarrow",
+          "subLocation": "Bestial Sanctum",
+          "nearestGrace": "Bestial Sanctum",
+          "isPrimary": true,
+          "notes": "Guards the front steps of the Bestial Sanctum. Linked drops: Gargoyle's Blackblade and Gargoyle's Black Axe.",
+          "coordinates": null
+        },
+        {
+          "id": "bbk-forbidden-lands",
+          "label": "Forbidden Lands",
+          "region": "Forbidden Lands",
+          "subLocation": "Approach to Grand Lift of Rold",
+          "nearestGrace": "Grand Lift of Rold",
+          "isPrimary": false,
+          "notes": "Guards the approach to the Grand Lift of Rold. Linked drop: Gargoyle's Black Halberd.",
+          "coordinates": null
+        }
+      ],
+      "health": {
+        "total": null,
+        "ngCycle": "NG"
+      },
+      "defense": null,
+      "negations": null,
+      "resistances": [],
+      "resistancesUnknown": true,
+      "immunities": [],
+      "immunitiesUnknown": true,
+      "weaknesses": [],
+      "weaknessesUnknown": true,
+      "rewards": {
+        "runes": 60000,
+        "remembrance": null,
+        "greatRune": null,
+        "otherDrops": []
+      },
+      "associatedEquipment": [
+        {
+          "itemKey": "weapon:3210000",
+          "kind": "weapon",
+          "id": 3210000,
+          "relation": "direct_drop",
+          "acquisitionNote": "Dropped by Black Blade Kindred (Bestial Sanctum)"
+        },
+        {
+          "itemKey": "weapon:15140000",
+          "kind": "weapon",
+          "id": 15140000,
+          "relation": "direct_drop",
+          "acquisitionNote": "Dropped by Black Blade Kindred (Bestial Sanctum)"
+        },
+        {
+          "itemKey": "weapon:18160000",
+          "kind": "weapon",
+          "id": 18160000,
+          "relation": "direct_drop",
+          "acquisitionNote": "Dropped by Black Blade Kindred (Forbidden Lands)"
+        }
+      ],
+      "associatedSpells": [],
+      "combatNotes": [
+        "Multiple encounter locations exist across the Lands Between (Bestial Sanctum and Forbidden Lands)."
+      ],
+      "dataVerification": {
+        "statsSource": "partial",
+        "notes": "Weapon drops and 60,000 rune reward verified from er-item-locations.json."
+      }
+    },
+    {
+      "id": "glintstone-dragon-adula",
+      "name": "Glintstone Dragon Adula",
+      "title": "Oathsworn Dragon",
+      "image": "https://eldenring.fanapis.com/images/bosses/17f695d390el0i1usszzihpctlfb2.png",
+      "description": "A glintstone-wielding dragon encountered first outside Caria Manor and finally at the Cathedral of Manus Celes on the Moonlight Altar.",
+      "category": "Field Boss",
+      "region": "Moonlight Altar",
+      "subLocation": "Cathedral of Manus Celes",
+      "optional": true,
+      "prerequisites": [
+        "Reach Moonlight Altar through Ranni's questline to complete the final encounter."
+      ],
+      "encounters": [
+        {
+          "id": "adula-moonlight-altar",
+          "label": "Moonlight Altar (Final)",
+          "region": "Moonlight Altar",
+          "subLocation": "Cathedral of Manus Celes",
+          "nearestGrace": "Cathedral of Manus Celes",
+          "isPrimary": true,
+          "notes": "Final defeat location rewarding Adula's Moonblade.",
+          "coordinates": null
+        },
+        {
+          "id": "adula-three-sisters",
+          "label": "Three Sisters (Initial)",
+          "region": "Liurnia of the Lakes",
+          "subLocation": "Three Sisters",
+          "nearestGrace": "Ranni's Rise",
+          "isPrimary": false,
+          "notes": "Retreats after taking sufficient damage and relocates to Moonlight Altar.",
+          "coordinates": null
+        }
+      ],
+      "health": {
+        "total": null,
+        "ngCycle": "NG"
+      },
+      "defense": null,
+      "negations": null,
+      "resistances": [],
+      "resistancesUnknown": true,
+      "immunities": [],
+      "immunitiesUnknown": true,
+      "weaknesses": [],
+      "weaknessesUnknown": true,
+      "rewards": {
+        "runes": 120000,
+        "remembrance": null,
+        "greatRune": null,
+        "otherDrops": [
+          "Dragon Heart (x3)"
+        ]
+      },
+      "associatedEquipment": [],
+      "associatedSpells": [
+        {
+          "itemKey": "spell:4431",
+          "kind": "spell",
+          "id": 4431,
+          "relation": "direct_drop",
+          "acquisitionNote": "Dropped by Glintstone Dragon Adula (Moonlight Altar)"
+        }
+      ],
+      "combatNotes": [
+        "Relocates from Three Sisters to the Moonlight Altar mid-fight."
+      ],
+      "dataVerification": {
+        "statsSource": "partial",
+        "notes": "Adula's Moonblade sorcery drop and 120,000 rune reward verified from er-item-locations.json."
+      }
+    },
+    {
+      "id": "ancient-dragon-lansseax",
+      "name": "Ancient Dragon Lansseax",
+      "title": "Sister of Fortissax",
+      "image": "https://eldenring.fanapis.com/images/bosses/17f69a63610l0i1ukyx7xgx6vf0zoa.png",
+      "description": "An ancient dragon who wields red lightning glaive incantations across the Altus Plateau.",
+      "category": "Field Boss",
+      "region": "Altus Plateau",
+      "subLocation": "Rampartside Path",
+      "optional": true,
+      "prerequisites": [
+        "Reach Altus Plateau."
+      ],
+      "encounters": [
+        {
+          "id": "lansseax-rampartside",
+          "label": "Rampartside Path (Final)",
+          "region": "Altus Plateau",
+          "subLocation": "Near Rampartside Path",
+          "nearestGrace": "Rampartside Path",
+          "isPrimary": true,
+          "coordinates": null
+        },
+        {
+          "id": "lansseax-abandoned-coffin",
+          "label": "Abandoned Coffin (Initial)",
+          "region": "Altus Plateau",
+          "subLocation": "North of Abandoned Coffin",
+          "nearestGrace": "Abandoned Coffin",
+          "isPrimary": false,
+          "notes": "Flies away after losing part of her health bar, moving near Rampartside Path.",
+          "coordinates": null
+        }
+      ],
+      "health": {
+        "total": null,
+        "ngCycle": "NG"
+      },
+      "defense": null,
+      "negations": null,
+      "resistances": [],
+      "resistancesUnknown": true,
+      "immunities": [],
+      "immunitiesUnknown": true,
+      "weaknesses": [],
+      "weaknessesUnknown": true,
+      "rewards": {
+        "runes": 60000,
+        "remembrance": null,
+        "greatRune": null,
+        "otherDrops": []
+      },
+      "associatedEquipment": [],
+      "associatedSpells": [
+        {
+          "itemKey": "spell:6950",
+          "kind": "spell",
+          "id": 6950,
+          "relation": "direct_drop",
+          "acquisitionNote": "Dropped by Ancient Dragon Lansseax"
+        }
+      ],
+      "combatNotes": [
+        "Encounters begin north of Abandoned Coffin and conclude near Rampartside Path."
+      ],
+      "dataVerification": {
+        "statsSource": "partial",
+        "notes": "Lansseax's Glaive incantation drop and 60,000 rune reward verified from er-item-locations.json."
+      }
+    },
+    {
+      "id": "tree-sentinel-limgrave",
+      "name": "Tree Sentinel",
+      "title": "Golden Cavalry of Limgrave",
+      "image": "https://eldenring.fanapis.com/images/bosses/17f6992d42bl0i1v2mmti9t0qkl5yj.png",
+      "description": "An armored knight astride a gilded warhorse patrolling the path directly outside the First Step in Limgrave.",
+      "category": "Field Boss",
+      "region": "Limgrave",
+      "subLocation": "Church of Elleh Road",
+      "optional": true,
+      "prerequisites": [],
+      "encounters": [
+        {
+          "id": "tree-sentinel-first-step",
+          "label": "Limgrave Patrol",
+          "region": "Limgrave",
+          "subLocation": "Between The First Step and Church of Elleh",
+          "nearestGrace": "The First Step",
+          "isPrimary": true,
+          "coordinates": null
+        }
+      ],
+      "health": {
+        "total": null,
+        "ngCycle": "NG"
+      },
+      "defense": null,
+      "negations": null,
+      "resistances": [],
+      "resistancesUnknown": true,
+      "immunities": [],
+      "immunitiesUnknown": true,
+      "weaknesses": [],
+      "weaknessesUnknown": true,
+      "rewards": {
+        "runes": null,
+        "remembrance": null,
+        "greatRune": null,
+        "otherDrops": []
+      },
+      "associatedEquipment": [
+        {
+          "itemKey": "weapon:18080000",
+          "kind": "weapon",
+          "id": 18080000,
+          "relation": "direct_drop",
+          "acquisitionNote": "Dropped by Tree Sentinel (Limgrave)"
+        }
+      ],
+      "associatedSpells": [],
+      "combatNotes": [
+        "Patrols the opening road and can easily be bypassed until higher levels."
+      ],
+      "dataVerification": {
+        "statsSource": "partial",
+        "notes": "Golden Halberd drop verified from er-item-locations.json; suspicious auto-matched coordinate excluded."
+      }
+    },
+    {
+      "id": "black-knife-assassin-sainted-heros-grave",
+      "name": "Black Knife Assassin (Sainted Hero's Grave)",
+      "title": "Entrance Guardian",
+      "image": "https://eldenring.fanapis.com/images/bosses/17f69bd3c06l0i1ulx2jxbiogta1i.png",
+      "description": "A nimble assassin wielding the Black Knife dagger outside the entrance to Sainted Hero's Grave in Altus Plateau.",
+      "category": "Field Boss",
+      "region": "Altus Plateau",
+      "subLocation": "Sainted Hero's Grave",
+      "optional": true,
+      "prerequisites": [
+        "Reach Altus Plateau."
+      ],
+      "encounters": [
+        {
+          "id": "bka-sainted-heros",
+          "label": "Sainted Hero's Grave Entrance",
+          "region": "Altus Plateau",
+          "subLocation": "Sainted Hero's Grave",
+          "nearestGrace": "Sainted Hero's Grave",
+          "isPrimary": true,
+          "coordinates": null
+        }
+      ],
+      "health": {
+        "total": null,
+        "ngCycle": "NG"
+      },
+      "defense": null,
+      "negations": null,
+      "resistances": [],
+      "resistancesUnknown": true,
+      "immunities": [],
+      "immunitiesUnknown": true,
+      "weaknesses": [],
+      "weaknessesUnknown": true,
+      "rewards": {
+        "runes": 9000,
+        "remembrance": null,
+        "greatRune": null,
+        "otherDrops": []
+      },
+      "associatedEquipment": [
+        {
+          "itemKey": "weapon:1010000",
+          "kind": "weapon",
+          "id": 1010000,
+          "relation": "direct_drop",
+          "acquisitionNote": "Dropped by Black Knife Assassin (Sainted Hero's Grave)"
+        }
+      ],
+      "associatedSpells": [],
+      "combatNotes": [],
+      "dataVerification": {
+        "statsSource": "partial",
+        "notes": "Black Knife dagger drop and 9,000 rune reward verified from er-item-locations.json."
+      }
+    },
+    {
+      "id": "tibia-mariner-wyndham",
+      "name": "Tibia Mariner (Wyndham Ruins)",
+      "title": "Rower of the Dead",
+      "image": "https://eldenring.fanapis.com/images/bosses/17f6968dcfal0i1v1y8dnaop27j5qg.png",
+      "description": "A skeletal boatman haunting the flooded Wyndham Ruins on Mt. Gelmir, summoning undead spirits.",
+      "category": "Field Boss",
+      "region": "Mt. Gelmir",
+      "subLocation": "Wyndham Ruins",
+      "optional": true,
+      "prerequisites": [],
+      "encounters": [
+        {
+          "id": "tibia-wyndham",
+          "label": "Wyndham Ruins",
+          "region": "Mt. Gelmir",
+          "subLocation": "Wyndham Ruins",
+          "nearestGrace": "Wyndham Ruins",
+          "isPrimary": true,
+          "coordinates": null
+        }
+      ],
+      "health": {
+        "total": null,
+        "ngCycle": "NG"
+      },
+      "defense": null,
+      "negations": null,
+      "resistances": [],
+      "resistancesUnknown": true,
+      "immunities": [],
+      "immunitiesUnknown": true,
+      "weaknesses": [],
+      "weaknessesUnknown": true,
+      "rewards": {
+        "runes": 4700,
+        "remembrance": null,
+        "greatRune": null,
+        "otherDrops": [
+          "Deathroot"
+        ]
+      },
+      "associatedEquipment": [],
+      "associatedSpells": [
+        {
+          "itemKey": "spell:5030",
+          "kind": "spell",
+          "id": 5030,
+          "relation": "direct_drop",
+          "acquisitionNote": "Dropped by Tibia Mariner (Wyndham Ruins)"
+        }
+      ],
+      "combatNotes": [],
+      "dataVerification": {
+        "statsSource": "partial",
+        "notes": "Tibia's Summons sorcery drop and 4,700 rune reward verified from er-item-locations.json."
+      }
+    },
+    {
+      "id": "mimic-tear",
+      "name": "Mimic Tear",
+      "title": "Silver Tear Clone",
+      "image": "https://eldenring.fanapis.com/images/bosses/17f69e11c75l0i1uxa6gb2wpb12ipb.png",
+      "description": "A shapeshifting guardian of Nokron, Eternal City that assumes the player's exact appearance and equipped loadout.",
+      "category": "Great Enemy",
+      "region": "Nokron, Eternal City",
+      "subLocation": "Nokron, Eternal City",
+      "optional": true,
+      "prerequisites": [
+        "Defeat Starscourge Radahn to open the crater into Nokron, Eternal City."
+      ],
+      "encounters": [
+        {
+          "id": "mimic-tear-nokron",
+          "label": "Nokron Arena",
+          "region": "Nokron, Eternal City",
+          "subLocation": "Nokron, Eternal City",
+          "nearestGrace": "Mimic Tear",
+          "isPrimary": true,
+          "coordinates": {
+            "master": "M01",
+            "px": 4856,
+            "py": 7039
+          }
+        }
+      ],
+      "health": {
+        "total": null,
+        "ngCycle": "NG",
+        "note": "Matches a scaled copy of the player's build upon entering the arena."
+      },
+      "defense": null,
+      "negations": null,
+      "resistances": [],
+      "resistancesUnknown": true,
+      "immunities": [],
+      "immunitiesUnknown": true,
+      "weaknesses": [],
+      "weaknessesUnknown": true,
+      "rewards": {
+        "runes": 10000,
+        "remembrance": null,
+        "greatRune": null,
+        "otherDrops": [
+          "Larval Tear (x2)"
+        ]
+      },
+      "associatedEquipment": [
+        {
+          "itemKey": "armor:1090000",
+          "kind": "armor",
+          "id": 1090000,
+          "relation": "direct_drop",
+          "acquisitionNote": "Dropped by Mimic Tear"
+        }
+      ],
+      "associatedSpells": [],
+      "combatNotes": [
+        "Mirrors whatever equipment the player has equipped at the moment it transforms."
+      ],
+      "dataVerification": {
+        "statsSource": "partial",
+        "notes": "Map grace coordinate verified from er-item-locations.json."
+      }
+    },
+    {
+      "id": "draconic-tree-sentinel",
+      "name": "Draconic Tree Sentinel",
+      "title": "Gatekeeper of Leyndell",
+      "image": "https://eldenring.fanapis.com/images/bosses/17f69625d6el0i1upqw478c5kvsjv3.png",
+      "description": "An armored cavalry sentinel wielding dragon-red lightning and fireballs, guarding the northern entrance into Leyndell, Royal Capital.",
+      "category": "Great Enemy",
+      "region": "Capital Outskirts",
+      "subLocation": "Eastern Rampart Gate (Leyndell Entrance)",
+      "optional": true,
+      "requirementNote": "Blocks the main surface entrance into Leyndell, Royal Capital (an alternate route exists through Deeproot Depths).",
+      "prerequisites": [
+        "Defeat at least two Shardbearers to unseal the Leyndell barrier behind the arena."
+      ],
+      "encounters": [
+        {
+          "id": "dts-capital-outskirts",
+          "label": "Capital Outskirts (Boss Encounter)",
+          "region": "Capital Outskirts",
+          "subLocation": "Leyndell Rampart Entrance",
+          "nearestGrace": "Capital Rampart",
+          "isPrimary": true,
+          "notes": "Drops Dragon Greatclaw and Dragonclaw Shield.",
+          "coordinates": null
+        },
+        {
+          "id": "dts-farum-azula",
+          "label": "Crumbling Farum Azula (Field Encounter)",
+          "region": "Crumbling Farum Azula",
+          "subLocation": "Beside the Great Bridge",
+          "nearestGrace": "Beside the Great Bridge",
+          "isPrimary": false,
+          "notes": "Guards the fog gate to Maliketh, the Black Blade.",
+          "coordinates": null
+        }
+      ],
+      "health": {
+        "total": null,
+        "ngCycle": "NG",
+        "note": "Exact NG HP pending datamine confirmation."
+      },
+      "defense": null,
+      "negations": null,
+      "resistances": [
+        "Holy"
+      ],
+      "immunities": [],
+      "immunitiesUnknown": true,
+      "weaknesses": [
+        "Strike",
+        "Poison",
+        "Scarlet Rot"
+      ],
+      "rewards": {
+        "runes": 50000,
+        "remembrance": null,
+        "greatRune": null,
+        "otherDrops": []
+      },
+      "associatedEquipment": [
+        {
+          "itemKey": "weapon:23060000",
+          "kind": "weapon",
+          "id": 23060000,
+          "relation": "direct_drop",
+          "acquisitionNote": "Dropped by Draconic Tree Sentinel (Capital Outskirts)"
+        },
+        {
+          "itemKey": "weapon:32040000",
+          "kind": "weapon",
+          "id": 32040000,
+          "relation": "direct_drop",
+          "acquisitionNote": "Dropped by Draconic Tree Sentinel (Capital Outskirts)"
+        }
+      ],
+      "associatedSpells": [],
+      "combatNotes": [
+        "Susceptible to Poison and Scarlet Rot status effects.",
+        "A non-boss variant later guards the steps before Maliketh in Crumbling Farum Azula."
+      ],
+      "dataVerification": {
+        "statsSource": "partial",
+        "notes": "Dragon Greatclaw and Dragonclaw Shield ERDB IDs verified; exact numeric negations pending."
+      }
+    }
+  ]
+}

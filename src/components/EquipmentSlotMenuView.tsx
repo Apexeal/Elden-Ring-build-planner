@@ -1,5 +1,5 @@
 import React, { useMemo, useState } from 'react';
-import { MapPin } from 'lucide-react';
+import { MapPin, Skull } from 'lucide-react';
 import {
   ATTRIBUTE_KEYS,
   ATTRIBUTE_METADATA,
@@ -17,6 +17,12 @@ import {
   TalismanItem,
   WeaponItem,
 } from '../types/character';
+import {
+  BOSS_RELATION_LABELS,
+  BossEquipmentSourceLink,
+  buildCanonicalItemKey,
+  getBossSourcesForItem,
+} from '../utils/bossIndex';
 import { calculateDerivedStats } from '../utils/derivedStats';
 import { getSpellRequirementStatus, getWeaponRequirementStatus } from '../utils/validation';
 import { EquipmentPickerModal, EquipmentSlotTarget } from './EquipmentPickerModal';
@@ -35,6 +41,8 @@ interface EquipmentSlotMenuViewProps {
   onToggleTwoHanding: () => void;
   onUpdateEquipmentSlots: (nextSlots: EquipmentSlots) => void;
   onLocateItem?: (itemKey: string) => void;
+  bossesByItemKey?: Map<string, BossEquipmentSourceLink[]>;
+  onOpenBoss?: (bossId: string) => void;
   loadingErdb: boolean;
 }
 
@@ -51,6 +59,8 @@ export const EquipmentSlotMenuView: React.FC<EquipmentSlotMenuViewProps> = ({
   onToggleTwoHanding,
   onUpdateEquipmentSlots,
   onLocateItem,
+  bossesByItemKey,
+  onOpenBoss,
   loadingErdb,
 }) => {
   const [selectedSlot, setSelectedSlot] = useState<EquipmentSlotTarget>({
@@ -975,6 +985,45 @@ export const EquipmentSlotMenuView: React.FC<EquipmentSlotMenuViewProps> = ({
               );
             })()
           )}
+
+          {/* Bidirectional Link: Boss Source(s) for Selected Equipment */}
+          {selectedResolution && bossesByItemKey && (() => {
+            const links = getBossSourcesForItem(
+              buildCanonicalItemKey(selectedResolution.kind, selectedResolution.item.id),
+              bossesByItemKey
+            );
+            if (links.length === 0) return null;
+            return (
+              <div className="mt-4 pt-3 border-t er-divider space-y-2">
+                <div className="text-[11px] uppercase tracking-wider text-[#B49A62] flex items-center gap-1.5">
+                  <Skull className="w-3.5 h-3.5" />
+                  Obtained From Boss
+                </div>
+                <div className="space-y-1.5">
+                  {links.map((link) => (
+                    <button
+                      key={`${link.bossId}-${link.relation}`}
+                      type="button"
+                      onClick={() => onOpenBoss?.(link.bossId)}
+                      className="w-full text-left px-3 py-2 border border-[#665D4B]/60 bg-[#111315]/80 hover:border-[#B49A62] transition-colors flex items-center justify-between gap-2 text-xs cursor-pointer"
+                    >
+                      <div className="min-w-0">
+                        <div className="text-[#DDD9CC] font-medium truncate">
+                          {link.bossName}
+                        </div>
+                        <div className="text-[11px] text-[#81745A] truncate">
+                          {link.region}
+                        </div>
+                      </div>
+                      <span className="text-[11px] text-[#B49A62] shrink-0">
+                        {BOSS_RELATION_LABELS[link.relation]}
+                      </span>
+                    </button>
+                  ))}
+                </div>
+              </div>
+            );
+          })()}
         </div>
 
         {/* RIGHT COLUMN: Character Status Summary */}
@@ -1082,6 +1131,8 @@ export const EquipmentSlotMenuView: React.FC<EquipmentSlotMenuViewProps> = ({
           ammo={ammo}
           spells={spells}
           tools={tools}
+          bossesByItemKey={bossesByItemKey}
+          onOpenBoss={onOpenBoss}
           onEquip={(itemId) => setSlotItemId(pickerTarget, itemId)}
           onUnequip={() => setSlotItemId(pickerTarget, null)}
           onClose={() => setPickerTarget(null)}

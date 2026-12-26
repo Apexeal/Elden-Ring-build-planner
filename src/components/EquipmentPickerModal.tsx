@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { Check, Search, SlidersHorizontal, X } from 'lucide-react';
+import { Check, Search, Skull, SlidersHorizontal, X } from 'lucide-react';
 import { getScalingGrade } from '../data/startingClasses';
 import {
   AmmoItem,
@@ -30,6 +30,12 @@ import {
   matchesWeaponFilters,
   parseOptionalFilterNum,
 } from '../utils/itemFilters';
+import {
+  BOSS_RELATION_LABELS,
+  BossEquipmentSourceLink,
+  buildCanonicalItemKey,
+  getBossSourcesForItem,
+} from '../utils/bossIndex';
 import { getSpellRequirementStatus, getWeaponRequirementStatus } from '../utils/validation';
 import { ItemSilhouetteIcon, SlotIconKind } from './ItemSilhouetteIcon';
 
@@ -58,6 +64,8 @@ interface EquipmentPickerModalProps {
   ammo: AmmoItem[];
   spells: SpellItem[];
   tools: QuickItem[];
+  bossesByItemKey?: Map<string, BossEquipmentSourceLink[]>;
+  onOpenBoss?: (bossId: string) => void;
   onEquip: (itemId: number) => void;
   onUnequip: () => void;
   onClose: () => void;
@@ -90,6 +98,8 @@ export const EquipmentPickerModal: React.FC<EquipmentPickerModalProps> = ({
   ammo,
   spells,
   tools,
+  bossesByItemKey,
+  onOpenBoss,
   onEquip,
   onUnequip,
   onClose,
@@ -1382,6 +1392,43 @@ export const EquipmentPickerModal: React.FC<EquipmentPickerModalProps> = ({
                     )}
                   </div>
                 )}
+
+                {/* Linked Boss Sources */}
+                {bossesByItemKey && (() => {
+                  const bossLinks = getBossSourcesForItem(
+                    buildCanonicalItemKey(activeEntry.type, activeEntry.item.id),
+                    bossesByItemKey
+                  );
+                  if (bossLinks.length === 0) return null;
+                  return (
+                    <div className="border-t er-divider pt-3 space-y-1.5">
+                      <div className="text-[11px] uppercase tracking-wider text-[#B49A62] flex items-center gap-1.5">
+                        <Skull className="w-3.5 h-3.5" />
+                        Obtained From Boss
+                      </div>
+                      <div className="space-y-1">
+                        {bossLinks.map((link) => (
+                          <button
+                            key={`${link.bossId}-${link.relation}`}
+                            type="button"
+                            onClick={() => {
+                              if (onOpenBoss) {
+                                onClose();
+                                onOpenBoss(link.bossId);
+                              }
+                            }}
+                            className="w-full text-left px-2.5 py-1.5 border border-[#665D4B]/60 bg-[#111315] hover:border-[#B49A62] transition-colors flex items-center justify-between gap-2 text-xs cursor-pointer"
+                          >
+                            <span className="text-[#DDD9CC] truncate">{link.bossName}</span>
+                            <span className="text-[11px] text-[#B49A62] shrink-0">
+                              {BOSS_RELATION_LABELS[link.relation]}
+                            </span>
+                          </button>
+                        ))}
+                      </div>
+                    </div>
+                  );
+                })()}
 
                 {/* Description */}
                 {activeEntry.item.description && (

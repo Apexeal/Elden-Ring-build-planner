@@ -395,11 +395,138 @@ export interface ErItemLocationsData {
   items: Record<string, ItemLocationEntry[]>;
 }
 
-export type MenuTab = 'status' | 'equipment' | 'damage' | 'map' | 'levelup' | 'overview' | 'builds';
+export type BossCategory =
+  | 'Shardbearer'
+  | 'Demigod'
+  | 'Legend'
+  | 'Final Boss'
+  | 'Great Enemy'
+  | 'Field Boss'
+  | 'Dungeon Boss';
+
+export type BossEquipmentKind = 'weapon' | 'armor' | 'talisman' | 'spell' | 'ammo' | 'tool';
+
+export type BossEquipmentRelation =
+  | 'direct_drop'
+  | 'remembrance_weapon'
+  | 'remembrance_spell'
+  | 'remembrance_talisman'
+  | 'remembrance_tool'
+  | 'boss_shop_unlock'
+  | 'arena_pickup'
+  | 'quest_reward';
+
+export interface BossEquipmentRef {
+  itemKey: string;
+  kind: BossEquipmentKind;
+  id: number;
+  relation: BossEquipmentRelation;
+  acquisitionNote?: string;
+}
+
+export interface BossMapCoordinates {
+  master: MapMaster;
+  px: number;
+  py: number;
+}
+
+export interface BossEncounterLocation {
+  id: string;
+  label: string;
+  region: string;
+  subLocation: string;
+  nearestGrace?: string;
+  isPrimary: boolean;
+  notes?: string;
+  coordinates?: BossMapCoordinates | null;
+}
+
+export interface BossPhaseHealth {
+  phase: string;
+  hp: number | null;
+}
+
+export interface BossHealthInfo {
+  total: number | null;
+  ngCycle: 'NG';
+  note?: string;
+  phases?: BossPhaseHealth[];
+}
+
+export interface BossDamageNegations {
+  standard: number | null;
+  slash: number | null;
+  strike: number | null;
+  pierce: number | null;
+  magic: number | null;
+  fire: number | null;
+  lightning: number | null;
+  holy: number | null;
+}
+
+export interface BossRewards {
+  runes: number | null;
+  remembrance?: string | null;
+  greatRune?: string | null;
+  otherDrops: string[];
+}
+
+export interface BossDataVerification {
+  statsSource: 'verified_repo' | 'partial' | 'unknown';
+  notes?: string;
+}
+
+export interface BossRecord {
+  id: string;
+  name: string;
+  title?: string;
+  image?: string | null;
+  description: string;
+  category: BossCategory;
+  region: string;
+  subLocation: string;
+  optional: boolean;
+  requirementNote?: string;
+  prerequisites: string[];
+  encounters: BossEncounterLocation[];
+  health: BossHealthInfo;
+  defense: number | null;
+  negations: BossDamageNegations | null;
+  resistances: string[];
+  resistancesUnknown?: boolean;
+  immunities: string[];
+  immunitiesUnknown?: boolean;
+  weaknesses: string[];
+  weaknessesUnknown?: boolean;
+  damageCalcPresetId?: string;
+  rewards: BossRewards;
+  associatedEquipment: BossEquipmentRef[];
+  associatedSpells: BossEquipmentRef[];
+  combatNotes: string[];
+  dataVerification: BossDataVerification;
+}
+
+export interface BossDatabaseData {
+  version: string;
+  schemaVersion: number;
+  updatedAt: string;
+  bosses: BossRecord[];
+}
+
+export type MenuTab =
+  | 'status'
+  | 'equipment'
+  | 'bosses'
+  | 'damage'
+  | 'map'
+  | 'levelup'
+  | 'overview'
+  | 'builds';
 
 export type AppSection =
   | 'status'
   | 'equipment'
+  | 'bosses'
   | 'damage'
   | 'map'
   | 'levelup'
@@ -414,3 +541,4 @@ export type AppSection =
   | 'spells'
   | 'notes'
   | 'settings';
+

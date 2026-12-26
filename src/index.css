@@ -97,3 +97,41 @@
 ::-webkit-scrollbar-thumb:hover {
   background: #665D4B;
 }
+
+/* Compact Ashen Grace audio progress & volume track */
+.er-audio-range {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 3px;
+  background: #34383A;
+  outline: none;
+}
+
+.er-audio-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 9px;
+  height: 9px;
+  background: #B49A62;
+  border: 1px solid #111315;
+  cursor: pointer;
+}
+
+.er-audio-range::-moz-range-thumb {
+  width: 9px;
+  height: 9px;
+  background: #B49A62;
+  border: 1px solid #111315;
+  border-radius: 0;
+  cursor: pointer;
+}
+
+.er-audio-range:focus-visible::-webkit-slider-thumb {
+  box-shadow: 0 0 0 2px rgba(180, 154, 98, 0.45);
+}
+
+.er-audio-range:focus-visible::-moz-range-thumb {
+  box-shadow: 0 0 0 2px rgba(180, 154, 98, 0.45);
+}
+
+

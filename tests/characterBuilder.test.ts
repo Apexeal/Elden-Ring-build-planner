@@ -699,6 +699,95 @@ test('Damage calculator matches Regulation 1.10.0 AR, Spell Buff, Status Buildup
   assert.equal(topStaves[0].weapon.name, "Lusat's Glintstone Staff");
 });
 
+import { BossDatabaseData } from '../src/types/character';
+import {
+  buildBossesByItemKeyMap,
+  filterAndSortBosses,
+  getBossSourcesForItem,
+  resolveBossEquipmentRef,
+} from '../src/utils/bossIndex';
 
+test('Boss database references real ERDB catalog items and supports bidirectional lookup and filtering', () => {
+  const catalogPath = path.resolve(process.cwd(), 'public/data/erdb-catalog-1.10.0.json');
+  const catalog = JSON.parse(fs.readFileSync(catalogPath, 'utf-8')) as ErdbCatalogResponse;
+  const bossPath = path.resolve(process.cwd(), 'public/data/er-bosses.json');
+  const bossDb = JSON.parse(fs.readFileSync(bossPath, 'utf-8')) as BossDatabaseData;
 
+  assert.ok(bossDb.bosses.length >= 30);
+
+  const catalogMaps = {
+    weaponsById: new Map(catalog.weapons.map((w) => [w.id, w])),
+    armorById: new Map(catalog.armor.map((a) => [a.id, a])),
+    talismansById: new Map(catalog.talismans.map((t) => [t.id, t])),
+    spellsById: new Map(catalog.spells.map((s) => [s.id, s])),
+    ammoById: new Map(catalog.ammo.map((a) => [a.id, a])),
+    toolsById: new Map(catalog.tools.map((q) => [q.id, q])),
+  };
+
+  // Every boss ID is unique, has >= 1 encounter, and every linked item/spell resolves to ERDB.
+  const seenIds = new Set<string>();
+  for (const boss of bossDb.bosses) {
+    assert.equal(seenIds.has(boss.id), false, `Duplicate boss ID: ${boss.id}`);
+    seenIds.add(boss.id);
+    assert.ok(boss.encounters.length >= 1, `${boss.id} should have at least one encounter`);
+    for (const ref of [...boss.associatedEquipment, ...boss.associatedSpells]) {
+      const resolved = resolveBossEquipmentRef(ref, catalogMaps, null);
+      assert.equal(
+        resolved.foundInCatalog,
+        true,
+        `Broken ERDB reference ${ref.itemKey} on boss ${boss.id}`
+      );
+    }
+  }
+
+  // Bidirectional reverse lookup (including quickItem <-> tool normalization)
+  const index = buildBossesByItemKeyMap(bossDb.bosses);
+  const moonveil = catalog.weapons.find((w) => w.name === 'Moonveil')!;
+  const moonveilSources = getBossSourcesForItem(`weapon:${moonveil.id}`, index);
+  assert.ok(moonveilSources.some((s) => s.bossId === 'magma-wyrm-gael-tunnel'));
+
+  const gideonScepter = catalog.weapons.find((w) => w.name === 'Scepter of the All-Knowing')!;
+  const scepterSources = getBossSourcesForItem(`weapon:${gideonScepter.id}`, index);
+  assert.ok(scepterSources.some((s) => s.bossId === 'sir-gideon-ofnir'));
+
+  const omenBairn = catalog.tools.find((t) => t.name === 'Regal Omen Bairn')!;
+  const bairnFromQuickKey = getBossSourcesForItem(`quickItem:${omenBairn.id}`, index);
+  assert.ok(bairnFromQuickKey.some((s) => s.bossId === 'morgott-the-omen-king'));
+
+  // Secondary encounter region filter includes Black Blade Kindred in Forbidden Lands
+  const forbidden = filterAndSortBosses(bossDb.bosses, {
+    search: '',
+    region: 'Forbidden Lands',
+    category: 'All',
+    requirement: 'all',
+    sort: 'alpha-asc',
+  });
+  assert.ok(forbidden.some((b) => b.id === 'black-blade-kindred'));
+
+  // Required vs Optional & category filtering
+  const requiredFinal = filterAndSortBosses(bossDb.bosses, {
+    search: '',
+    region: 'All',
+    category: 'Final Boss',
+    requirement: 'required',
+    sort: 'alpha-asc',
+  });
+  assert.deepEqual(
+    requiredFinal.map((b) => b.id),
+    ['elden-beast', 'radagon-of-the-golden-order']
+  );
+
+  // Reverse alphabetical sorting
+  const rev = filterAndSortBosses(requiredFinal, {
+    search: '',
+    region: 'All',
+    category: 'All',
+    requirement: 'all',
+    sort: 'alpha-desc',
+  });
+  assert.deepEqual(
+    rev.map((b) => b.id),
+    ['radagon-of-the-golden-order', 'elden-beast']
+  );
+});
 

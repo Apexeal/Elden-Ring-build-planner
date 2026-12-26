@@ -50,6 +50,8 @@ interface DamageCalculatorViewProps {
   twoHandingStrength: boolean;
   onToggleTwoHanding: () => void;
   onUpdateWeaponConfig: (weaponId: number, config: WeaponUpgradeConfig) => void;
+  focusedTargetPresetId?: string | null;
+  onClearFocusedTargetPreset?: () => void;
   loadingErdb: boolean;
 }
 
@@ -88,6 +90,8 @@ export const DamageCalculatorView: React.FC<DamageCalculatorViewProps> = ({
   twoHandingStrength,
   onToggleTwoHanding,
   onUpdateWeaponConfig,
+  focusedTargetPresetId,
+  onClearFocusedTargetPreset,
   loadingErdb,
 }) => {
   const weaponsById = useMemo(() => new Map(weapons.map((w) => [w.id, w])), [weapons]);
@@ -269,6 +273,15 @@ export const DamageCalculatorView: React.FC<DamageCalculatorViewProps> = ({
       });
     }
   };
+
+  useEffect(() => {
+    if (!focusedTargetPresetId) return;
+    if (ENEMY_TARGET_PRESETS.some((p) => p.id === focusedTargetPresetId)) {
+      handleSelectTargetPreset(focusedTargetPresetId);
+    }
+    onClearFocusedTargetPreset?.();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [focusedTargetPresetId]);
 
   const tables: DamageCatalogTables = useMemo(
     () => ({
