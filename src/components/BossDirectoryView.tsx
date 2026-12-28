@@ -44,6 +44,7 @@ export const BossDirectoryView: React.FC<BossDirectoryViewProps> = ({
   const [regionFilter, setRegionFilter] = useState('All');
   const [categoryFilter, setCategoryFilter] = useState('All');
   const [requirementFilter, setRequirementFilter] = useState<'all' | 'required' | 'optional'>('all');
+  const [editionFilter, setEditionFilter] = useState<'all' | 'base' | 'dlc'>('all');
   const [sortOrder, setSortOrder] = useState<'alpha-asc' | 'alpha-desc'>('alpha-asc');
 
   const regions = useMemo(() => ['All', ...getBossRegions(bosses)], [bosses]);
@@ -56,9 +57,10 @@ export const BossDirectoryView: React.FC<BossDirectoryViewProps> = ({
         region: regionFilter,
         category: categoryFilter,
         requirement: requirementFilter,
+        edition: editionFilter,
         sort: sortOrder,
       }),
-    [bosses, search, regionFilter, categoryFilter, requirementFilter, sortOrder]
+    [bosses, search, regionFilter, categoryFilter, requirementFilter, editionFilter, sortOrder]
   );
 
   const selectedBoss = useMemo(
@@ -70,13 +72,15 @@ export const BossDirectoryView: React.FC<BossDirectoryViewProps> = ({
     search.trim() !== '' ||
     regionFilter !== 'All' ||
     categoryFilter !== 'All' ||
-    requirementFilter !== 'all';
+    requirementFilter !== 'all' ||
+    editionFilter !== 'all';
 
   const clearFilters = () => {
     setSearch('');
     setRegionFilter('All');
     setCategoryFilter('All');
     setRequirementFilter('all');
+    setEditionFilter('all');
   };
 
   if (loading) {
@@ -141,7 +145,7 @@ export const BossDirectoryView: React.FC<BossDirectoryViewProps> = ({
 
         {/* Search & Filters */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-2.5">
-          <div className="relative lg:col-span-4">
+          <div className="relative lg:col-span-3">
             <Search className="w-3.5 h-3.5 text-[#969A98] absolute left-3 top-1/2 -translate-y-1/2" />
             <input
               type="search"
@@ -154,10 +158,21 @@ export const BossDirectoryView: React.FC<BossDirectoryViewProps> = ({
           </div>
 
           <select
+            value={editionFilter}
+            onChange={(e) => setEditionFilter(e.target.value as 'all' | 'base' | 'dlc')}
+            aria-label="Filter Base Game or Shadow of the Erdtree DLC"
+            className="lg:col-span-2 px-2.5 py-1.5 bg-[#111315] border border-[#665D4B] text-xs text-[#DDD9CC] focus:outline-none focus:border-[#B49A62]"
+          >
+            <option value="all">Base & DLC</option>
+            <option value="base">Base Game</option>
+            <option value="dlc">Shadow of the Erdtree</option>
+          </select>
+
+          <select
             value={regionFilter}
             onChange={(e) => setRegionFilter(e.target.value)}
             aria-label="Filter by region"
-            className="lg:col-span-3 px-2.5 py-1.5 bg-[#111315] border border-[#665D4B] text-xs text-[#DDD9CC] focus:outline-none focus:border-[#B49A62]"
+            className="lg:col-span-2 px-2.5 py-1.5 bg-[#111315] border border-[#665D4B] text-xs text-[#DDD9CC] focus:outline-none focus:border-[#B49A62]"
           >
             {regions.map((region) => (
               <option key={region} value={region}>
@@ -287,12 +302,19 @@ export const BossDirectoryView: React.FC<BossDirectoryViewProps> = ({
                   </div>
                 </div>
 
-                {/* Card Metadata */}
+                  {/* Card Metadata */}
                 <div className="p-3.5 flex-1 flex flex-col justify-between gap-3">
                   <div className="space-y-1">
-                    <h3 className="font-display text-sm sm:text-[15px] text-[#DDD9CC] group-hover:text-[#B49A62] transition-colors leading-snug">
-                      {boss.name}
-                    </h3>
+                    <div className="flex items-start justify-between gap-2">
+                      <h3 className="font-display text-sm sm:text-[15px] text-[#DDD9CC] group-hover:text-[#B49A62] transition-colors leading-snug">
+                        {boss.name}
+                      </h3>
+                      {boss.isDlc && (
+                        <span className="text-[10px] font-mono-num uppercase text-[#B49A62] shrink-0 pt-0.5">
+                          DLC
+                        </span>
+                      )}
+                    </div>
                     <div className="flex items-center gap-1.5 text-xs text-[#969A98]">
                       <MapPin className="w-3 h-3 text-[#81745A] shrink-0" />
                       <span className="truncate">

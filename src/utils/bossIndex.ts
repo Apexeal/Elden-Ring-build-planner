@@ -151,6 +151,7 @@ export interface BossDirectoryFilters {
   region: string;
   category: string;
   requirement: 'all' | 'required' | 'optional';
+  edition?: 'all' | 'base' | 'dlc';
   sort: 'alpha-asc' | 'alpha-desc';
 }
 
@@ -180,6 +181,7 @@ export function filterAndSortBosses(
   filters: BossDirectoryFilters
 ): BossRecord[] {
   const q = filters.search.trim().toLowerCase();
+  const edition = filters.edition ?? 'all';
   const filtered = bosses.filter((boss) => {
     if (q) {
       const matchesName = boss.name.toLowerCase().includes(q);
@@ -190,6 +192,9 @@ export function filterAndSortBosses(
         return false;
       }
     }
+
+    if (edition === 'base' && boss.isDlc) return false;
+    if (edition === 'dlc' && !boss.isDlc) return false;
 
     if (filters.region !== 'All') {
       const inPrimary = boss.region === filters.region;

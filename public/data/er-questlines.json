@@ -1,0 +1,2623 @@
+{
+  "version": "1.16.1-quests",
+  "updatedAt": "2026-12-28",
+  "questlines": [
+    {
+      "id": "ranni",
+      "name": "Ranni the Witch",
+      "overview": "Serve Ranni the Witch through Nokron, the Ainsel River, and the Lake of Rot to reach the Age of the Stars ending, earning the Dark Moon Greatsword.",
+      "prereq": "Pledge to Ranni and answer Blaidd's howl BEFORE triggering the Radahn Festival (any Altus grace or the Grand Lift of Dectus), or Blaidd vanishes and Ranni won't return to her Rise. To keep Seluvis's Magic Scorpion Charm, get it from him before returning the Fingerslayer Blade to Ranni.",
+      "isDlc": false,
+      "steps": [
+        {
+          "title": "Meet Renna",
+          "desc": "Speak with Renna atop the Church of Elleh to receive the Spirit Calling Bell and the Lone Wolf Ashes.",
+          "anchor": "Renna the Witch",
+          "reward": "Spirit Calling Bell; Lone Wolf Ashes"
+        },
+        {
+          "title": "Summon Blaidd",
+          "desc": "Answer Blaidd's howl by climbing to the ruins ledge in eastern Mistwood to begin his and Ranni's quests.",
+          "near": "Mistwood Outskirts",
+          "anchor": "Blaidd the Half-Wolf"
+        },
+        {
+          "title": "Pledge to Ranni",
+          "desc": "Enter Ranni's service at Ranni's Rise in the Three Sisters, meeting Iji and Seluvis.",
+          "near": "Ranni's Rise",
+          "anchor": "Ranni the Witch"
+        },
+        {
+          "title": "Defeat Starscourge Radahn",
+          "desc": "Slay Radahn in Caelid so the falling star tears open the path down to Nokron.",
+          "anchor": "Starscourge Radahn",
+          "warn": "Pledge to Ranni and answer Blaidd's howl BEFORE triggering the Radahn Festival (any Altus grace or Grand Lift of Dectus); else Blaidd vanishes and Ranni won't reappear at her Rise."
+        },
+        {
+          "title": "Enter Nokron",
+          "desc": "Drop into the new crater near Mistwood to descend into Nokron, Eternal City.",
+          "anchor": "Nokron, Eternal City"
+        },
+        {
+          "title": "Claim the Fingerslayer Blade",
+          "desc": "Take the Fingerslayer Blade from its chest in Nokron, then return it to Ranni for the Carian Inverted Statue.",
+          "anchor": "Fingerslayer Blade",
+          "reward": "Carian Inverted Statue (for returning the Fingerslayer Blade)",
+          "warn": "Get the Magic Scorpion Charm from Seluvis (give him Amber Starlight) BEFORE returning the Fingerslayer Blade to Ranni; doing so kills Seluvis and locks the charm forever."
+        },
+        {
+          "title": "Descend to Ainsel River",
+          "desc": "Use the waygate atop the now-open Renna's Rise to reach Ainsel River Main and loot the Miniature Ranni doll.",
+          "anchor": "Ainsel River Main",
+          "reward": "Miniature Ranni doll"
+        },
+        {
+          "title": "Cross Nokstella",
+          "desc": "Travel through Nokstella, Eternal City to reach the Ainsel River's far depths.",
+          "anchor": "Nokstella, Eternal City"
+        },
+        {
+          "title": "Defeat the Baleful Shadow",
+          "desc": "Slay the Blaidd-like Baleful Shadow near the Nokstella waterfall so Miniature Ranni grants the Discarded Palace Key.",
+          "anchor": "Baleful Shadow",
+          "reward": "Discarded Palace Key"
+        },
+        {
+          "title": "Brave the Lake of Rot",
+          "desc": "Cross the toxic Lake of Rot via the stepping stones to reach the Grand Cloister and Astel's coffin.",
+          "anchor": "Lake of Rot Shoreside"
+        },
+        {
+          "title": "Defeat Astel",
+          "desc": "Use the coffin in the Grand Cloister to confront and defeat Astel, Naturalborn of the Void.",
+          "anchor": "Astel, Naturalborn of the Void"
+        },
+        {
+          "title": "Dark Moon Ring",
+          "desc": "Open the Grand Library chest at Raya Lucaria with the Discarded Palace Key to claim the Dark Moon Ring.",
+          "anchor": "Raya Lucaria Grand Library",
+          "reward": "Dark Moon Ring"
+        },
+        {
+          "title": "Age of the Stars",
+          "desc": "Place the Dark Moon Ring on Ranni at the Cathedral of Manus Celes to receive the Dark Moon Greatsword and choose the Age of the Stars ending.",
+          "anchor": "Cathedral of Manus Celes",
+          "reward": "Dark Moon Greatsword"
+        }
+      ]
+    },
+    {
+      "id": "millicent",
+      "name": "Millicent",
+      "overview": "Aid the ailing Millicent against her Scarlet Rot by recovering and mending the Unalloyed Gold Needle and restoring her prosthesis, building to a final choice that grants either the Rotten Winged Sword Insignia or Millicent's Prosthesis.",
+      "prereq": "Don't aggro the Giant Dog before Gowry's Shack, as it can follow you in and kill Gowry, permanently breaking the quest. Hand the mended needle to Millicent at the Church of the Plague, but give the broken needle to Gowry to repair BEFORE talking to Millicent there, or Gowry can vanish and never mend it. The final aid-or-oppose choice is one-time and the two rewards are mutually exclusive.",
+      "isDlc": false,
+      "steps": [
+        {
+          "title": "Sage Gowry",
+          "desc": "Begin the quest at Gowry's Shack east of Aeonia Swamp in Caelid; he tasks you with recovering the Unalloyed Gold Needle.",
+          "near": "Church of the Plague",
+          "anchor": "Sage Gowry",
+          "warn": "Don't aggro the Giant Dog before the shack - it can follow you in and kill Gowry, permanently breaking the quest."
+        },
+        {
+          "title": "Defeat Commander O'Neil",
+          "desc": "Slay him in the tree-ringed portion of the Aeonia Swamp to obtain the Unalloyed Gold Needle.",
+          "anchor": "Commander O'Neil",
+          "reward": "Unalloyed Gold Needle (broken)"
+        },
+        {
+          "title": "Return the Needle to Gowry",
+          "desc": "Give the needle to Gowry to mend, then reload and collect the repaired Unalloyed Gold Needle from him.",
+          "near": "Church of the Plague",
+          "anchor": "Sage Gowry",
+          "reward": "Unalloyed Gold Needle (mended)",
+          "warn": "Give the needle to Gowry BEFORE talking to Millicent at the Church of the Plague, or Gowry can vanish and never repair it."
+        },
+        {
+          "title": "Deliver the Needle to Millicent",
+          "desc": "Hand the mended needle to the ailing Millicent at the Church of the Plague; she uses it herself, then awakens and grants the Prosthesis-Wearer Heirloom.",
+          "anchor": "Church of the Plague",
+          "reward": "Prosthesis-Wearer Heirloom talisman"
+        },
+        {
+          "title": "Valkyrie's Prosthesis",
+          "desc": "Recover it from a chest guarded by a Cleanrot Knight inside the Shaded Castle in the northern Altus Plateau.",
+          "anchor": "Valkyrie's Prosthesis",
+          "reward": "Valkyrie's Prosthesis"
+        },
+        {
+          "title": "Restore Millicent",
+          "desc": "Give her the prosthesis where she stands north of Erdtree-Gazing Hill on the Altus Plateau.",
+          "anchor": "Erdtree-Gazing Hill"
+        },
+        {
+          "title": "Aid Her at Windmill Village",
+          "desc": "Answer her golden summon sign to help defeat the Godskin Apostle at Dominula, Windmill Village, after which she journeys on through the Mountaintops toward the Haligtree.",
+          "near": "Windmill Village",
+          "anchor": "Millicent",
+          "warn": "After the Godskin Apostle, rest at the grace and exhaust Millicent's dialogue there before advancing, or progression can stall."
+        },
+        {
+          "title": "Aid or Oppose",
+          "desc": "At Elphael, defeat the nearby Putrid Tree Spirit, then choose her golden summon to fight her sisters alongside her or the red sign to challenge her alone.",
+          "anchor": "Elphael Inner Wall",
+          "reward": "Aiding her: Rotten Winged Sword Insignia plus the Unalloyed Gold Needle from her body. Opposing her: Millicent's Prosthesis talisman. These are mutually exclusive.",
+          "warn": "One-time, irreversible choice: aiding gives Rotten Winged Sword Insignia; opposing gives only Millicent's Prosthesis. You can't get both."
+        },
+        {
+          "title": "Millicent's End",
+          "desc": "Aiding her yields the Rotten Winged Sword Insignia (with the Unalloyed Gold Needle appearing on her body afterward); opposing her yields Millicent's Prosthesis.",
+          "near": "Elphael Inner Wall",
+          "anchor": "Millicent"
+        }
+      ]
+    },
+    {
+      "id": "volcano",
+      "name": "Volcano Manor (Tanith)",
+      "overview": "Join Volcano Manor under Tanith and carry out her three assassination contracts against fellow Tarnished, working toward the fight with Rykard, Lord of Blasphemy. Each completed hunt is rewarded by Tanith.",
+      "prereq": "Complete all three hunts (Istvan, Rileigh, Juno Hoslow) BEFORE defeating Rykard. Killing Rykard ends Volcano Manor progression, cancels any unfinished contracts, and can make manor NPC quests (Rya, Bernahl, Patches) vanish. Juno's invasion sign is in the Mountaintops of the Giants, so you must progress past Leyndell to reach it.",
+      "isDlc": false,
+      "steps": [
+        {
+          "title": "Recusant Invitation",
+          "desc": "Join Volcano Manor through Tanith and read the first Letter from Volcano Manor.",
+          "anchor": "Tanith, Volcano Manor Proprietress",
+          "reward": "First Letter from Volcano Manor"
+        },
+        {
+          "title": "Hunt: Old Knight Istvan",
+          "desc": "Use the red summon sign to invade and defeat Old Knight Istvan at the bridge near Warmaster's Shack, then report back to Tanith.",
+          "anchor": "Warmaster's Shack",
+          "reward": "Scaled armor set from Istvan; Magma Shot sorcery from Tanith on reporting back",
+          "warn": "Finish all three hunts (Istvan, Rileigh, Juno) BEFORE killing Rykard - his death cancels any unfinished contracts."
+        },
+        {
+          "title": "Hunt: Rileigh the Idle",
+          "desc": "Read the second letter and invade Rileigh the Idle in the ravine to the Shaded Castle on the Altus Plateau, near the Bridge of Iniquity.",
+          "anchor": "Rileigh the Idle",
+          "reward": "Serpentbone Blade from Tanith on reporting back"
+        },
+        {
+          "title": "Hunt: Juno Hoslow, Knight of Blood",
+          "desc": "Read the red letter and invade Juno Hoslow, Knight of Blood in the Mountaintops of the Giants.",
+          "anchor": "Juno Hoslow, Knight of Blood",
+          "reward": "Hoslow's armor set and Hoslow's Petal Whip from Juno; Taker's Cameo talisman from Tanith on reporting back",
+          "warn": "Juno's invasion sign is in the Mountaintops of the Giants - you must progress past Leyndell to reach it, and do it before defeating Rykard."
+        },
+        {
+          "title": "Obtain the Serpent-Hunter",
+          "desc": "Grab the Serpent-Hunter great spear from the corpse on the left as you enter Rykard's arena via the Temple of Eiglay.",
+          "anchor": "Temple of Eiglay",
+          "reward": "Serpent-Hunter great spear",
+          "warn": "Grab the Serpent-Hunter spear from the corpse as you enter the arena - it is the intended way to kill Rykard and makes the fight far easier."
+        },
+        {
+          "title": "Defeat Rykard",
+          "desc": "Wield the Serpent-Hunter to slay Rykard, Lord of Blasphemy.",
+          "anchor": "Rykard, Lord of Blasphemy",
+          "reward": "Remembrance of the Blasphemous and Rykard's Great Rune",
+          "warn": "Defeating Rykard ends Volcano Manor progression: unfinished hunts are locked out and manor NPC quests (Rya, Bernahl, Patches) may vanish."
+        },
+        {
+          "title": "Tanith's Farewell",
+          "desc": "Return to Tanith, who consumes Rykard's remains and concludes the Volcano Manor questline.",
+          "anchor": "Tanith, Volcano Manor Proprietress"
+        }
+      ]
+    },
+    {
+      "id": "fia",
+      "name": "Fia, Deathbed Companion",
+      "overview": "Help the Deathbed Companion Fia gather the Cursemark of Death and enter her Deathbed Dream to slay Lichdragon Fortissax, claiming the Mending Rune of the Death-Prince for the Age of the Duskborn ending.",
+      "prereq": "Start Fia's quest before defeating Maliketh the Black-Blade, or she vanishes and the questline (and Duskborn ending) is locked out. The Cursemark of Death requires advancing Ranni's quest (delivering the Fingerslayer Blade) to invert the Carian Study Hall. Do not give D's brother the Twinned Armor, or he kills Fia.",
+      "isDlc": false,
+      "steps": [
+        {
+          "title": "Fia's Embrace",
+          "desc": "Accept her hold at the Roundtable Hold to receive Baldachin's Blessing, which boosts poise but lowers max HP.",
+          "near": "Table of Lost Grace",
+          "anchor": "Fia, Deathbed Companion",
+          "reward": "Baldachin's Blessing",
+          "warn": "Start Fia's quest BEFORE defeating Maliketh the Black-Blade. After that she's gone and the whole questline (and Duskborn ending) is locked out."
+        },
+        {
+          "title": "Weathered Dagger",
+          "desc": "Receive the Weathered Dagger from Fia and deliver it to D at the Roundtable Hold to advance the quest.",
+          "near": "Table of Lost Grace",
+          "anchor": "D, Hunter of the Dead",
+          "reward": "Weathered Dagger",
+          "warn": "Burning the Erdtree sends Fia to Deeproot Depths early, skipping the Roundtable Hold steps (Weathered Dagger to D, Knifeprint/Rogier). Do these first."
+        },
+        {
+          "title": "Cursemark of Death",
+          "desc": "Obtain the Cursemark of Death atop the Divine Tower of Liurnia, reached by inverting the Carian Study Hall with Ranni's Carian Inverted Statue.",
+          "anchor": "Divine Tower of Liurnia",
+          "reward": "Cursemark of Death",
+          "warn": "Needs Ranni's Carian Inverted Statue - advance Ranni's quest to delivering the Fingerslayer Blade (post-Nokron) before you can invert the Study Hall."
+        },
+        {
+          "title": "Deeproot Depths",
+          "desc": "Reach Deeproot Depths via Nokron's coffin route and give Fia the Cursemark of Death to receive the Radiant Baldachin's Blessing.",
+          "anchor": "Deeproot Depths",
+          "reward": "Radiant Baldachin's Blessing"
+        },
+        {
+          "title": "Defeat Lichdragon Fortissax",
+          "desc": "Reload the area, then inspect the sleeping Fia to enter her Deathbed Dream and slay Lichdragon Fortissax.",
+          "anchor": "Lichdragon Fortissax",
+          "warn": "Don't give D's brother the Twinned Armor (found before the Valiant Gargoyles) - it makes him kill Fia. The ending still works, but Fia dies."
+        },
+        {
+          "title": "Mending Rune of the Death-Prince",
+          "desc": "Loot the Mending Rune of the Death-Prince from Fia after the battle to unlock the Age of the Duskborn ending.",
+          "anchor": "Mending Rune of the Death-Prince",
+          "reward": "Mending Rune of the Death-Prince, plus Fia's Set after reloading"
+        }
+      ]
+    },
+    {
+      "id": "dungeater",
+      "name": "Dung Eater",
+      "overview": "Aid the imprisoned serial cursemonger known as the Dung Eater: free his bound body, survive his invasion, and feed him Seedbed Curses to claim the Mending Rune of the Fell Curse for the Blessing of Despair ending.",
+      "prereq": "The Roundtable room only opens after reaching the Altus Plateau. Do NOT kill his bound body in its cell before freeing it, or the quest softlocks. Grab Blackguard Big Boggart's Seedbed Curse before the moat invasion, and collect Leyndell's Seedbed Curses before defeating Maliketh, or they are lost.",
+      "isDlc": false,
+      "steps": [
+        {
+          "title": "A Seething Plea",
+          "desc": "Meet the Dung Eater in the locked room beside the Twin Maiden Husks at Roundtable Hold, which opens after you reach the Altus Plateau.",
+          "near": "Table of Lost Grace",
+          "anchor": "Dung Eater",
+          "warn": "The locked room beside the Twin Maiden Husks only opens once you have reached the Altus Plateau."
+        },
+        {
+          "title": "Show a Seedbed Curse",
+          "desc": "Approach him while holding any Seedbed Curse so he hands over the Sewer-Gaol Key and asks you to find his real body.",
+          "anchor": "Table of Lost Grace",
+          "reward": "Sewer-Gaol Key"
+        },
+        {
+          "title": "Free His Bound Body",
+          "desc": "Use the Sewer-Gaol Key to unlock and free his imprisoned body deep in the Subterranean Shunning-Grounds beneath Leyndell.",
+          "anchor": "Subterranean Inquisition Chamber",
+          "warn": "Do NOT attack/kill his bound body in the cell before freeing it - killing it here softlocks the quest (no invasion, no completion)."
+        },
+        {
+          "title": "Defeat His Invasion",
+          "desc": "Having freed him, return later to Leyndell's outer moat where he invades you; defeat him to claim the Sword of Milos.",
+          "near": "Avenue Balcony",
+          "anchor": "Dung Eater",
+          "reward": "Sword of Milos",
+          "warn": "Finish Blackguard Big Boggart's quest and grab his Seedbed Curse BEFORE this moat invasion, or his curse is lost forever."
+        },
+        {
+          "title": "Deliver Five Seedbed Curses",
+          "desc": "Bring five Seedbed Curses to his bound body back in the sewer cell to complete his quest.",
+          "anchor": "Subterranean Inquisition Chamber",
+          "warn": "Collect the Leyndell Seedbed Curses BEFORE defeating Maliketh - burning the Erdtree turns Leyndell to Ash and locks them out, risking quest completion."
+        },
+        {
+          "title": "Mending Rune of the Fell Curse",
+          "desc": "Receive the Mending Rune of the Fell Curse, after which reloading the area leaves the Omen armor set in his cell.",
+          "anchor": "Mending Rune of the Fell Curse",
+          "reward": "Mending Rune of the Fell Curse, plus the Omen armor set in his cell after reloading"
+        }
+      ]
+    },
+    {
+      "id": "nepheli",
+      "name": "Nepheli Loux",
+      "overview": "Follow the warrior Nepheli Loux from Stormveil to the Roundtable Hold and beyond, easing her distress with the Stormhawk King ashes and seeing her installed in Stormveil's throne room.",
+      "prereq": "Exhaust her dialogue in Stormveil before killing Godrick so she can be summoned, and never give her Seluvis's potion, which permanently locks the quest. Defeat Morgott while Maliketh is still alive to trigger her move to the throne room; reaching the Ashen Capital removes her.",
+      "isDlc": false,
+      "steps": [
+        {
+          "title": "Stormveil Castle",
+          "desc": "Find Nepheli over a slain knight near the Liftside Chamber and exhaust her dialogue so she can be summoned against Godrick.",
+          "near": "Liftside Chamber",
+          "anchor": "Nepheli Loux, Warrior",
+          "warn": "Exhaust her dialogue here BEFORE killing Godrick, or you can't summon her for the fight and the quest won't advance."
+        },
+        {
+          "title": "Defeat Godrick the Grafted",
+          "desc": "Summon Nepheli's golden sign before the fog and defeat Godrick to advance her quest.",
+          "anchor": "Godrick the Grafted"
+        },
+        {
+          "title": "Roundtable Hold",
+          "desc": "Speak with Nepheli and Gideon at the Hold, receiving the Arsenal Charm talisman from her.",
+          "anchor": "Table of Lost Grace",
+          "reward": "Arsenal Charm talisman",
+          "warn": "Do NOT give Nepheli Seluvis's potion - it puppets her and permanently locks out the rest of her quest."
+        },
+        {
+          "title": "Village of the Albinaurics",
+          "desc": "After she leaves the Hold, reunite with Nepheli beneath the bridge leading into the Village of the Albinaurics and exhaust her dialogue.",
+          "anchor": "Village of the Albinaurics",
+          "warn": "Talk to her under the bridge BEFORE killing the Omenkiller across the bridge above her, or you may miss this step."
+        },
+        {
+          "title": "Obtain the Stormhawk King",
+          "desc": "Retrieve the Stormhawk King spirit ashes from the Chapel of Anticipation (reached via the Four Belfries portal).",
+          "anchor": "The Four Belfries",
+          "reward": "Stormhawk King spirit ashes",
+          "warn": "Needs an Imbued Sword Key to open the Four Belfries 'Precipice of Anticipation' portal; beat the Grafted Scion to reach the ashes."
+        },
+        {
+          "title": "Return to the Roundtable Hold",
+          "desc": "Give the Stormhawk King ashes to Nepheli, now back in the room outside the library, and exhaust her dialogue.",
+          "near": "Table of Lost Grace",
+          "anchor": "Nepheli Loux, Warrior",
+          "warn": "Give her the Stormhawk King BEFORE defeating Maliketh/burning the Erdtree - reaching Ashen Capital removes her and locks the quest."
+        },
+        {
+          "title": "Complete Kenneth Haight's quest",
+          "desc": "Finish Kenneth Haight's questline so he names Nepheli the rightful ruler of Limgrave, a prerequisite for her throne-room appearance.",
+          "near": "Fort Haight West",
+          "anchor": "Kenneth Haight, Limgrave Heir"
+        },
+        {
+          "title": "Defeat Morgott, the Omen King",
+          "desc": "Defeat Morgott in Leyndell to trigger Nepheli's relocation to Godrick's throne room (Maliketh must still be alive).",
+          "anchor": "Morgott, the Omen King",
+          "warn": "Morgott must be dead but Maliketh alive for the throne-room scene; don't kill Maliketh until the quest is finished."
+        },
+        {
+          "title": "Stormveil Throne Room",
+          "desc": "Return to Godrick's throne room and meet Nepheli (with Kenneth and Gostoc) to receive the Ancient Dragon Smithing Stone.",
+          "near": "Godrick the Grafted",
+          "anchor": "Nepheli Loux, Warrior",
+          "reward": "Ancient Dragon Smithing Stone"
+        }
+      ]
+    },
+    {
+      "id": "alexander",
+      "name": "Alexander, Iron Fist",
+      "overview": "Help the living jar warrior Alexander, Iron Fist, across the Lands Between as he tempers himself for battle, culminating in a duel that grants the powerful Shard of Alexander talisman.",
+      "prereq": "Free him in order at each location and follow up after the Radahn Festival, then defeat the Fire Giant so he appears at Crumbling Farum Azula. Only the Farum Azula duel drops the Shard of Alexander; killing him at any earlier spot gives only the Warrior Jar Shard.",
+      "isDlc": false,
+      "steps": [
+        {
+          "title": "Stuck in a Hole",
+          "desc": "Free Alexander by striking him loose from a hole in Stormhill, north of Saintsbridge; he rewards Exalted Flesh and the Triumphant Delight gesture.",
+          "anchor": "Saintsbridge",
+          "reward": "Exalted Flesh and the Triumphant Delight gesture"
+        },
+        {
+          "title": "Gael Tunnel",
+          "desc": "Find him stuck again at Gael Tunnel on the Limgrave-Caelid border, where he speaks of the Caelid festival.",
+          "anchor": "Gael Tunnel"
+        },
+        {
+          "title": "Radahn Festival",
+          "desc": "Summon him as a cooperator to fight alongside you against Radahn at Redmane Castle.",
+          "anchor": "Starscourge Radahn",
+          "warn": "After defeating Radahn, return and exhaust his dialogue at the arena. Skipping this can leave him stuck at Redmane forever."
+        },
+        {
+          "title": "Exalted Flesh",
+          "desc": "Find him lodged in a hole south of Carian Study Hall in Liurnia, free him with an Oil Pot, and receive Exalted Flesh as he vows to harden himself at the fiery mount.",
+          "anchor": "Study Hall Entrance",
+          "reward": "Exalted Flesh"
+        },
+        {
+          "title": "Mt. Gelmir",
+          "desc": "Speak with him as he stands proudly in the lava pool near Seethewater Terminus, where he has come to temper his clay in the volcano's heat.",
+          "anchor": "Seethewater Terminus"
+        },
+        {
+          "title": "Shard of Alexander",
+          "desc": "Win his final duel at Crumbling Farum Azula to claim the Shard of Alexander talisman.",
+          "anchor": "Shard of Alexander",
+          "reward": "Shard of Alexander talisman",
+          "warn": "Only the Farum Azula duel drops the Shard of Alexander. Killing him at any earlier location gives just the Warrior Jar Shard.  Â·  He only appears at Farum Azula after you defeat the Fire Giant and complete his earlier steps in order."
+        }
+      ]
+    },
+    {
+      "id": "goldmask",
+      "name": "Goldmask & Corhyn",
+      "overview": "Reunite the silent Goldmask with Brother Corhyn and use the Law of Regression to uncover that Marika and Radagon are one, leading to the Age of Order ending and the Mending Rune of Perfect Order.",
+      "prereq": "Get the Golden Order Principia (above the Erdtree Sanctuary grace in Leyndell), learn Law of Regression, and cast it on Radagon's statue BEFORE burning the Erdtree, or Corhyn leaves and the quest cannot be finished. The final rune only appears in Leyndell, Capital of Ash after defeating Maliketh in Crumbling Farum Azula.",
+      "isDlc": false,
+      "steps": [
+        {
+          "title": "Brother Corhyn",
+          "desc": "Meet Corhyn studying incantations at the Roundtable Hold.",
+          "near": "Table of Lost Grace",
+          "anchor": "Brother Corhyn"
+        },
+        {
+          "title": "Find Goldmask",
+          "desc": "Locate the silent Goldmask on the Forest-Spanning Greatbridge in northern Altus Plateau.",
+          "near": "Forest-Spanning Greatbridge",
+          "anchor": "The Noble Goldmask"
+        },
+        {
+          "title": "Reunite the Pair",
+          "desc": "Tell Corhyn (north of Altus Highway Junction) of Goldmask's whereabouts so he joins him.",
+          "near": "Altus Highway Junction",
+          "anchor": "Brother Corhyn"
+        },
+        {
+          "title": "Toward the Capital",
+          "desc": "Both relocate to Leyndell, where Goldmask ponders Radagon's true identity.",
+          "near": "Avenue Balcony",
+          "anchor": "The Noble Goldmask"
+        },
+        {
+          "title": "Law of Regression",
+          "desc": "Retrieve the Golden Order Principia from a corpse on a hanging chair above the Erdtree Sanctuary Site of Grace in Leyndell (climb the roots and enter through the rooftop window), then learn Law of Regression from Corhyn or Miriel.",
+          "anchor": "Erdtree Sanctuary",
+          "reward": "Golden Order Principia; Law of Regression incantation",
+          "warn": "Get the Principia and learn Law of Regression BEFORE burning the Erdtree (Forge of the Giants, after Fire Giant), or Corhyn vanishes and the quest is lost."
+        },
+        {
+          "title": "Reveal the Truth",
+          "desc": "Cast Law of Regression on Radagon's statue in Leyndell to expose Marika and Radagon as one, then report the truth to Goldmask, who awards the Golden Order Totality gesture.",
+          "near": "Avenue Balcony",
+          "anchor": "The Noble Goldmask",
+          "reward": "Golden Order Totality gesture",
+          "warn": "Cast Law of Regression on Radagon's statue BEFORE burning the Erdtree. Burning it first makes Corhyn leave only his Bell Bearing - quest cannot be finished."
+        },
+        {
+          "title": "Mountaintops Meeting",
+          "desc": "Find the pair on a great bridge in the Mountaintops of the Giants as Goldmask weighs the Order's flaws.",
+          "near": "Ancient Snow Valley Ruins",
+          "anchor": "Ancient Snow Valley Ruins"
+        },
+        {
+          "title": "Mending Rune of Perfect Order",
+          "desc": "In Leyndell, Capital of Ash, loot the Mending Rune from Goldmask's body for the Age of Order ending.",
+          "anchor": "Leyndell, Capital of Ash",
+          "reward": "Mending Rune of Perfect Order",
+          "warn": "Goldmask's corpse only appears in Leyndell, Capital of Ash after you complete Crumbling Farum Azula (defeat Maliketh). Loot the rune then."
+        }
+      ]
+    },
+    {
+      "id": "yura",
+      "name": "Yura, Hunter of Bloody Fingers",
+      "overview": "Aid the katana-wielding Bloody Finger hunter Yura across the Lands Between, fighting alongside him against invaders. The questline rewards the Reduvia and Nagakiba blades and ends with Eleonora's Poleblade.",
+      "prereq": "Speak to Yura at Agheel Lake at least once or he never relocates and the quest stalls. Reach the dying Yura at the Second Church of Marika BEFORE using the Grand Lift of Rold, or he is possessed by Shabriri and the Eleonora invasion (and its rewards) is lost.",
+      "isDlc": false,
+      "steps": [
+        {
+          "title": "Meet Yura at Agheel Lake",
+          "desc": "Travel northeast from the Seaside Ruins grace toward Agheel Lake to find Yura resting beneath a tunnel-like overpass and speak with him.",
+          "near": "Seaside Ruins",
+          "anchor": "Yura, Hunter of Bloody Fingers",
+          "warn": "You must speak to Yura here at least once, or he won't relocate to Raya Lucaria and the quest can't advance."
+        },
+        {
+          "title": "Survive the Nerijus invasion",
+          "desc": "Approach Murkwater Cave where Bloody Finger Nerijus invades, and summon Yura's white sign to help you defeat him.",
+          "near": "Murkwater Coast",
+          "anchor": "Bloody Finger Nerijus"
+        },
+        {
+          "title": "Obtain Reduvia",
+          "desc": "Defeat Bloody Finger Nerijus during the invasion to receive the Reduvia bleed dagger as a drop.",
+          "near": "Murkwater Coast",
+          "anchor": "Reduvia",
+          "reward": "Reduvia (dagger)"
+        },
+        {
+          "title": "Speak with Yura after the invasion",
+          "desc": "Find Yura under a tunnel-like ruin directly north of Murkwater Cave, where he explains his mission to hunt Bloody Fingers.",
+          "near": "Murkwater Coast",
+          "anchor": "Yura, Hunter of Bloody Fingers"
+        },
+        {
+          "title": "Answer Yura's summon at Raya Lucaria",
+          "desc": "Cross into Liurnia and use Yura's red summon sign at the Main Academy Gate to enter his world against the Bloody Finger Ravenmount Assassin.",
+          "anchor": "Main Academy Gate"
+        },
+        {
+          "title": "Talk to Yura after the cooperation",
+          "desc": "After defeating the Ravenmount Assassin, speak with Yura near the Main Academy Gate to receive Ash of War: Raptor of the Mists and a Smithing Stone [5].",
+          "near": "Main Academy Gate",
+          "anchor": "Yura, Hunter of Bloody Fingers",
+          "reward": "Ash of War: Raptor of the Mists, Smithing Stone [5], Rune Arc, Furlcalling Finger Remedy"
+        },
+        {
+          "title": "Find the dying Yura at the Second Church of Marika",
+          "desc": "Travel to the Second Church of Marika in the Altus Plateau and speak to the mortally wounded Yura, who was bested by Eleonora.",
+          "near": "Second Church of Marika",
+          "anchor": "Yura, Hunter of Bloody Fingers",
+          "warn": "Do before taking the Grand Lift of Rold. Yura vanishes (possessed by Shabriri) once you enter the Rold Lift hall."
+        },
+        {
+          "title": "Obtain the Nagakiba",
+          "desc": "Receive the Nagakiba katana dropped by the dying Yura at the Second Church of Marika.",
+          "near": "Second Church of Marika",
+          "anchor": "Nagakiba",
+          "reward": "Nagakiba (katana)",
+          "warn": "If Yura is possessed before you reach him here, loot the Nagakiba from his initial Agheel Lake spot, the pass below Murkwater Coast, or the bridge near Main Academy Gate."
+        },
+        {
+          "title": "Trigger Eleonora's invasion",
+          "desc": "Speaking to the dying Yura activates the invasion of Eleonora, Violet Bloody Finger, at the Second Church of Marika.",
+          "near": "Second Church of Marika",
+          "anchor": "Eleonora, Violet Bloody Finger"
+        },
+        {
+          "title": "Defeat Eleonora and claim the reward",
+          "desc": "Defeat Eleonora, Violet Bloody Finger to obtain Eleonora's Poleblade and the Purifying Crystal Tear, completing Yura's quest.",
+          "near": "Second Church of Marika",
+          "anchor": "Eleonora's Poleblade",
+          "reward": "Eleonora's Poleblade, Purifying Crystal Tear",
+          "warn": "Reach the dying Yura before the Grand Lift of Rold; if he's possessed first, this Eleonora invasion (Poleblade + Purifying Crystal Tear) is lost."
+        }
+      ]
+    },
+    {
+      "id": "patches",
+      "name": "Patches",
+      "overview": "Follow the recurring trickster Patches from Murkwater Cave through Volcano Manor and beyond, earning gestures and gear while keeping him alive as a merchant. The main payoff is the Magma Whip Candlestick.",
+      "prereq": "When Patches surrenders at the Murkwater Cave boss fight, stop attacking. Killing him there permanently ends the quest and removes him as a merchant. Claim the Magma Whip Candlestick before defeating Rykard, and do not attack Patches at the Shaded Castle.",
+      "isDlc": false,
+      "steps": [
+        {
+          "title": "Enter Murkwater Cave",
+          "desc": "Follow the river running north from Agheel Lake in Limgrave into Murkwater Cave, then open the chest at the rear of the cave to trigger the Patches boss fight.",
+          "anchor": "Murkwater Cave"
+        },
+        {
+          "title": "Spare Patches when he surrenders",
+          "desc": "Fight Patches until he begs for mercy at roughly half health, then stop attacking to accept his surrender, which teaches the Grovel for Mercy gesture and opens his shop instead of killing him.",
+          "near": "Murkwater Cave",
+          "anchor": "Patches",
+          "reward": "Grovel for Mercy gesture",
+          "warn": "Stop attacking when he begs. Killing Patches here permanently ends his quest and removes him as a merchant for the whole playthrough."
+        },
+        {
+          "title": "Open the trapped chest to Mistwood",
+          "desc": "Return to Patches' shop and ask about the new chest he offers, which springs a trap and teleports you near the Mistwood Ruins in eastern Limgrave.",
+          "anchor": "Murkwater Cave"
+        },
+        {
+          "title": "Return and earn the Calm Down gesture",
+          "desc": "Travel back to Murkwater Cave and speak with Patches again after the chest trap to receive the Calm Down gesture and continue the questline.",
+          "near": "Murkwater Cave",
+          "anchor": "Patches",
+          "reward": "Calm Down gesture"
+        },
+        {
+          "title": "Find Patches at Scenic Isle",
+          "desc": "Enter Liurnia of the Lakes, where Patches has relocated to set up shop beside the Scenic Isle Site of Grace in the southern swamp.",
+          "anchor": "Scenic Isle"
+        },
+        {
+          "title": "Hear Patches' Abductor Virgin tip",
+          "desc": "Speak with Patches at Scenic Isle so he tells you about the Abductor Virgin at the Academy of Raya Lucaria that he claims will transport you to the foot of the Erdtree.",
+          "near": "Scenic Isle",
+          "anchor": "Patches"
+        },
+        {
+          "title": "Get abducted toward Volcano Manor",
+          "desc": "Let the Abductor Virgin at the Academy of Raya Lucaria capture and kill you, which actually delivers you to the prison cells beneath Volcano Manor on Mt. Gelmir.",
+          "anchor": "Academy of Raya Lucaria"
+        },
+        {
+          "title": "Reach Patches' Mt. Gelmir cliff",
+          "desc": "On Mt. Gelmir, follow the trail of rainbow stones near the First Mt. Gelmir Campsite to the cliff edge, where Patches appears and kicks you off while warning you away from Volcano Manor.",
+          "anchor": "First Mt. Gelmir Campsite"
+        },
+        {
+          "title": "Join Volcano Manor under Tanith",
+          "desc": "Enter Volcano Manor and accept Lady Tanith's invitation to join the Recusants, after which Patches sets up shop in the entrance hallway before the Volcano Manor grace.",
+          "near": "Volcano Manor",
+          "anchor": "Tanith"
+        },
+        {
+          "title": "Receive the Letter to Patches",
+          "desc": "After completing Tanith's first assassination request against Old Knight Istvan, speak to Patches in the Volcano Manor hallway to receive the Letter to Patches naming Great-Horned Tragoth as the target.",
+          "near": "Volcano Manor",
+          "anchor": "Patches"
+        },
+        {
+          "title": "Invade and kill Great-Horned Tragoth",
+          "desc": "Rest at the Magma Wyrm Makar grace in the Ruin-Strewn Precipice and use the red summon sign in that boss room to invade and defeat Great-Horned Tragoth, who drops the Bull-Goat armor set.",
+          "anchor": "Ruin-Strewn Precipice",
+          "reward": "Bull-Goat armor set (dropped by Great-Horned Tragoth)"
+        },
+        {
+          "title": "Claim the Magma Whip Candlestick",
+          "desc": "Return to Patches at Volcano Manor and reload the area, then speak to him to receive the Magma Whip Candlestick before he leaves once Rykard is slain.",
+          "near": "Volcano Manor",
+          "anchor": "Magma Whip Candlestick",
+          "reward": "Magma Whip Candlestick",
+          "warn": "Get the Magma Whip Candlestick BEFORE defeating Rykard (step 13). Patches leaves the manor once Rykard dies and it is lost otherwise."
+        },
+        {
+          "title": "Defeat Rykard to empty the manor",
+          "desc": "Defeat Rykard, Lord of Blasphemy at Volcano Manor, after which Patches and the other residents abandon the manor.",
+          "near": "Volcano Manor",
+          "anchor": "Rykard, Lord of Blasphemy"
+        },
+        {
+          "title": "Find injured Patches at Shaded Castle",
+          "desc": "Travel to the Shaded Castle in northern Altus Plateau and find Patches lying injured on the walkway before the Elemer of the Briar boss room, where he entrusts you with the Dancer's Castanets.",
+          "anchor": "Shaded Castle Inner Gate",
+          "reward": "Dancer's Castanets"
+        },
+        {
+          "title": "Deliver the Dancer's Castanets to Tanith",
+          "desc": "Bring the Dancer's Castanets that Patches entrusted to you back to Tanith at Volcano Manor to fulfill his request on his behalf.",
+          "near": "Volcano Manor",
+          "anchor": "Tanith",
+          "warn": "Tanith must still be present to receive the Castanets. If she is killed/gone, this delivery can no longer be completed."
+        },
+        {
+          "title": "Confront Patches one last time at Murkwater Cave",
+          "desc": "Return to Murkwater Cave, where Patches reappears as a boss but stops fighting once he recognizes you, teaching the Patches' Crouch gesture.",
+          "near": "Murkwater Cave",
+          "anchor": "Patches",
+          "reward": "Patches' Crouch gesture"
+        },
+        {
+          "title": "Reload to reopen Patches' shop",
+          "desc": "Reload the Murkwater Cave area after the final encounter so Patches sits back down and permanently reopens his shop.",
+          "anchor": "Murkwater Cave"
+        }
+      ]
+    },
+    {
+      "id": "sellen",
+      "name": "Sorceress Sellen",
+      "overview": "Become Sorceress Sellen's apprentice, gather lost sorceries from the Primeval Sorcerers, and restore her broken body. The finale forces a choice between aiding her or the witch-hunter, deciding her rewards.",
+      "prereq": "Do NOT attack Sellen at Witchbane Ruins; it breaks her quest and merchant role (only Church of Vows absolution can undo it), and avoid resting or fast-traveling while collecting her Primal Glintstone. Siding with Jerren via the red sign at the finale permanently locks Lusat's Set, Azur's Set, the Glintstone Kris, and Shard Spiral until NG+.",
+      "isDlc": false,
+      "steps": [
+        {
+          "title": "Find Sellen in the Waypoint Ruins",
+          "desc": "Descend into the cellar at the Waypoint Ruins in eastern Limgrave, defeat the Mad Pumpkin Head guarding the door, then open it to meet Sorceress Sellen and become her apprentice.",
+          "near": "Waypoint Ruins Cellar",
+          "anchor": "Sorceress Sellen"
+        },
+        {
+          "title": "Accept Sellen's task to find Azur",
+          "desc": "Exhaust Sellen's dialogue and accept her request to seek the Primeval Sorcerers, beginning with Azur in Mt. Gelmir.",
+          "near": "Waypoint Ruins Cellar",
+          "anchor": "Sorceress Sellen"
+        },
+        {
+          "title": "Learn Comet Azur from Primeval Sorcerer Azur",
+          "desc": "Travel to the Hermit Village area on Mt. Gelmir and interact with the seated Primeval Sorcerer Azur to receive the Comet Azur sorcery.",
+          "near": "Craftsman's Shack",
+          "anchor": "Primeval Sorcerer Azur",
+          "reward": "Comet Azur (sorcery)"
+        },
+        {
+          "title": "Report Azur's fate back to Sellen",
+          "desc": "Return to Sellen at the Waypoint Ruins, tell her of Azur, and accept her request to find Master Lusat, receiving the glintstone key needed to reach him.",
+          "near": "Waypoint Ruins Cellar",
+          "anchor": "Sorceress Sellen",
+          "reward": "Glintstone key (lowers the Sellia Hideaway barrier)"
+        },
+        {
+          "title": "Enter Sellia Hideaway in Caelid",
+          "desc": "Reach the Sellia Hideaway behind Sellia, Town of Sorcery, and use Sellen's glintstone key to lower the magic barrier blocking the cave's depths.",
+          "anchor": "Sellia Hideaway"
+        },
+        {
+          "title": "Learn Stars of Ruin from Primeval Sorcerer Lusat",
+          "desc": "Pass the illusory wall and open the sealed door deep in Sellia Hideaway, then interact with the imprisoned Primeval Sorcerer Lusat to receive the Stars of Ruin sorcery.",
+          "near": "Sellia Hideaway",
+          "anchor": "Primeval Sorcerer Lusat",
+          "reward": "Stars of Ruin (sorcery)"
+        },
+        {
+          "title": "Report Lusat's fate back to Sellen",
+          "desc": "Return to Sellen at the Waypoint Ruins and exhaust her dialogue about Lusat to advance the questline.",
+          "near": "Waypoint Ruins Cellar",
+          "anchor": "Sorceress Sellen"
+        },
+        {
+          "title": "Defeat Starscourge Radahn",
+          "desc": "Progress to Redmane Castle and defeat Starscourge Radahn, after which Sellen tasks you to meet her at Witchbane Ruins before vanishing from the Waypoint Ruins.",
+          "anchor": "Starscourge Radahn"
+        },
+        {
+          "title": "Recover Sellen's Primal Glintstone",
+          "desc": "Travel to Witchbane Ruins in the Weeping Peninsula, descend into the cellar, and free the bound Sellen who entrusts you with Sellen's Primal Glintstone.",
+          "near": "Church of Pilgrimage",
+          "anchor": "Sellen's Primal Glintstone",
+          "reward": "Sellen's Primal Glintstone",
+          "warn": "Don't fast-travel/rest while collecting the Primal Glintstone - it can kill Sellen and stall the quest. Quit to reload if she dies.  Â·  Do NOT attack Sellen here - it stalls her quest and breaks her merchant role; only Church of Vows absolution can undo it."
+        },
+        {
+          "title": "Speak with Witch-Hunter Jerren at Redmane Castle",
+          "desc": "Return to the throne room of Redmane Castle, exhaust Witch-Hunter Jerren's dialogue about hunting Sellen, then rest at a Site of Grace to reset the area.",
+          "near": "Redmane Castle Plaza",
+          "anchor": "Redmane Castle Plaza"
+        },
+        {
+          "title": "Confront Jerren over Sellen at Witchbane Ruins",
+          "desc": "Go back to Witchbane Ruins to find Witch-Hunter Jerren standing over Sellen's broken body and exhaust his dialogue to unlock the next step.",
+          "near": "Fourth Church of Marika",
+          "anchor": "Fourth Church of Marika"
+        },
+        {
+          "title": "Find Seluvis's hidden basement at Three Sisters",
+          "desc": "Go to the ruins on the right of the approach up to Ranni's Rise in the Three Sisters and strike the illusory floor between the pillars to reveal Seluvis's hidden cellar.",
+          "near": "Ranni's Rise",
+          "anchor": "Three Sisters"
+        },
+        {
+          "title": "Transplant Sellen into the new puppet body",
+          "desc": "Behind the illusory wall past Seluvis's puppet, insert Sellen's Primal Glintstone into the doll to restore her, after which she sells sorceries from this spot.",
+          "near": "Three Sisters",
+          "anchor": "Sorceress Sellen"
+        },
+        {
+          "title": "Defeat Rennala, Queen of the Full Moon",
+          "desc": "Clear Raya Lucaria Academy and defeat Rennala in the Grand Library to gain access to the room where Sellen's finale takes place.",
+          "anchor": "Rennala, Queen of the Full Moon"
+        },
+        {
+          "title": "Confront Witch-Hunter Jerren at the Grand Library",
+          "desc": "Return to the Raya Lucaria Grand Library to find Sellen confronted by Witch-Hunter Jerren, with two summon signs near the boss-room doors that decide her fate.",
+          "near": "Raya Lucaria Grand Library",
+          "anchor": "Witch-Hunter Jerren"
+        },
+        {
+          "title": "Ending A - Aid Sellen against Jerren",
+          "desc": "Use the gold summon sign to help Sellen defeat Witch-Hunter Jerren, after which she rewards you with the Glintstone Kris dagger and adds the Shard Spiral sorcery to her shop.",
+          "near": "Raya Lucaria Grand Library",
+          "anchor": "Witch-Hunter Jerren",
+          "reward": "Glintstone Kris (dagger); Shard Spiral added to her shop"
+        },
+        {
+          "title": "Ending A - Claim the Eccentric Set and Crown",
+          "desc": "After the victory Sellen becomes a School of Graven Mages mass dropping the Witch's Glintstone Crown beside her, and looting the defeated Jerren's corpse yields the Eccentric armor set.",
+          "near": "Raya Lucaria Grand Library",
+          "anchor": "Raya Lucaria Grand Library",
+          "reward": "Witch's Glintstone Crown, Eccentric armor set"
+        },
+        {
+          "title": "Ending B - Side with Jerren and kill Sellen",
+          "desc": "Alternatively use the red summon sign to slay Sorceress Sellen for the Witch's Glintstone Crown, Sellen's Bell Bearing, and a Rune Arc, then speak to Jerren for an Ancient Dragon Smithing Stone.",
+          "near": "Raya Lucaria Grand Library",
+          "anchor": "Sorceress Sellen",
+          "reward": "Witch's Glintstone Crown, Sellen's Bell Bearing, Rune Arc, Ancient Dragon Smithing Stone",
+          "warn": "Siding with Jerren (red sign) permanently locks Lusat's Set, Azur's Set, Glintstone Kris and Shard Spiral until NG+. Pick the gold sign to keep them."
+        }
+      ]
+    },
+    {
+      "id": "hyetta",
+      "name": "Hyetta (Frenzied Flame)",
+      "overview": "Guide the blind maiden Hyetta toward the Frenzied Flame by feeding her Shabriri Grapes, culminating in accepting the Three Fingers beneath Leyndell and claiming the unique Frenzied Flame Seal.",
+      "prereq": "First progress Irina and Castellan Edgar's quest so Edgar witnesses Irina's corpse, the trigger for Hyetta to appear, and never kill Irina. Accepting the Three Fingers permanently locks you into the Lord of Frenzied Flame ending unless later cured with Miquella's Needle (which requires beating Malenia); accept it before the Forge of the Giants cutscene to spare Melina.",
+      "isDlc": false,
+      "steps": [
+        {
+          "title": "Progress Irina and Edgar's quest to unlock Hyetta",
+          "desc": "Deliver Irina's letter to Castellan Edgar and progress their questline so Edgar witnesses Irina's corpse, the trigger that makes Hyetta appear in Liurnia.",
+          "near": "Castle Morne Rampart",
+          "anchor": "Irina of Morne",
+          "warn": "Talk to Irina first - killing her before getting her letter permanently stops Hyetta from ever appearing."
+        },
+        {
+          "title": "Obtain the first Shabriri Grape in Stormveil Castle",
+          "desc": "After defeating Godrick the Grafted, descend into the basement beneath his throne room to collect the first Shabriri Grape.",
+          "near": "Godrick the Grafted",
+          "anchor": "Shabriri Grape",
+          "reward": "Shabriri Grape"
+        },
+        {
+          "title": "Feed Hyetta her first grape at Lake-Facing Cliffs",
+          "desc": "Find the blind Hyetta near the cliffside and give her the first Shabriri Grape, earning the 'As You Wish' gesture.",
+          "near": "Lake-Facing Cliffs",
+          "anchor": "Lake-Facing Cliffs",
+          "reward": "'As You Wish' gesture"
+        },
+        {
+          "title": "Feed Hyetta her second grape at Purified Ruins",
+          "desc": "Find Hyetta at Purified Ruins and give her a second Shabriri Grape obtained from the hidden lower level there, reached by breaking the wooden planks covering a staircase.",
+          "near": "Purified Ruins",
+          "anchor": "Finger Maiden Hyetta"
+        },
+        {
+          "title": "Kill Edgar the Revenger for a Shabriri Grape",
+          "desc": "Defeat Edgar the Revenger at Revenger's Shack on the western edge of Liurnia to claim the third Shabriri Grape.",
+          "near": "Revenger's Shack",
+          "anchor": "Edgar the Revenger",
+          "reward": "Shabriri Grape"
+        },
+        {
+          "title": "Feed Hyetta her third grape near Gate Town Bridge",
+          "desc": "Give Hyetta the third Shabriri Grape where she waits near Gate Town Bridge, then choose the dialogue telling her the grapes are truly human eyes to advance the quest.",
+          "near": "Gate Town Bridge",
+          "anchor": "Gate Town Bridge"
+        },
+        {
+          "title": "Defeat Festering Fingerprint Vyke for the Fingerprint Grape",
+          "desc": "Travel to the Church of Inhibition in northeastern Liurnia, survive Vyke's Bloody Finger invasion, and take the Fingerprint Grape he drops.",
+          "near": "Church of Inhibition",
+          "anchor": "Festering Fingerprint Vyke",
+          "reward": "Fingerprint Grape"
+        },
+        {
+          "title": "Give Hyetta the Fingerprint Grape at Bellum Church",
+          "desc": "Bring the Fingerprint Grape to Hyetta at Bellum Church in northeastern Liurnia, after which she thanks you and departs.",
+          "near": "Bellum Church",
+          "anchor": "Bellum Church"
+        },
+        {
+          "title": "Accept the Three Fingers' flame",
+          "desc": "Descend beneath Leyndell to the Frenzied Flame Proscription, exhaust Hyetta's dialogue, strip off all armor and weapons, then pass through the sealed door and accept the Three Fingers.",
+          "near": "Frenzied Flame Proscription",
+          "anchor": "Frenzied Flame Proscription",
+          "warn": "Accepting the flame locks you into the Frenzied Flame ending; only undoable via Miquella's Needle (requires beating Malenia).  Â·  Accept it BEFORE the Forge of the Giants cutscene to spare Melina; doing so after changes the burning-Erdtree outcome."
+        },
+        {
+          "title": "Speak with Hyetta to complete the quest and claim the reward",
+          "desc": "After accepting the flame, talk to Hyetta again at the Frenzied Flame Proscription, and the Frenzied Flame Seal plus five Frenzyflame Stones appear to complete her questline.",
+          "near": "Frenzied Flame Proscription",
+          "anchor": "Frenzied Flame Proscription",
+          "reward": "5 Frenzyflame Stones"
+        },
+        {
+          "title": "Pick up the Frenzied Flame Seal",
+          "desc": "Collect the Frenzied Flame Seal that appears on the ground, the unique sacred seal scaling with Faith, Strength, and Dexterity that boosts Frenzied Flame incantations.",
+          "near": "Frenzied Flame Proscription",
+          "anchor": "Frenzied Flame Proscription",
+          "reward": "Frenzied Flame Seal"
+        }
+      ]
+    },
+    {
+      "id": "latenna",
+      "name": "Latenna the Albinauric",
+      "overview": "Recruit the Albinauric sharpshooter Latenna by proving yourself with the Haligtree Secret Medallion, gaining her as a spirit ash summon and later a Somber Ancient Dragon Smithing Stone for completing her journey.",
+      "prereq": "Recruit Latenna and obtain her spirit ash BEFORE taking the Grand Lift of Rold into the Consecrated Snowfield, or the quest breaks. Reaching her requires the Haligtree Secret Medallion (Right) from Albus and clearing the Lakeside Crystal Cave's Bloodhound Knight boss. Do not attack Latenna, or she drops no spirit ash.",
+      "isDlc": false,
+      "steps": [
+        {
+          "title": "Find Albus at the Village of the Albinaurics",
+          "desc": "Travel to the Village of the Albinaurics in western Liurnia and walk up the path from the grace past the Depraved Perfumer to find Albus hiding disguised as a large pot.",
+          "anchor": "Village of the Albinaurics"
+        },
+        {
+          "title": "Reveal Albus and receive the Haligtree Secret Medallion (Right)",
+          "desc": "Strike the disguised pot to reveal Albus and speak with him to obtain the Haligtree Secret Medallion (Right), the key item needed to win Latenna's trust.",
+          "near": "Village of the Albinaurics",
+          "anchor": "Haligtree Secret Medallion (Right)",
+          "reward": "Haligtree Secret Medallion (Right)"
+        },
+        {
+          "title": "Clear the Lakeside Crystal Cave",
+          "desc": "Enter the Lakeside Crystal Cave on the southern shore of Liurnia and fight through its depths to defeat the Bloodhound Knight boss guarding the far exit.",
+          "anchor": "Lakeside Crystal Cave"
+        },
+        {
+          "title": "Reach the Slumbering Wolf's Shack",
+          "desc": "Pass through the boss arena to emerge in a secluded clearing and rest at the Slumbering Wolf's Shack Site of Grace.",
+          "anchor": "Slumbering Wolf's Shack"
+        },
+        {
+          "title": "Meet Latenna and show the medallion",
+          "desc": "Approach Latenna seated beside the shack with her wolf Lobo and present the Haligtree Secret Medallion (Right) to earn her trust.",
+          "near": "Slumbering Wolf's Shack",
+          "anchor": "Latenna the Albinauric",
+          "warn": "Do NOT kill Latenna at the shack - she drops no spirit ash, permanently losing the summon and the Somber Ancient Dragon Smithing Stone reward."
+        },
+        {
+          "title": "Hear Latenna's request and accept her",
+          "desc": "Exhaust Latenna's dialogue as she asks to be shown the way to Miquella's Haligtree and mentions the medallion's other half, then accept her into your service.",
+          "near": "Slumbering Wolf's Shack",
+          "anchor": "Latenna the Albinauric"
+        },
+        {
+          "title": "Obtain the Latenna spirit ash",
+          "desc": "Receive the Latenna the Albinauric spirit summon from her, allowing you to carry her spirit across the Lands Between.",
+          "near": "Slumbering Wolf's Shack",
+          "anchor": "Latenna",
+          "reward": "Latenna the Albinauric spirit ash",
+          "warn": "Recruit Latenna and grab her spirit ash BEFORE taking the Grand Lift of Rold into the Consecrated Snowfield, or the quest breaks."
+        },
+        {
+          "title": "Bring Latenna to the Apostate Derelict",
+          "desc": "Travel to the Apostate Derelict in the northwest of the Consecrated Snowfield where a giant slumbering Albinauric woman rests.",
+          "anchor": "Apostate Derelict"
+        },
+        {
+          "title": "Summon Latenna at the Apostate Derelict",
+          "desc": "Summon the Latenna spirit beside the giant Albinauric woman and exhaust the resulting dialogue to complete her journey home.",
+          "near": "Apostate Derelict",
+          "anchor": "Latenna the Albinauric"
+        },
+        {
+          "title": "Receive the Somber Ancient Dragon Smithing Stone",
+          "desc": "Claim the Somber Ancient Dragon Smithing Stone given by Latenna as the reward for fulfilling her final wish.",
+          "near": "Apostate Derelict",
+          "anchor": "Somber Ancient Dragon Smithing Stone",
+          "reward": "Somber Ancient Dragon Smithing Stone"
+        }
+      ]
+    },
+    {
+      "id": "diallos",
+      "name": "Diallos and Jarburg",
+      "overview": "Follow the fallen knight Diallos from the Roundtable Hold to the jar village of Jarburg, where his path crosses Jar-Bairn's and ends in a last stand defending the jars. Completion yields the Companion Jar talisman.",
+      "prereq": "Speak to Diallos on the sunken roof in northern Liurnia BEFORE completing Volcano Manor (defeating Rykard), or he never appears and the quest is permanently lost. Never attack the living jars in Jarburg, and complete Alexander's questline into Crumbling Farum Azula for Alexander's Innards or you forfeit the Companion Jar talisman.",
+      "isDlc": false,
+      "steps": [
+        {
+          "title": "Meet Diallos at the Roundtable Hold",
+          "desc": "Speak with Knight Diallos at the Roundtable Hold, where he frets over his missing servant Lanya and asks you to keep an eye out for her.",
+          "near": "Roundtable Hold",
+          "anchor": "Knight Diallos"
+        },
+        {
+          "title": "Find Diallos in northern Liurnia",
+          "desc": "Track Diallos to a sunken rooftop north and slightly west of the Academy Gate Town grace and speak with him before ever completing Volcano Manor.",
+          "near": "Academy Gate Town",
+          "anchor": "Knight Diallos",
+          "warn": "Do this BEFORE completing Volcano Manor. If you finish the Manor first, Diallos never appears here and the quest is permanently lost."
+        },
+        {
+          "title": "Hear Diallos's plan back at the Roundtable",
+          "desc": "Return to the Roundtable Hold and speak with Diallos, who reveals he has traced the Recusants and intends to infiltrate them.",
+          "near": "Roundtable Hold",
+          "anchor": "Knight Diallos"
+        },
+        {
+          "title": "Find Diallos at Volcano Manor",
+          "desc": "Reach Volcano Manor and find Diallos in the drawing room alongside Bernahl, then exhaust his dialogue.",
+          "near": "Volcano Manor",
+          "anchor": "Knight Diallos"
+        },
+        {
+          "title": "Complete the first assassination Letter",
+          "desc": "Take the first Letter from Volcano Manor and slay Old Knight Istvan, then return to hear Diallos grow more disillusioned.",
+          "anchor": "Old Knight Istvan"
+        },
+        {
+          "title": "Accept the second Letter to make Diallos leave",
+          "desc": "Accept the second Letter from Volcano Manor targeting Rileigh the Idle, after which a despairing Diallos abandons the Manor.",
+          "anchor": "Rileigh the Idle"
+        },
+        {
+          "title": "Defeat Rykard, Lord of Blasphemy",
+          "desc": "Slay Rykard within Volcano Manor to conclude the Manor chapter, which alternatively also forces Diallos to leave.",
+          "anchor": "Rykard, Lord of Blasphemy"
+        },
+        {
+          "title": "Meet Jar-Bairn in Jarburg",
+          "desc": "Travel to Jarburg, southeast of the Artist's Shack in Liurnia, and speak with Jar-Bairn about his wish to become a Potentate.",
+          "near": "Jarburg",
+          "anchor": "Jar-Bairn",
+          "warn": "Never attack or destroy the living jars in Jarburg - doing so angers Jar-Bairn and permanently breaks this questline."
+        },
+        {
+          "title": "Exhaust Jar-Bairn's dialogue and reset",
+          "desc": "Repeatedly rest at the Jarburg Site of Grace and re-speak with Jar-Bairn to advance his dialogue toward Diallos's arrival.",
+          "anchor": "Jarburg"
+        },
+        {
+          "title": "Find Diallos kneeling as the new Potentate",
+          "desc": "After resetting Jarburg, discover Diallos tending a jar inside a hut at the end of the village as its new Potentate.",
+          "near": "Jarburg",
+          "anchor": "Jarburg"
+        },
+        {
+          "title": "Optional: meet Alexander at the Radahn arena",
+          "desc": "Optionally visit Starscourge Radahn's arena at the Wailing Dunes to exhaust Alexander, Warrior Jar's dialogue. This is not required for Jarburg - only Rykard's defeat (step 7) matters; the poacher attack triggers from exhausting Diallos's and Jar-Bairn's dialogue and reloading the area at night.",
+          "anchor": "Starscourge Radahn"
+        },
+        {
+          "title": "Rest at the Starscourge Radahn grace and return",
+          "desc": "Rest at the Starscourge Radahn Site of Grace and travel back to Jarburg, then exhaust both Diallos's and Jar-Bairn's dialogue to set off the poacher attack.",
+          "near": "Wailing Dunes",
+          "anchor": "Starscourge Radahn",
+          "warn": "Poacher attack only triggers after Radahn is defeated and Alexander's dialogue exhausted; needs nighttime plus a map reload (grace rest/fast travel)."
+        },
+        {
+          "title": "Witness Diallos's last stand",
+          "desc": "Return to a ransacked Jarburg and speak with the fatally wounded Diallos amid the smashed jars as he asks whether he protected the village.",
+          "near": "Jarburg",
+          "anchor": "Jarburg"
+        },
+        {
+          "title": "Mourn Diallos with Jar-Bairn",
+          "desc": "Rest at the grace and return to speak with Jar-Bairn grieving beside Diallos's fallen body.",
+          "near": "Jarburg",
+          "anchor": "Jar-Bairn"
+        },
+        {
+          "title": "Collect Diallos's bequest",
+          "desc": "After reloading, claim the items left where Diallos fell, including Hoslow's Petal Whip, Diallos's Mask, and a Numen's Rune.",
+          "near": "Jarburg",
+          "anchor": "Hoslow's Petal Whip",
+          "reward": "Hoslow's Petal Whip, Diallos's Mask, and a Numen's Rune"
+        },
+        {
+          "title": "Give Alexander's Innards to Jar-Bairn",
+          "desc": "Hand Jar-Bairn the Alexander's Innards earned from Alexander's questline in Crumbling Farum Azula to close the tale and receive the Companion Jar talisman.",
+          "near": "Jarburg",
+          "anchor": "Alexander's Innards",
+          "reward": "Companion Jar talisman",
+          "warn": "Requires completing Alexander's full quest into Crumbling Farum Azula. Miss Alexander's questline and you forfeit the Companion Jar talisman."
+        }
+      ]
+    },
+    {
+      "id": "boc",
+      "name": "Boc the Seamster",
+      "overview": "Free the cursed seamster Boc, recover his tools, and follow him across the Lands Between so he can alter your armor for free, culminating in a choice in Leyndell that can save his life.",
+      "prereq": "The Gold Sewing Needle path only advances if you carry legendary/demigod armor (such as Radahn's) for Boc to alter. At the end, never give Boc the Larval Tear he requests, it kills him; only the \"You're Beautiful\" Prattling Pate saves him. After burning the Erdtree his map marker disappears, but he remains at the East Capital Rampart grace in Leyndell.",
+      "isDlc": false,
+      "steps": [
+        {
+          "title": "Find the talking tree in Limgrave",
+          "desc": "East of the Birdseye Telescope south of Agheel Lake North, strike the small talking tree to break the spell and free Boc the Seamster, who rewards you with 10 Mushrooms.",
+          "near": "Agheel Lake North",
+          "anchor": "Agheel Lake North",
+          "reward": "10 Mushrooms"
+        },
+        {
+          "title": "Find Boc injured at Coastal Cave",
+          "desc": "Travel to the Coastal Cave on Limgrave's western shore and speak with the wounded Boc lying outside the entrance.",
+          "near": "Coastal Cave",
+          "anchor": "Demi-Human Boc"
+        },
+        {
+          "title": "Defeat the Demi-Human Chiefs",
+          "desc": "Enter the Coastal Cave and defeat the duo of Demi-Human Chiefs guarding Boc's stolen belongings.",
+          "anchor": "Coastal Cave"
+        },
+        {
+          "title": "Obtain the Sewing Needle and Tailoring Tools",
+          "desc": "Claim the Sewing Needle and Tailoring Tools dropped after the Demi-Human Chief fight.",
+          "near": "Coastal Cave",
+          "anchor": "Sewing Needle",
+          "reward": "Sewing Needle and Tailoring Tools"
+        },
+        {
+          "title": "Return the tools to Boc",
+          "desc": "Give the Sewing Needle and Tailoring Tools back to Boc outside the cave so he becomes your seamster, then rest at a grace to send him onward.",
+          "near": "Coastal Cave",
+          "anchor": "Demi-Human Boc"
+        },
+        {
+          "title": "Reunite with Boc in Liurnia",
+          "desc": "Find Boc at the Lake-Facing Cliffs in Liurnia of the Lakes and speak with him to unlock free garment alterations.",
+          "near": "Lake-Facing Cliffs",
+          "anchor": "Lake-Facing Cliffs"
+        },
+        {
+          "title": "Acquire the Gold Sewing Needle",
+          "desc": "Obtain the Gold Sewing Needle from the Church of Vows in eastern Liurnia, the special needle Boc longs to work with.",
+          "near": "Church of Vows",
+          "anchor": "Gold Sewing Needle",
+          "reward": "Gold Sewing Needle"
+        },
+        {
+          "title": "Give Boc the Gold Sewing Needle at East Raya Lucaria Gate",
+          "desc": "Meet Boc again near the East Raya Lucaria Gate and give him the Gold Sewing Needle, which he marvels at as a royal-crested treasure.",
+          "near": "East Raya Lucaria Gate",
+          "anchor": "Boc the Seamster",
+          "warn": "Boc only alters demigod armor, so the Gold Needle path needs legendary/demigod armor in your inventory (e.g. Radahn's) to progress."
+        },
+        {
+          "title": "Find Boc at Altus Highway Junction",
+          "desc": "Progress to the Altus Plateau and find Boc resting at the Altus Highway Junction Site of Grace.",
+          "near": "Altus Highway Junction",
+          "anchor": "Boc the Seamster"
+        },
+        {
+          "title": "Meet Boc in Leyndell",
+          "desc": "Reach Leyndell, Royal Capital and find Boc at the East Capital Rampart Site of Grace, where he despairs over his demi-human appearance and asks for a Larval Tear to be reborn.",
+          "near": "East Capital Rampart",
+          "anchor": "Boc the Seamster",
+          "warn": "After burning the Erdtree, Boc's map icon vanishes; he's still at East Capital Rampart - go there and re-light the grace to continue."
+        },
+        {
+          "title": "Obtain the You're Beautiful Prattling Pate",
+          "desc": "Collect the \"You're Beautiful\" Prattling Pate from Hermit Village on Mount Gelmir to save Boc from his fatal wish.",
+          "near": "Craftsman's Shack",
+          "anchor": "Prattling Pate \"You're beautiful\""
+        },
+        {
+          "title": "Tell Boc he is beautiful",
+          "desc": "At the East Capital Rampart, play the \"You're Beautiful\" Prattling Pate so Boc hears his mother's voice, then agree that he is beautiful, sparing him and keeping him as your loyal seamster.",
+          "near": "East Capital Rampart",
+          "anchor": "Boc the Seamster",
+          "warn": "Do NOT give Boc the Larval Tear he asks for - it kills him permanently. Only the 'You're Beautiful' Prattling Pate saves him."
+        }
+      ]
+    },
+    {
+      "id": "roderika",
+      "name": "Roderika",
+      "overview": "Help the grieving Roderika find purpose: she moves from Stormhill Shack to the Roundtable Hold and trains under Hewg to become the Spirit Tuner, who upgrades your Spirit Ashes for the rest of the game.",
+      "prereq": "Grab the Chrysalids' Memento from Stormveil Castle and deliver it to her at Stormhill Shack before resting at any Liurnia grace or defeating Godrick; either event relocates her early and permanently loses her Golden Seed reward.",
+      "isDlc": false,
+      "steps": [
+        {
+          "title": "Meet Roderika at Stormhill Shack",
+          "desc": "Find the frightened Roderika inside Stormhill Shack and exhaust her dialogue to learn she is searching for her lost comrades.",
+          "near": "Stormhill Shack",
+          "anchor": "Stormhill Shack"
+        },
+        {
+          "title": "Receive the Sitting Sideways gesture",
+          "desc": "Continue speaking with Roderika until she shares her grief and grants you the Sitting Sideways gesture.",
+          "near": "Stormhill Shack",
+          "anchor": "Stormhill Shack",
+          "reward": "Sitting Sideways gesture"
+        },
+        {
+          "title": "Receive the Spirit Jellyfish Ashes and quest",
+          "desc": "Speak to Roderika once more so she hands over the Spirit Jellyfish Ashes and asks you to seek the fate of her Chrysalids.",
+          "near": "Stormhill Shack",
+          "anchor": "Stormhill Shack",
+          "reward": "Spirit Jellyfish Ashes"
+        },
+        {
+          "title": "Retrieve the Chrysalids' Memento",
+          "desc": "Pick up the Chrysalids' Memento from the pile of corpses near the Rampart Tower in Stormveil Castle.",
+          "near": "Rampart Tower",
+          "anchor": "Chrysalids' Memento",
+          "reward": "Chrysalids' Memento",
+          "warn": "Grab this before resting at any Liurnia grace or beating Godrick - either moves Roderika to the Hold and locks out her Golden Seed."
+        },
+        {
+          "title": "Deliver the Memento to Roderika",
+          "desc": "Return to Stormhill Shack and show Roderika the Chrysalids' Memento, prompting her to lament the Chrysalids' fate and relocate to the Roundtable Hold.",
+          "near": "Stormhill Shack",
+          "anchor": "Stormhill Shack",
+          "warn": "Deliver before she relocates. If she moves to the Hold via a Liurnia grace or beating Godrick first, the Golden Seed is lost for good."
+        },
+        {
+          "title": "Find Roderika at Roundtable Hold",
+          "desc": "Travel to the Roundtable Hold and speak with the relocated Roderika by the fireplace, who rewards you with a Golden Seed.",
+          "near": "Table of Lost Grace",
+          "anchor": "Roundtable Hold",
+          "reward": "Golden Seed"
+        },
+        {
+          "title": "Ask Hewg about Roderika",
+          "desc": "Speak to Smithing Master Hewg in the Roundtable Hold and ask about Roderika to learn she has a gift for spirit tuning.",
+          "near": "Table of Lost Grace",
+          "anchor": "Smithing Master Hewg"
+        },
+        {
+          "title": "Tell Roderika what Hewg said",
+          "desc": "Return to Roderika and relay Hewg's words, encouraging her to pursue her latent talent.",
+          "near": "Table of Lost Grace",
+          "anchor": "Roderika"
+        },
+        {
+          "title": "Convince Hewg to teach her",
+          "desc": "Speak to Hewg once more to convince him that Roderika wishes to learn, then rest and fast travel so she relocates to his smithing room.",
+          "near": "Table of Lost Grace",
+          "anchor": "Smithing Master Hewg"
+        },
+        {
+          "title": "Roderika becomes the Spirit Tuner",
+          "desc": "Speak to Roderika, Spirit Tuner beside Hewg, where she can now upgrade your Spirit Ashes using Grave and Ghost Glovewort.",
+          "near": "Table of Lost Grace",
+          "anchor": "Roderika, Spirit Tuner"
+        },
+        {
+          "title": "Receive the Curtsy gesture",
+          "desc": "After upgrading any Spirit Ash to +4, speak with Roderika again to hear of her newfound confidence and receive the Curtsy gesture.",
+          "near": "Table of Lost Grace",
+          "anchor": "Roderika, Spirit Tuner",
+          "reward": "Curtsy gesture (requires upgrading any Spirit Ash to +4)"
+        }
+      ]
+    },
+    {
+      "id": "dquest",
+      "name": "D, Hunter of the Dead",
+      "overview": "Aid D, Hunter of the Dead in his crusade against Those Who Live in Death; his story branches through Fia and his twin brother in Nokron, yielding the Twinned Set armor and ultimately the Inseparable Sword.",
+      "prereq": "D can only be killed in Limgrave for the early Twinned Set; once he reaches Roundtable Hold that option is gone forever. Hand him the Weathered Dagger before reaching Crumbling Farum Azula or the exchange locks out. To pass the set to his brother Devin, the full Twinned Set must be UNALTERED, or the Inseparable Sword path is blocked.",
+      "isDlc": false,
+      "steps": [
+        {
+          "title": "Meet D in Limgrave",
+          "desc": "Find D, Hunter of the Dead mourning a corpse just east of Stormhill Shack, where he warns that the nearby Summonwater Village has been touched by Death.",
+          "near": "Saintsbridge",
+          "anchor": "D, Hunter of the Dead",
+          "warn": "D can ONLY be killed here in Limgrave. Once he moves to Roundtable Hold, killing him for the early Twinned Set is impossible forever."
+        },
+        {
+          "title": "Clear Summonwater Village",
+          "desc": "Travel to Summonwater Village and defeat the Tibia Mariner who is raising Those Who Live in Death.",
+          "near": "Summonwater Village Outskirts",
+          "anchor": "Tibia Mariner"
+        },
+        {
+          "title": "Speak with D after the hunt",
+          "desc": "Return to the southwestern entrance of Summonwater Village to hear D commend your slaying of the deathly horde.",
+          "near": "Summonwater Village Outskirts",
+          "anchor": "D, Hunter of the Dead"
+        },
+        {
+          "title": "Reunite with D at Roundtable Hold",
+          "desc": "Rest at the Roundtable Hold and find D, where he explains his crusade against Those Who Live in Death.",
+          "near": "Roundtable Hold",
+          "anchor": "D, Hunter of the Dead"
+        },
+        {
+          "title": "Show D a Deathroot",
+          "desc": "Present any Deathroot to D at the Roundtable Hold so he directs you to Gurranq at the Bestial Sanctum.",
+          "near": "Roundtable Hold",
+          "anchor": "D, Hunter of the Dead"
+        },
+        {
+          "title": "Deliver Deathroot to Gurranq",
+          "desc": "Take the sending gate to the Bestial Sanctum and feed Deathroot to Gurranq, the Beast Clergyman, for his rewards.",
+          "near": "Bestial Sanctum",
+          "anchor": "Gurranq, Beast Clergyman",
+          "reward": "Clawmark Seal and Beast Eye (Gurranq's gift for the first Deathroot)"
+        },
+        {
+          "title": "Accept the Weathered Dagger from Fia",
+          "desc": "During Fia's questline at the Roundtable Hold, accept the Weathered Dagger she asks you to return to its owner.",
+          "near": "Roundtable Hold",
+          "anchor": "Fia, Deathbed Companion"
+        },
+        {
+          "title": "Give the Weathered Dagger to D",
+          "desc": "Hand the Weathered Dagger to D at the Roundtable Hold, who recognizes its owner and promises to return it.",
+          "near": "Roundtable Hold",
+          "anchor": "D, Hunter of the Dead",
+          "warn": "Hand over the Weathered Dagger BEFORE reaching Crumbling Farum Azula. Arriving there auto-kills D and locks the dagger hand-off."
+        },
+        {
+          "title": "Discover D slain by Fia",
+          "desc": "After advancing Fia's quest and reloading, find D's corpse in a newly opened room behind Smithing Master Hewg, slain by Fia for hunting Those Who Live in Death.",
+          "near": "Roundtable Hold",
+          "anchor": "D, Hunter of the Dead"
+        },
+        {
+          "title": "Loot the Twinned Set and Bell Bearing",
+          "desc": "Collect the unaltered Twinned Set and D's Bell Bearing from his body in the newly opened room at the Roundtable Hold.",
+          "near": "Roundtable Hold",
+          "anchor": "Twinned Set",
+          "reward": "Twinned Set (full unaltered armor) and D's Bell Bearing"
+        },
+        {
+          "title": "Reach Nokron, Eternal City",
+          "desc": "Progress Ranni's quest to defeat Starscourge Radahn and descend into Nokron, the Eternal City revealed by the falling star.",
+          "near": "Starscourge Radahn",
+          "anchor": "Starscourge Radahn"
+        },
+        {
+          "title": "Find D's twin brother in Nokron",
+          "desc": "Travel through the Siofra Aqueduct to find D's brother Devin just outside the Valiant Gargoyles arena, who teaches the Inner Order gesture on interaction.",
+          "near": "Great Waterfall Basin",
+          "anchor": "D, Beholder of Death",
+          "reward": "Inner Order gesture"
+        },
+        {
+          "title": "Give the unaltered Twinned armor to the brother",
+          "desc": "Hand over the complete, unaltered Twinned Set to Devin outside the Valiant Gargoyles arena so he dons it to avenge D.",
+          "near": "Great Waterfall Basin",
+          "anchor": "D, Beholder of Death",
+          "warn": "The full Twinned Set must be UNALTERED in your inventory. If any piece is altered, Devin refuses it and the Inseparable Sword path is blocked.  Â·  Giving Devin the armor ends Fia's questline with her death; if Fia is unavailable you can't reclaim the Twinned Set until much later progression."
+        },
+        {
+          "title": "Confront the brother over Fia's body",
+          "desc": "After defeating Lichdragon Fortissax in Fia's dream and obtaining the Mending Rune of the Death-Prince, find D's armored brother standing over the slain Fia in Deeproot Depths.",
+          "near": "Prince of Death's Throne",
+          "anchor": "D, Beholder of Death",
+          "reward": "Inseparable Sword"
+        },
+        {
+          "title": "Claim the Inseparable Sword",
+          "desc": "Rest at the grace so the brother departs, then take the Inseparable Sword he leaves beside Fia's body in Deeproot Depths.",
+          "near": "Prince of Death's Throne",
+          "anchor": "Inseparable Sword"
+        }
+      ]
+    },
+    {
+      "id": "kenneth",
+      "name": "Kenneth Haight",
+      "overview": "A short Limgrave questline: retake Fort Haight for Kenneth Haight, then steer Nepheli Loux's story so she is crowned ruler of Limgrave in Stormveil Castle's throne room.",
+      "prereq": "Kenneth's ending depends on Nepheli Loux: give her the Stormhawk King at Roundtable Hold before defeating Morgott (which makes her leave the Hold) and before Maliketh, and never give her Seluvis's Potion, or her quest and Kenneth's conclusion are permanently lost.",
+      "isDlc": false,
+      "steps": [
+        {
+          "title": "Meet Kenneth on the highway",
+          "desc": "Find Kenneth Haight shouting atop a ruined archway in northeastern Limgrave just northeast of the Mistwood Outskirts grace, where he asks you to retake Fort Haight.",
+          "near": "Mistwood Outskirts",
+          "anchor": "Kenneth Haight"
+        },
+        {
+          "title": "Clear Fort Haight's battlements",
+          "desc": "Travel to Fort Haight southeast of the Mistwood Ruins and defeat the Godrick Knight on the ramparts, who drops the Ash of War: Bloody Slash.",
+          "anchor": "Fort Haight",
+          "reward": "Ash of War: Bloody Slash (dropped by the Godrick Knight on Fort Haight's ramparts)"
+        },
+        {
+          "title": "Report back and claim your reward",
+          "desc": "Return to Kenneth at the archway, where he rewards you with the Erdsteel Dagger and offers to take you into his service.",
+          "near": "Mistwood Outskirts",
+          "anchor": "Kenneth Haight"
+        },
+        {
+          "title": "Obtain the Erdsteel Dagger",
+          "desc": "Receive the Erdsteel Dagger from Kenneth as your reward for retaking the fort.",
+          "near": "Mistwood Outskirts",
+          "anchor": "Mistwood Outskirts",
+          "reward": "Erdsteel Dagger"
+        },
+        {
+          "title": "Find Kenneth occupying Fort Haight",
+          "desc": "After resting at a grace, find Kenneth relocated to the now Demi-Human-infested Fort Haight, where he says he must find Limgrave's true heir before knighting you.",
+          "anchor": "Fort Haight"
+        },
+        {
+          "title": "Give Nepheli the Stormhawk King",
+          "desc": "Advance Nepheli Loux's quest by giving her the Stormhawk King while never giving her Seluvis's Potion, keeping her on the path to rule Limgrave.",
+          "near": "Roundtable Hold",
+          "anchor": "Nepheli Loux, Warrior",
+          "warn": "Give Nepheli the Stormhawk King at Roundtable Hold BEFORE defeating Maliketh. Beat Maliketh first and she leaves; quest can't be finished.  Â·  Never give Nepheli Seluvis's Potion. It turns her into a puppet, permanently ending her quest and Kenneth's conclusion.  Â·  Defeating Morgott moves Nepheli out of Roundtable Hold, so give her the Stormhawk King before that boss fight."
+        },
+        {
+          "title": "Defeat Morgott to open Stormveil's resolution",
+          "desc": "Defeat Morgott, the Omen King atop Leyndell so that Nepheli's questline and Kenneth's conclusion can progress.",
+          "anchor": "Morgott, the Omen King"
+        },
+        {
+          "title": "Trigger the Stormveil conclusion",
+          "desc": "Rest at the Godrick the Grafted site of grace in Stormveil Castle to gather Kenneth and Nepheli in the throne room.",
+          "anchor": "Godrick the Grafted"
+        },
+        {
+          "title": "Hear Nepheli named ruler of Limgrave",
+          "desc": "Speak to Kenneth in Stormveil's throne room, where he declares Nepheli Loux the new ruler of Limgrave, completing his quest.",
+          "near": "Godrick the Grafted",
+          "anchor": "Kenneth Haight"
+        }
+      ]
+    },
+    {
+      "id": "rya",
+      "name": "Rya and Zorayas",
+      "overview": "Help Rya the Scout recover her stolen necklace; this earns you an invitation into Volcano Manor and uncovers her true serpent identity, Zorayas, ending in the Daedicar's Woe talisman.",
+      "prereq": "Talk to Rya in Liurnia before entering Volcano Manor, or you lock out Blackguard Big Boggart's questline. Buy the necklace rather than killing Boggart. Speak to Zorayas in her locked dungeon room and resolve her fate BEFORE defeating Rykard; beating Rykard first makes her vanish and forfeits Daedicar's Woe. The Tonic of Forgetfulness ending requires getting the Tonic from Tanith first.",
+      "isDlc": false,
+      "steps": [
+        {
+          "title": "Meet Rya in Liurnia",
+          "desc": "Speak with Rya the Scout at the pavilion by the Birdseye Telescope between the Laskyar Ruins and Boilprawn Shack in Liurnia of the Lakes, where she asks you to recover her stolen necklace.",
+          "near": "Laskyar Ruins",
+          "anchor": "Rya the Scout",
+          "warn": "Talk to Rya here BEFORE entering Volcano Manor. Joining the Manor first permanently locks out Blackguard Big Boggart (Boiled Prawn/Crab)."
+        },
+        {
+          "title": "Find Blackguard Big Boggart",
+          "desc": "Travel north to the Boilprawn Shack and find the ruffian who took the necklace, who offers to sell you Rya's Necklace for 1,000 runes (or drops it if killed).",
+          "anchor": "Boilprawn Shack",
+          "warn": "Don't kill Boggart early - doing so locks out his shop (Boiled Crab) and questline. Buying the necklace is the safe route."
+        },
+        {
+          "title": "Buy Rya's Necklace",
+          "desc": "Choose \"Give me the necklace\" and purchase Rya's Necklace from Blackguard Big Boggart at the Boilprawn Shack for 1,000 runes to recover Rya's stolen pendant.",
+          "near": "Boilprawn Shack",
+          "anchor": "Rya's Necklace",
+          "reward": "Rya's Necklace"
+        },
+        {
+          "title": "Return the necklace to Rya",
+          "desc": "Bring the necklace back to Rya the Scout at her Liurnia pavilion, and she rewards you with an Invitation to Volcano Manor and asks you to meet her on the Altus Plateau.",
+          "near": "Laskyar Ruins",
+          "anchor": "Rya the Scout"
+        },
+        {
+          "title": "Obtain the Volcano Manor Invitation",
+          "desc": "Receive the Volcano Manor Invitation from Rya, the letter of recruitment that grants you entry into the Recusants of Volcano Manor.",
+          "near": "Laskyar Ruins",
+          "anchor": "Volcano Manor Invitation",
+          "reward": "Volcano Manor Invitation"
+        },
+        {
+          "title": "Meet Rya on the Altus Plateau",
+          "desc": "Find Rya the Scout at the top of the Grand Lift of Dectus (or at the lower Lux Ruins above Erdtree-Gazing Hill if you took the Ruin-Strewn Precipice route), where she teleports you directly into Volcano Manor.",
+          "near": "Grand Lift of Dectus",
+          "anchor": "Rya the Scout"
+        },
+        {
+          "title": "Speak to Rya in the drawing room",
+          "desc": "Inside Volcano Manor, talk with Rya in the drawing room near the Volcano Manor Site of Grace, where she gives you your first assassination contract.",
+          "near": "Volcano Manor",
+          "anchor": "Rya the Scout",
+          "warn": "Don't blitz all of Tanith's contracts at once; rushing them skips Rya's quest beats and her serpent-room dialogue."
+        },
+        {
+          "title": "Complete the first assassination contract",
+          "desc": "Travel to the bridge near Warmaster's Shack in Limgrave and invade and defeat Old Knight Istvan to fulfill Volcano Manor's first contract.",
+          "near": "Stormhill Shack",
+          "anchor": "Old Knight Istvan"
+        },
+        {
+          "title": "Discover Zorayas's true form",
+          "desc": "Return to Volcano Manor, rest, and enter the now-unlocked room across the corridor from the drawing room to find Rya in serpent form, where she reveals her real name, Zorayas.",
+          "near": "Volcano Manor",
+          "anchor": "Zorayas the Scout"
+        },
+        {
+          "title": "Defeat the Godskin Noble",
+          "desc": "Progress through Volcano Manor and slay the Godskin Noble in the Temple of Eiglay to gain access to the Serpent's Amnion.",
+          "near": "Temple of Eiglay",
+          "anchor": "Godskin Noble"
+        },
+        {
+          "title": "Collect the Serpent's Amnion",
+          "desc": "Take the Serpent's Amnion from the altar at the back of the Temple of Eiglay after the Godskin Noble is defeated.",
+          "near": "Temple of Eiglay",
+          "anchor": "Serpent's Amnion",
+          "reward": "Serpent's Amnion"
+        },
+        {
+          "title": "Give the Serpent's Amnion to Zorayas",
+          "desc": "Bring the Serpent's Amnion to Zorayas in the locked room across from the drawing room, where she despairs over her grotesque serpent origins.",
+          "near": "Volcano Manor",
+          "anchor": "Zorayas the Scout",
+          "warn": "Speak to Zorayas in her room and resolve her fate BEFORE killing Rykard. Beating Rykard first makes her vanish, leaving no reward."
+        },
+        {
+          "title": "Decide Zorayas's fate",
+          "desc": "Choose to kill her, give her the Tonic of Forgetfulness (received from Tanith) so she returns to the manor remembering nothing, or refuse both and leave her to make peace with her nature.",
+          "near": "Volcano Manor",
+          "anchor": "Zorayas the Scout",
+          "warn": "The Tonic of Forgetfulness ending needs the Tonic from Tanith first. Finishing all contracts/Rykard before getting it can lock out that choice."
+        },
+        {
+          "title": "Claim Daedicar's Woe",
+          "desc": "However you resolve her fate, defeat Rykard and return to obtain the Daedicar's Woe talisman (with Zorayas's Letter as well if you spared her without the tonic), a cursed talisman that increases the damage you take.",
+          "near": "Temple of Eiglay",
+          "anchor": "Daedicar's Woe",
+          "reward": "Daedicar's Woe talisman (plus Zorayas's Letter if you spared her without using the tonic)",
+          "warn": "Reward only drops if you spoke to Zorayas in her dungeon room pre-Rykard. Defeating Rykard beforehand forfeits Daedicar's Woe and her Letter."
+        }
+      ]
+    },
+    {
+      "id": "seluvis",
+      "name": "Preceptor Seluvis",
+      "overview": "Run errands for the puppet-maker Preceptor Seluvis, a side thread of Ranni the Witch's questline, earning the Magic Scorpion Charm talisman, a free puppet spirit ash, and ultimately his armor, bell bearing, and the Nepheli Loux Puppet.",
+      "prereq": "Tied to Ranni's questline: defeat Royal Knight Loretta in Caria Manor, reach the Three Sisters, and join Ranni first. Buy the Weathered Map and any wanted puppets from Pidia, and claim the Magic Scorpion Charm, BEFORE giving Ranni the Fingerslayer Blade, which kills both Seluvis and Pidia. To get the Nepheli Loux Puppet you must give Seluvis's Potion to Nepheli (not Gideon or the Dung Eater). Never attack Seluvis or feed Ranni the Amber Draught, or Ranni's quest locks out (recoverable only via Church of Vows absolution).",
+      "isDlc": false,
+      "steps": [
+        {
+          "title": "Reach the Three Sisters",
+          "desc": "Defeat Royal Knight Loretta in Caria Manor and proceed into the Three Sisters area of northwest Liurnia.",
+          "near": "Ranni's Rise",
+          "anchor": "Three Sisters"
+        },
+        {
+          "title": "Begin Ranni's quest",
+          "desc": "Enter Ranni's Rise and speak with Ranni the Witch to join her service, which introduces the projections of Iji, Blaidd, and Seluvis.",
+          "near": "Ranni's Rise",
+          "anchor": "Ranni the Witch"
+        },
+        {
+          "title": "Meet Seluvis's spectral form",
+          "desc": "After speaking with Ranni, talk to the spectral image of Preceptor Seluvis on the ground floor of Ranni's Rise, who asks you to visit him in person.",
+          "near": "Ranni's Rise",
+          "anchor": "Preceptor Seluvis"
+        },
+        {
+          "title": "Visit Seluvis's Rise",
+          "desc": "Go to Seluvis's Rise, the southernmost tower of the Three Sisters, and speak with Preceptor Seluvis to receive the potion task.",
+          "near": "Ranni's Rise",
+          "anchor": "Preceptor Seluvis"
+        },
+        {
+          "title": "Receive Seluvis's Potion",
+          "desc": "Accept Seluvis's Potion, which he tasks you with secretly administering to Nepheli Loux.",
+          "near": "Ranni's Rise",
+          "anchor": "Seluvis's Potion",
+          "reward": "Seluvis's Potion"
+        },
+        {
+          "title": "Give the potion to Nepheli Loux",
+          "desc": "After defeating the Omenkiller in the Village of the Albinaurics and speaking to Gideon about Nepheli's Despair, give Seluvis's Potion to Nepheli Loux, Warrior at the Roundtable Hold so she is turned into a puppet.",
+          "near": "Roundtable Hold",
+          "anchor": "Nepheli Loux, Warrior",
+          "warn": "Only puppetizing Nepheli here yields the Nepheli Loux Puppet later. Giving the potion to Gideon or Dung Eater instead loses it permanently."
+        },
+        {
+          "title": "Find the hidden puppet workshop",
+          "desc": "Strike the illusory floor of the ruins between Ranni's Rise and Renna's Rise to reveal Seluvis's secret laboratory full of puppets.",
+          "anchor": "Ranni's Rise"
+        },
+        {
+          "title": "Confront Seluvis and claim a free puppet",
+          "desc": "Return to Seluvis, select the chambers dialogue to confront him, and receive one free puppet Spirit Ash (Finger Maiden Therolina Puppet or Jarwight Puppet).",
+          "near": "Ranni's Rise",
+          "anchor": "Preceptor Seluvis",
+          "reward": "Free puppet Spirit Ash (your choice of Finger Maiden Therolina Puppet or Jarwight Puppet)"
+        },
+        {
+          "title": "Buy a Weathered Map from Pidia",
+          "desc": "Follow the clifftop above Caria Manor southwest to reach Pidia, Carian Servant and purchase the Weathered Map revealing the amber light's location.",
+          "near": "Manor Lower Level",
+          "anchor": "Pidia, Carian Servant",
+          "warn": "Buy the Weathered Map and any wanted puppets from Pidia before step 14; giving Ranni the Fingerslayer Blade kills both Seluvis and Pidia."
+        },
+        {
+          "title": "Obtain the Amber Starlight",
+          "desc": "Travel to the ravine northeast of the Altus Highway Junction and pick up the Amber Starlight in front of the statue.",
+          "near": "Altus Highway Junction",
+          "anchor": "Amber Starlight",
+          "reward": "Amber Starlight"
+        },
+        {
+          "title": "Deliver the Amber Starlight to Seluvis",
+          "desc": "Bring the Amber Starlight back to Preceptor Seluvis at Seluvis's Rise.",
+          "near": "Ranni's Rise",
+          "anchor": "Preceptor Seluvis"
+        },
+        {
+          "title": "Receive the Magic Scorpion Charm",
+          "desc": "Seluvis rewards you with the Magic Scorpion Charm talisman for delivering the Amber Starlight.",
+          "near": "Ranni's Rise",
+          "anchor": "Magic Scorpion Charm",
+          "reward": "Magic Scorpion Charm talisman",
+          "warn": "Deliver the Amber Starlight and claim the Magic Scorpion Charm before giving Ranni the Fingerslayer Blade (step 14), which kills Seluvis and locks this reward."
+        },
+        {
+          "title": "Receive the Amber Draught (optional betrayal)",
+          "desc": "Speak with Seluvis again to receive the Amber Draught he wants administered to Ranni; do NOT give it to her unless you intend to betray and lock out her quest.",
+          "near": "Ranni's Rise",
+          "anchor": "Amber Draught",
+          "reward": "Amber Draught",
+          "warn": "Giving Ranni the Amber Draught locks her quest (recover only via Church of Vows absolution). Giving the Fingerslayer Blade first removes this betrayal option entirely."
+        },
+        {
+          "title": "Advance Ranni's quest to its trigger",
+          "desc": "Continue Ranni's questline and obtain the Fingerslayer Blade from the chest in Nokron, Eternal City, ignoring Seluvis's request to poison Ranni.",
+          "near": "Night's Sacred Ground",
+          "anchor": "Fingerslayer Blade",
+          "reward": "Fingerslayer Blade"
+        },
+        {
+          "title": "Give the Fingerslayer Blade to Ranni",
+          "desc": "Hand the Fingerslayer Blade to Ranni the Witch, which advances her quest and triggers Seluvis's death.",
+          "near": "Ranni's Rise",
+          "anchor": "Ranni the Witch"
+        },
+        {
+          "title": "Loot Seluvis's corpse",
+          "desc": "Find Preceptor Seluvis dead at Seluvis's Rise and take the Preceptor's armor set and Seluvis's Bell Bearing, buying any remaining puppets from his body.",
+          "near": "Ranni's Rise",
+          "anchor": "Preceptor Seluvis",
+          "reward": "Preceptor's armor set and Seluvis's Bell Bearing"
+        },
+        {
+          "title": "Claim the Nepheli Loux Puppet from Pidia",
+          "desc": "Return to Caria Manor where Pidia, Carian Servant now lies dead, slain by his own puppets, and collect Pidia's Bell Bearing and the Nepheli Loux Puppet.",
+          "near": "Manor Lower Level",
+          "anchor": "Pidia, Carian Servant",
+          "reward": "Pidia's Bell Bearing and the Nepheli Loux Puppet",
+          "warn": "Pidia only dies and drops the Nepheli Loux Puppet if you turned Nepheli into a puppet in step 5; otherwise this reward is unobtainable."
+        }
+      ]
+    },
+    {
+      "id": "thiollier",
+      "name": "Thiollier",
+      "overview": "Aid St. Trina's mournful servant Thiollier on his search for her, helping him face the truth at the Garden of Deep Purple; completing his story earns a talisman, his Hidden Needle weapon, and his full armor set.",
+      "prereq": "Buy his poison wares and complete the Moore Black Syrup exchange before he leaves Pillar Path Cross, or you lose Thiollier's Concoction and his stock. You must defeat his Garden of Deep Purple invasion BEFORE the Enir-Ilim NPC ally fight, or he vanishes from St. Trina's cave and his quest ends early.",
+      "isDlc": true,
+      "steps": [
+        {
+          "title": "Meet Thiollier at Pillar Path Cross",
+          "desc": "Speak with Thiollier where he kneels in mourning at the Pillar Path Cross Site of Grace in Scadu Altus, east of Castle Ensis, and exhaust his dialogue about St. Trina to unlock his shop.",
+          "near": "Pillar Path Cross",
+          "anchor": "Thiollier"
+        },
+        {
+          "title": "Buy poison wares from Thiollier",
+          "desc": "Purchase his poison-related stock, including Trina's Lily and the Deadly Poison Perfume Bottle, while he is still stationed at Pillar Path Cross.",
+          "near": "Pillar Path Cross",
+          "anchor": "Thiollier",
+          "reward": "Deadly Poison Perfume Bottle and Trina's Lily (purchased)",
+          "warn": "Buy his wares (Deadly Poison Perfume Bottle, Trina's Lily) now. He leaves Pillar Path Cross once Miquella's Great Rune breaks and the shop is gone."
+        },
+        {
+          "title": "Receive Black Syrup from Moore",
+          "desc": "Speak with Moore at the Main Gate Cross near Belurat to receive the Black Syrup item needed for the optional Thiollier exchange.",
+          "near": "Main Gate Cross",
+          "anchor": "Moore"
+        },
+        {
+          "title": "Give Black Syrup to Thiollier for his Concoction",
+          "desc": "Hand the Black Syrup to Thiollier at Pillar Path Cross to receive Thiollier's Concoction in return, which feeds into the Dragon Communion Priestess quest; this is part of Moore's intended quest and does not break it.",
+          "near": "Pillar Path Cross",
+          "anchor": "Thiollier",
+          "reward": "Thiollier's Concoction",
+          "warn": "Get Black Syrup from Moore and give it to Thiollier before he departs Pillar Path Cross, or the Concoction exchange is lost permanently."
+        },
+        {
+          "title": "Break Miquella's Great Rune",
+          "desc": "Defeat Messmer and Romina and approach Shadow Keep until the message \"Somewhere, a great rune has broken\" appears, advancing Thiollier's quest.",
+          "near": "Shadow Keep Main Gate",
+          "anchor": "Messmer's Dark Chamber"
+        },
+        {
+          "title": "Speak to Thiollier after the rune breaks",
+          "desc": "Return to Thiollier at Pillar Path Cross for his updated dialogue, reloading the area if he says he has something to tell you, then finish buying his wares before he departs.",
+          "near": "Pillar Path Cross",
+          "anchor": "Thiollier"
+        },
+        {
+          "title": "Descend Stone Coffin Fissure",
+          "desc": "Enter the Stone Coffin Fissure from the southern tip of the Cerulean Coast and drop down through its ledges toward the depths.",
+          "anchor": "Stone Coffin Fissure"
+        },
+        {
+          "title": "Defeat the Putrescent Knight",
+          "desc": "Beat the Putrescent Knight at the bottom of the Stone Coffin Fissure to open the path to St. Trina.",
+          "near": "Fissure Depths",
+          "anchor": "Putrescent Knight"
+        },
+        {
+          "title": "Find St. Trina at Garden of Deep Purple",
+          "desc": "Rest at the Garden of Deep Purple Site of Grace and approach the sleeping St. Trina amid the purple flowers at the end of the cave.",
+          "near": "Garden of Deep Purple",
+          "anchor": "St. Trina"
+        },
+        {
+          "title": "Tell Thiollier of St. Trina's location",
+          "desc": "Return to Thiollier at Pillar Path Cross and choose to reveal St. Trina's whereabouts, sending him to her side.",
+          "near": "Pillar Path Cross",
+          "anchor": "Thiollier"
+        },
+        {
+          "title": "Speak to Thiollier beside St. Trina",
+          "desc": "Travel to the Garden of Deep Purple to find Thiollier now kneeling before St. Trina and exhaust his dialogue.",
+          "near": "Garden of Deep Purple",
+          "anchor": "Thiollier"
+        },
+        {
+          "title": "Imbibe St. Trina's nectar repeatedly",
+          "desc": "Choose to imbibe St. Trina's nectar at the Garden of Deep Purple, dying and respawning each time, until St. Trina speaks to you on the death screen after about four imbibes.",
+          "near": "Garden of Deep Purple",
+          "anchor": "St. Trina"
+        },
+        {
+          "title": "Pass St. Trina's words to Thiollier",
+          "desc": "Speak again to Thiollier at the Garden of Deep Purple to relay St. Trina's message, which he angrily refuses to believe.",
+          "near": "Garden of Deep Purple",
+          "anchor": "Thiollier"
+        },
+        {
+          "title": "Survive Thiollier's invasion",
+          "desc": "Rest or imbibe the nectar once more to be invaded by Thiollier at the Garden of Deep Purple, then defeat him to make him withdraw.",
+          "near": "Garden of Deep Purple",
+          "anchor": "Thiollier",
+          "warn": "Defeat his Garden of Deep Purple invasion BEFORE the Enir-Ilim NPC fight, or he vanishes from the cave and his quest ends early."
+        },
+        {
+          "title": "Obtain St. Trina's Smile",
+          "desc": "Collect the St. Trina's Smile talisman granted after defeating Thiollier in his invasion.",
+          "near": "Garden of Deep Purple",
+          "anchor": "St. Trina's Smile",
+          "reward": "St. Trina's Smile talisman"
+        },
+        {
+          "title": "Burn the Sealing Tree at Church of the Bud",
+          "desc": "Burn the Sealing Tree at the Church of the Bud to advance the main story, the point of no return for Thiollier's questline.",
+          "anchor": "Church of the Bud",
+          "warn": "Burning the Sealing Tree halts all of Miquella's followers' quests. Finish Thiollier's invasion and reconciliation steps first."
+        },
+        {
+          "title": "Speak to the reconciled Thiollier",
+          "desc": "Return to the Garden of Deep Purple to find Thiollier now calmed at St. Trina's side and exhaust his final dialogue.",
+          "near": "Garden of Deep Purple",
+          "anchor": "Thiollier"
+        },
+        {
+          "title": "Summon Thiollier against Leda's band",
+          "desc": "Use Thiollier's golden summon sign before the gauntlet fight against Needle Knight Leda and her allies at Enir-Ilim.",
+          "near": "Cleansing Chamber Anteroom",
+          "anchor": "Needle Knight Leda",
+          "warn": "You must summon him for the Leda band fight to make him summonable at the final boss; skipping it locks that out (his gear still drops)."
+        },
+        {
+          "title": "Summon Thiollier for the final boss",
+          "desc": "Summon Thiollier with his golden sign before Radahn, Consort of Miquella, to fight alongside him at the climax.",
+          "near": "Enir-Ilim",
+          "anchor": "Radahn, Consort of Miquella"
+        },
+        {
+          "title": "Claim Thiollier's gear",
+          "desc": "After the final fight, collect Thiollier's Hidden Needle and his full armor set of Mask, Garb, Gloves, and Trousers.",
+          "near": "Gate of Divinity",
+          "anchor": "Gate of Divinity",
+          "reward": "Thiollier's Hidden Needle and his armor set (Mask, Garb, Gloves, Trousers)"
+        }
+      ]
+    },
+    {
+      "id": "ymir",
+      "name": "Count Ymir, High Priest",
+      "overview": "Serve Count Ymir, High Priest of the Cathedral of Manus Metyr, ringing the finger bells until his quest turns deadly, leading to fights against Metyr and Ymir himself for staves, the High Priest set, and sorceries; a side thread with Jolan offers the Sword of Night or her spirit ashes.",
+      "prereq": "Defeat Rellana, Twin Moon Knight at Castle Ensis to open the path into Scadu Altus. Reaching the Finger Ruins of Dheo requires the O Mother gesture at the Scaduview altar. Jolan's finale is one-time and mutually exclusive: giving the Iris of Occultation grants the Sword of Night, while the Iris of Grace grants her spirit ashes instead.",
+      "isDlc": true,
+      "steps": [
+        {
+          "title": "Reach Scadu Altus",
+          "desc": "Defeat Rellana, Twin Moon Knight at Castle Ensis to open the path into Scadu Altus, where the Cathedral of Manus Metyr stands.",
+          "anchor": "Rellana, Twin Moon Knight"
+        },
+        {
+          "title": "Meet Count Ymir",
+          "desc": "Speak with and fully exhaust Count Ymir's dialogue on his throne in the Cathedral of Manus Metyr to begin his quest and receive the Hole-Laden Necklace and the first Ruins Map.",
+          "near": "Cathedral of Manus Metyr",
+          "anchor": "Count Ymir, High Priest",
+          "reward": "Hole-Laden Necklace and the first Ruins Map"
+        },
+        {
+          "title": "Note Jolan at the cathedral",
+          "desc": "Observe Swordhand of Night Jolan leaning against a pillar in the Cathedral of Manus Metyr, who stays silent until Ymir's quest progresses.",
+          "near": "Cathedral of Manus Metyr",
+          "anchor": "Swordhand of Night Jolan"
+        },
+        {
+          "title": "Ring the bell at Finger Ruins of Rhia",
+          "desc": "Travel east along the beach from Cerulean Coast Cross to the Finger Ruins of Rhia and sound the bell among the circle of finger statues to earn the Crimson Seed Talisman +1.",
+          "anchor": "Finger Ruins of Rhia",
+          "reward": "Crimson Seed Talisman +1"
+        },
+        {
+          "title": "Report the first bell to Ymir",
+          "desc": "Return to Count Ymir in the Cathedral of Manus Metyr to receive the Beloved Stardust talisman, the second Ruins Map, and new purchasable sorceries.",
+          "near": "Cathedral of Manus Metyr",
+          "anchor": "Count Ymir, High Priest",
+          "reward": "Beloved Stardust talisman, the second Ruins Map, and new purchasable sorceries"
+        },
+        {
+          "title": "Ring the bell at Finger Ruins of Dheo",
+          "desc": "Reach Scaduview via the Storeroom, Back Section in Shadow Keep, use the O Mother gesture at the altar to open the path, then sound the bell at the Finger Ruins of Dheo to obtain the Cerulean Seed Talisman +1.",
+          "anchor": "Finger Ruins of Dheo",
+          "reward": "Cerulean Seed Talisman +1"
+        },
+        {
+          "title": "Report the second bell to Ymir",
+          "desc": "Speak again with Count Ymir in the Cathedral of Manus Metyr to receive the third Ruins Map for the Finger Ruins of Miyr.",
+          "near": "Cathedral of Manus Metyr",
+          "anchor": "Count Ymir, High Priest",
+          "reward": "the third Ruins Map"
+        },
+        {
+          "title": "Open the throne path to Miyr",
+          "desc": "Rest at the Cathedral of Manus Metyr grace, then examine Count Ymir's throne to reveal the hidden passage leading down into the Finger Ruins of Miyr.",
+          "anchor": "Finger Ruins of Miyr"
+        },
+        {
+          "title": "Defeat the invader Anna",
+          "desc": "While crossing the Finger Ruins of Miyr, defeat the invading Swordhand of Night Anna to obtain the Claws of Night.",
+          "anchor": "Finger Ruins of Miyr",
+          "reward": "Claws of Night"
+        },
+        {
+          "title": "Blow the horn at Miyr",
+          "desc": "Continue through the Finger Ruins of Miyr and sound the horn at the end of the passage to be teleported to Metyr, Mother of Fingers.",
+          "anchor": "Finger Ruins of Miyr"
+        },
+        {
+          "title": "Defeat Metyr, Mother of Fingers",
+          "desc": "Slay Metyr, Mother of Fingers to earn the Remembrance of the Mother of Fingers, which Enia can trade for the Staff of the Great Beyond or Gazing Finger.",
+          "anchor": "Metyr, Mother of Fingers",
+          "reward": "Remembrance of the Mother of Fingers (trade for Staff of the Great Beyond or Gazing Finger)"
+        },
+        {
+          "title": "Defeat the hostile Count Ymir",
+          "desc": "Return to the Cathedral of Manus Metyr where Ymir turns hostile, and defeat Count Ymir, Mother of Fingers to claim the Maternal Staff, the High Priest armor set, and Ymir's Bell Bearing.",
+          "near": "Cathedral of Manus Metyr",
+          "anchor": "Count Ymir, Mother of Fingers",
+          "reward": "Maternal Staff, High Priest armor set, and Ymir's Bell Bearing"
+        },
+        {
+          "title": "Collect Cherishing Fingers",
+          "desc": "Pick up the Cherishing Fingers sorcery from Ymir's grave in the small graveyard just west of the Cathedral of Manus Metyr after his defeat.",
+          "near": "Cathedral of Manus Metyr",
+          "anchor": "Cathedral of Manus Metyr",
+          "reward": "Cherishing Fingers sorcery"
+        },
+        {
+          "title": "Speak to grieving Jolan",
+          "desc": "Rest and return to find Swordhand of Night Jolan slumped at her pillar in the Cathedral of Manus Metyr, where she asks for an Iris of Grace or an Iris of Occultation.",
+          "near": "Cathedral of Manus Metyr",
+          "anchor": "Swordhand of Night Jolan"
+        },
+        {
+          "title": "Acquire an Iris",
+          "desc": "Obtain either the Iris of Grace or the Iris of Occultation to bring back to Jolan, since her finale reward depends on which one you give.",
+          "anchor": "Iris of Grace"
+        },
+        {
+          "title": "Give the Iris to Jolan",
+          "desc": "Hand Swordhand of Night Jolan the Iris of Occultation to receive the Sword of Night and end her quest, or the Iris of Grace to receive the Swordhand of Night Jolan spirit ashes.",
+          "near": "Cathedral of Manus Metyr",
+          "anchor": "Swordhand of Night Jolan",
+          "reward": "Sword of Night (Iris of Occultation) or Swordhand of Night Jolan spirit ashes (Iris of Grace)",
+          "warn": "Mutually exclusive: Iris of Occultation = Sword of Night (kills Jolan); Iris of Grace = Jolan spirit ashes. You get only one per playthrough.  Â·  Giving Iris of Occultation kills Jolan, permanently locking out her spirit ashes and the upgraded Jolan & Anna ashes. Pick Iris of Grace to keep that path."
+        }
+      ]
+    },
+    {
+      "id": "ansbach",
+      "name": "Sir Ansbach",
+      "overview": "Help the exiled Pureblood Knight Sir Ansbach uncover Miquella's plans for Mohg's body and choose to stand with him; he becomes a summon for the endgame fights and leaves behind his scythe, armor, and a powerful incantation.",
+      "prereq": "Meet and exhaust Redmane Freyja on the Storehouse Seventh Floor BEFORE telling Ansbach of her decision and giving him the Secret Rite Scroll, or you lose the Letter for Freyja and the Golden Lion Shield. At the Storehouse confrontation touch only Ansbach's GOLD summon sign; the red sign kills him. Finish siding with Ansbach against Leda before burning the Sealing Tree at the Church of the Bud, after which the quest continues only in Enir-Ilim.",
+      "isDlc": true,
+      "steps": [
+        {
+          "title": "Meet Sir Ansbach at Main Gate Cross",
+          "desc": "Speak with Sir Ansbach where he rests beside Miquella's cross at the Main Gate Cross grace and exhaust his dialogue about Mohg and the crosses.",
+          "near": "Main Gate Cross",
+          "anchor": "Sir Ansbach"
+        },
+        {
+          "title": "Report Miquella's crosses (optional)",
+          "desc": "Optionally find more of Miquella's crosses and return to Sir Ansbach at Main Gate Cross for extra lore dialogue.",
+          "near": "Main Gate Cross",
+          "anchor": "Sir Ansbach"
+        },
+        {
+          "title": "Approach Shadow Keep to relocate Ansbach",
+          "desc": "Advance into Scadu Altus and approach Shadow Keep so Miquella's great rune breaks, then speak with Sir Ansbach and rest so he leaves Main Gate Cross and relocates inside the Storehouse. Rellana, Twin Moon Knight is an optional boss on the route, not a requirement.",
+          "near": "Scadu Altus, West",
+          "anchor": "Rellana, Twin Moon Knight"
+        },
+        {
+          "title": "Find Ansbach in the Storehouse",
+          "desc": "Enter Shadow Keep's Specimen Storehouse and find Sir Ansbach in a room north of the Storehouse, First Floor grace.",
+          "near": "Storehouse, First Floor",
+          "anchor": "Sir Ansbach"
+        },
+        {
+          "title": "Meet Redmane Freyja in the Storehouse",
+          "desc": "Climb to the Storehouse, Seventh Floor grace and exhaust Redmane Freyja's dialogue so you learn of her decision before involving Ansbach.",
+          "near": "Storehouse, Seventh Floor",
+          "anchor": "Redmane Freyja",
+          "warn": "Must hear Freyja's decision here BEFORE handing Ansbach the Secret Rite Scroll, or he leaves first and the Letter/Golden Lion Shield is lost."
+        },
+        {
+          "title": "Collect the Secret Rite Scroll",
+          "desc": "Retrieve the Secret Rite Scroll from a table behind tall bookshelves reached from the Storehouse, Fourth Floor grace.",
+          "near": "Storehouse, Fourth Floor",
+          "anchor": "Secret Rite Scroll",
+          "reward": "Secret Rite Scroll"
+        },
+        {
+          "title": "Tell Ansbach about Freyja and give the Secret Rite Scroll",
+          "desc": "Return to Sir Ansbach at the Storehouse, First Floor, tell him of Freyja's decision, then hand over the Secret Rite Scroll, prompting his conclusion that Miquella means to use Mohg's body as Radahn's vessel.",
+          "near": "Storehouse, First Floor",
+          "anchor": "Sir Ansbach",
+          "warn": "Talk to Freyja (step 5) first. Give the scroll before that and Ansbach departs, locking out the Letter for Freyja and Golden Lion Shield."
+        },
+        {
+          "title": "Receive the Letter for Freyja",
+          "desc": "Rest at a grace and speak with Sir Ansbach again at the Storehouse, First Floor so he entrusts you with the Letter for Freyja.",
+          "near": "Storehouse, First Floor",
+          "anchor": "Sir Ansbach"
+        },
+        {
+          "title": "Deliver the letter to Freyja",
+          "desc": "Take the Letter for Freyja to Redmane Freyja at the Storehouse, Seventh Floor and give it to her, receiving the Golden Lion Shield in return.",
+          "near": "Storehouse, Seventh Floor",
+          "anchor": "Redmane Freyja",
+          "reward": "Golden Lion Shield"
+        },
+        {
+          "title": "Return Freyja's reply to Ansbach",
+          "desc": "Report back to Sir Ansbach at the Storehouse, First Floor to relay Freyja's response and advance his quest.",
+          "near": "Storehouse, First Floor",
+          "anchor": "Sir Ansbach"
+        },
+        {
+          "title": "Exhaust Needle Knight Leda's dialogue",
+          "desc": "Speak with Needle Knight Leda at the Highroad Cross grace until she turns on her companions and triggers the Storehouse confrontation.",
+          "near": "Highroad Cross",
+          "anchor": "Needle Knight Leda"
+        },
+        {
+          "title": "Side with Ansbach against Leda",
+          "desc": "Return to Sir Ansbach's room at the Storehouse, First Floor and touch the gold summon sign to fight on his side against Needle Knight Leda, earning Ansbach's Longbow and Leda's Rune.",
+          "near": "Storehouse, First Floor",
+          "anchor": "Storehouse, First Floor",
+          "reward": "Ansbach's Longbow and Leda's Rune",
+          "warn": "Touch the GOLD sign only. The red sign (helping Leda) permanently kills Ansbach and ends his quest and later summons."
+        },
+        {
+          "title": "Burn the Sealing Tree (point of no return)",
+          "desc": "Progress the main story and burn the Sealing Tree at the Church of the Bud, after which the questline continues only in Enir-Ilim.",
+          "anchor": "Church of the Bud",
+          "warn": "Finish all Ansbach steps through 12 first. Burning the Sealing Tree halts Miquella's followers' quests; it only continues in Enir-Ilim."
+        },
+        {
+          "title": "Summon Ansbach against the Band of Leda",
+          "desc": "In Enir-Ilim, use Sir Ansbach's gold summon sign at the Cleansing Chamber Anteroom ambush to help defeat Needle Knight Leda and her allies.",
+          "near": "Cleansing Chamber Anteroom",
+          "anchor": "Needle Knight Leda"
+        },
+        {
+          "title": "Speak with Ansbach after the ambush",
+          "desc": "After the Band of Leda is defeated, talk to Sir Ansbach near the Cleansing Chamber Anteroom where he praises Thiollier and steels himself for what comes next.",
+          "near": "Cleansing Chamber Anteroom",
+          "anchor": "Sir Ansbach"
+        },
+        {
+          "title": "Summon Ansbach for the final boss",
+          "desc": "Use Sir Ansbach's gold summon sign before the Promised Consort Radahn fight to battle alongside him, completing his questline.",
+          "near": "Divine Gate Front Staircase",
+          "anchor": "Radahn, Consort of Miquella",
+          "warn": "His gold sign must appear outside the boss room for rewards. He need not be summoned or die; an available sign guarantees his drops."
+        },
+        {
+          "title": "Collect Ansbach's rewards",
+          "desc": "If Sir Ansbach falls during the final battle, claim Ansbach's Set, the Obsidian Lamina scythe, and the Furious Blade of Ansbach incantation from his remains.",
+          "near": "Enir-Ilim, Spire Base",
+          "anchor": "Obsidian Lamina",
+          "reward": "Ansbach's Set, the Obsidian Lamina scythe, and the Furious Blade of Ansbach incantation"
+        }
+      ]
+    },
+    {
+      "id": "moore",
+      "name": "Moore",
+      "overview": "Help the grieving merchant Moore deliver a gift to a sorrowful friend and gather cookbooks, then settle his fate after Miquella's Great Rune is broken. However it ends, he leaves behind the full Verdigris armor set, the Verdigris Greatshield, and his Bell Bearing.",
+      "prereq": "Collect the Black Syrup and Forager Brood Cookbook (7) from Moore before approaching Shadow Keep, which breaks the Great Rune and advances him to his final dialogue. Everything is locked out once you burn the Sealing Tree at the Church of the Bud after defeating Romina.",
+      "isDlc": true,
+      "steps": [
+        {
+          "title": "Find Thiollier and open his shop",
+          "desc": "Travel to the Pillar Path Cross site of grace in Gravesite Plain and exhaust Thiollier's dialogue until his purchase menu becomes available.",
+          "near": "Pillar Path Cross",
+          "anchor": "Thiollier"
+        },
+        {
+          "title": "Meet Moore and buy from his shop",
+          "desc": "Find the melancholy merchant Moore seated with Sir Ansbach just outside Belurat at the Main Gate Cross site of grace and purchase any item to unlock his quest dialogue.",
+          "near": "Main Gate Cross",
+          "anchor": "Moore"
+        },
+        {
+          "title": "Receive the Black Syrup from Moore",
+          "desc": "Select \"Talk to Moore\" to receive the Black Syrup, a black mournful liquor he asks you to deliver to his sorrowful friend Thiollier.",
+          "near": "Main Gate Cross",
+          "anchor": "Black Syrup",
+          "reward": "Black Syrup",
+          "warn": "Get the Black Syrup BEFORE approaching Shadow Keep or starting Thiollier's St. Trina quest, or Moore won't hand it over this cycle."
+        },
+        {
+          "title": "Deliver the Black Syrup to Thiollier",
+          "desc": "Return to Thiollier at Pillar Path Cross, give him the Black Syrup, then choose \"Ask about black syrup\" and \"I'm weary of life\" to obtain Thiollier's Concoction.",
+          "near": "Pillar Path Cross",
+          "anchor": "Thiollier",
+          "reward": "Thiollier's Concoction",
+          "warn": "Deliver before Thiollier leaves for St. Trina and before Shadow Keep; if he relocates to Garden of Deep Purple the delivery is locked out permanently."
+        },
+        {
+          "title": "Obtain Forager Brood Cookbook (4)",
+          "desc": "Help the warming-stone pest at the forager brood north of the Church of the Crusade in Scadu Altus to receive Forager Brood Cookbook (4), which Moore's next gift depends on.",
+          "near": "Church of the Crusade",
+          "anchor": "Forager Brood Cookbook (4)",
+          "reward": "Forager Brood Cookbook (4)"
+        },
+        {
+          "title": "Collect Forager Brood Cookbook (7) from Moore",
+          "desc": "Return to Moore at Main Gate Cross to receive Forager Brood Cookbook (7), a reward that becomes permanently missable once his quest advances past this point.",
+          "near": "Main Gate Cross",
+          "anchor": "Forager Brood Cookbook (7)",
+          "reward": "Forager Brood Cookbook (7)",
+          "warn": "Grab Cookbook (7) from Moore before the rune-break choice advances his quest; it becomes permanently inaccessible if he moves or dies."
+        },
+        {
+          "title": "Break Miquella's Great Rune",
+          "desc": "Advance the main story by approaching Shadow Keep until the messages \"Somewhere, a great rune has been broken...\" and \"And so too has a powerful charm\" appear, unlocking Moore's final dialogue.",
+          "near": "Pillar Path Cross",
+          "anchor": "Moore"
+        },
+        {
+          "title": "Make the grim final choice",
+          "desc": "Speak with Moore again and answer \"Must we be sad together?\" by choosing \"Put it behind you,\" \"Remain sad forever,\" or \"I don't know,\" each deciding his fate.",
+          "near": "Pillar Path Cross",
+          "anchor": "Moore",
+          "warn": "Picking 'Put it behind you' or 'Remain sad forever' makes Moore leave, locking out any remaining Forager Brood cookbooks for this playthrough."
+        },
+        {
+          "title": "Resolve Moore's fate near Church of the Crusade",
+          "desc": "Depending on your choice, fight him among Leda's hostile group at Enir-Ilim, find his corpse on the cliffs north of Church of the Crusade, or face him there as a red phantom invader after he hunts the Forager Broods.",
+          "near": "Church of the Crusade",
+          "anchor": "Moore",
+          "warn": "Finish Moore's quest before burning the Sealing Tree at Church of the Bud (after Romina) - that is the hard point of no return."
+        },
+        {
+          "title": "Claim the Verdigris set and Moore's Bell Bearing",
+          "desc": "However the quest ends, loot Moore's full Verdigris armor set, the Verdigris Greatshield, and Moore's Bell Bearing as his final legacy.",
+          "near": "Church of the Crusade",
+          "anchor": "Verdigris Greatshield",
+          "reward": "Verdigris Helm, Armor, Gauntlets, and Greaves; Verdigris Greatshield; Moore's Bell Bearing"
+        }
+      ]
+    },
+    {
+      "id": "igon",
+      "name": "Drake Warrior Igon",
+      "overview": "Follow the vengeful Drake Warrior Igon from Gravesite Plain to the Jagged Peak, earning his summon sign to fight Bayle the Dread together. An optional branch involving the Dragon Communion Priestess unlocks the Dragonbolt of Florissax incantation.",
+      "prereq": "Talk to Igon at the Foot of the Jagged Peak after clearing the two drakes to get his Furled Finger, or you cannot summon him for Bayle. For Dragonbolt of Florissax, give Thiollier's Concoction to the Priestess at night and exhaust her dialogue before killing Bayle; killing Bayle first locks that reward and grants Flowerstone Gavel and Priestess Heart instead.",
+      "isDlc": true,
+      "steps": [
+        {
+          "title": "Find the screaming Igon",
+          "desc": "From Castle Ensis head southeast to the Pillar Path Waypoint in eastern Gravesite Plain, where Drake Warrior Igon lies on the ground crying out in pain west of the grace.",
+          "near": "Pillar Path Waypoint",
+          "anchor": "Pillar Path Waypoint"
+        },
+        {
+          "title": "Exhaust Igon's early dialogue",
+          "desc": "Rest at the grace and talk to Igon repeatedly until he speaks of his vendetta against the dragon Bayle and only repeats lines about the exquisite pain.",
+          "near": "Pillar Path Waypoint",
+          "anchor": "Pillar Path Waypoint"
+        },
+        {
+          "title": "Descend into the Dragon's Pit",
+          "desc": "Take the marble-lined road south, defeat the red-named Ancient Dragon-Man invader, and work down through the Dragon's Pit dungeon toward its lower grace.",
+          "near": "Dragon's Pit",
+          "anchor": "Dragon's Pit"
+        },
+        {
+          "title": "Open the way to Jagged Peak",
+          "desc": "Drop down the abyss and defeat the Ancient Dragon-Man boss at the bottom of the pit to unlock the Dragon's Pit Terminus grace and the path onto the Jagged Peak.",
+          "near": "Dragon's Pit Terminus",
+          "anchor": "Dragon's Pit Terminus"
+        },
+        {
+          "title": "Commune at the Grand Altar",
+          "desc": "Take the right path from Dragon's Pit Terminus to the Grand Altar of Dragon Communion, speak with the Dragon Communion Priestess, and choose Devour draconic essence to receive the Ancient Dragon's Blessing.",
+          "near": "Grand Altar of Dragon Communion",
+          "anchor": "Dragon Communion Priestess",
+          "reward": "Ancient Dragon's Blessing"
+        },
+        {
+          "title": "Clear the drakes at the peak's foot",
+          "desc": "Cross the bridge to the Foot of the Jagged Peak grace and slay the two feuding Jagged Peak Drakes, defeating the one with the boss health bar so Igon reappears nearby.",
+          "near": "Foot of the Jagged Peak",
+          "anchor": "Foot of the Jagged Peak"
+        },
+        {
+          "title": "Receive Igon's Furled Finger",
+          "desc": "Speak with Igon where he now sits amid the red smoke at the eastern canyon entrance until he gives you the Igon's Furled Finger so you can summon him against Bayle.",
+          "near": "Foot of the Jagged Peak",
+          "anchor": "Igon's Furled Finger",
+          "reward": "Igon's Furled Finger",
+          "warn": "Must talk to Igon here after the Twin Drakes to get his Furled Finger - without it you cannot summon him for the Bayle fight."
+        },
+        {
+          "title": "Obtain Thiollier's Concoction",
+          "desc": "Progress Thiollier's questline in the Shadow Keep / Church District area until he gives you Thiollier's Concoction, and do not drink it yourself.",
+          "near": "Pillar Path Cross",
+          "anchor": "Pillar Path Cross",
+          "reward": "Thiollier's Concoction",
+          "warn": "Requires advancing Thiollier's quest (don't drink the concoction). It's needed for the Priestess/Florissax path before Bayle."
+        },
+        {
+          "title": "Put the Priestess to sleep at night",
+          "desc": "Rest until nightfall, then give Thiollier's Concoction to the Dragon Communion Priestess as she prays at the Grand Altar of Dragon Communion to make her fall asleep.",
+          "near": "Grand Altar of Dragon Communion",
+          "anchor": "Dragon Communion Priestess",
+          "warn": "Give the concoction only at night, and do it before defeating Bayle - this choice is permanent."
+        },
+        {
+          "title": "Wait and exhaust her dreaming dialogue",
+          "desc": "Pass time across about two in-game days at the grace and speak with the Priestess until her dialogue about Florissax is fully exhausted, all before killing Bayle.",
+          "near": "Grand Altar of Dragon Communion",
+          "anchor": "Dragon Communion Priestess"
+        },
+        {
+          "title": "Defeat Ancient Dragon Senessax",
+          "desc": "Head southeast and east from the Foot of the Jagged Peak past the spiritspring jumps and rolling boulders, then defeat Ancient Dragon Senessax blocking the ascent to the summit.",
+          "near": "Foot of the Jagged Peak",
+          "anchor": "Foot of the Jagged Peak"
+        },
+        {
+          "title": "Summon Igon and defeat Bayle",
+          "desc": "At the summit crater arena use Igon's golden summon sign just inside the fog wall and defeat Bayle the Dread with his aid across both phases.",
+          "near": "Jagged Peak Summit",
+          "anchor": "Bayle the Dread",
+          "warn": "Killing Bayle locks the Priestess outcome. Summon Igon and finish her concoction steps first or you forfeit Florissax rewards."
+        },
+        {
+          "title": "Claim the Dragonbolt of Florissax",
+          "desc": "Return to the Grand Altar of Dragon Communion and speak with the Priestess, who rewards you with the Dragonbolt of Florissax incantation in place of her usual rewards.",
+          "near": "Grand Altar of Dragon Communion",
+          "anchor": "Dragonbolt of Florissax",
+          "reward": "Dragonbolt of Florissax incantation (or Flowerstone Gavel and Priestess Heart if the Priestess was not given the concoction)",
+          "warn": "Only granted if you drugged the Priestess before Bayle. Otherwise she's dead and you get Flowerstone Gavel + Priestess Heart instead."
+        },
+        {
+          "title": "Collect Igon's gear at the foot of the peak",
+          "desc": "Travel back to the Foot of the Jagged Peak where Igon has died of his wounds and collect his full equipment set including Igon's Greatbow and Igon's Bell Bearing.",
+          "near": "Foot of the Jagged Peak",
+          "anchor": "Foot of the Jagged Peak",
+          "reward": "Igon's armor set; Igon's Greatbow; Igon's Bell Bearing"
+        }
+      ]
+    },
+    {
+      "id": "hornsent",
+      "name": "Hornsent",
+      "overview": "Aid the vengeful pilgrim Hornsent from Gravesite Plain through Shadow Keep, siding with him against Leda and summoning him against Messmer. The path yields the Watchful Spirit incantation, Ash of War: Swift Slash, and ultimately his Falx and armor set.",
+      "prereq": "Get Watchful Spirit from Hornsent Grandam with the Divine Beast Head equipped before defeating Messmer. Do not enter Messmer's arena until you have chosen Hornsent's gold summon sign, or his sign vanishes. Siding with Hornsent permanently forfeits Leda's-side rewards. Finish his steps before burning the Sealing Tree after Romina.",
+      "isDlc": true,
+      "steps": [
+        {
+          "title": "Meet Hornsent in Gravesite Plain",
+          "desc": "Speak with the vengeful pilgrim Hornsent at the first cross and exhaust his dialogue to receive the Cross Map marking Miquella's path.",
+          "near": "Three-Path Cross",
+          "anchor": "Hornsent",
+          "reward": "Cross Map"
+        },
+        {
+          "title": "Defeat the Divine Beast Dancing Lion",
+          "desc": "Clear Belurat, Tower Settlement's boss to obtain the Divine Beast Head needed for the Hornsent Grandam exchange.",
+          "near": "Belurat, Tower Settlement",
+          "anchor": "Divine Beast Dancing Lion"
+        },
+        {
+          "title": "Give the Divine Beast Head to Hornsent Grandam",
+          "desc": "Equip the Divine Beast Head and speak to Hornsent Grandam in her room by the grace to receive the Watchful Spirit incantation.",
+          "near": "Small Private Altar",
+          "anchor": "Hornsent Grandam",
+          "reward": "Watchful Spirit incantation",
+          "warn": "Get Watchful Spirit from Grandam (Divine Beast Head equipped) BEFORE killing Messmer; afterward she won't give the incantation."
+        },
+        {
+          "title": "Trade Scorpion Stew to Hornsent (optional)",
+          "desc": "Bring Scorpion Stew to Hornsent at the Three-Path Cross to receive three Furnace Visages in an optional exchange.",
+          "near": "Three-Path Cross",
+          "anchor": "Hornsent",
+          "reward": "3x Furnace Visage"
+        },
+        {
+          "title": "Meet Hornsent again in Scadu Altus",
+          "desc": "Find Hornsent relocated to Highroad Cross north of Castle Ensis and exhaust his dialogue to receive the New Cross Map.",
+          "near": "Highroad Cross",
+          "anchor": "Hornsent",
+          "reward": "New Cross Map"
+        },
+        {
+          "title": "Advance the story toward Shadow Keep",
+          "desc": "Progress to Shadow Keep, then return and rest at Highroad Cross so that Hornsent departs and Leda begins confronting him.",
+          "anchor": "Highroad Cross",
+          "warn": "Do NOT enter Messmer's arena from the Dark Chamber grace until steps 5-9 are done; doing so removes Hornsent's and Leda's summon signs."
+        },
+        {
+          "title": "Side with Hornsent against Leda",
+          "desc": "At the burning boats near the Main Gate Plaza, choose the gold summon sign to fight Needle Knight Leda alongside Hornsent.",
+          "anchor": "Shadow Keep, Main Gate",
+          "warn": "Choosing Hornsent's gold sign permanently locks out Leda's-side rewards (Lacerating/Retaliatory Crossed-Tree, Ansbach's Longbow). Exclusive branch."
+        },
+        {
+          "title": "Claim the reward for aiding Hornsent",
+          "desc": "After the victory, collect Ash of War: Swift Slash and Leda's Rune for siding with Hornsent.",
+          "near": "Shadow Keep, Main Gate",
+          "anchor": "Ash of War: Swift Slash",
+          "reward": "Ash of War: Swift Slash; Leda's Rune"
+        },
+        {
+          "title": "Summon Hornsent against Messmer",
+          "desc": "Use Hornsent's gold summon sign inside the boss arena to fight Messmer the Impaler together.",
+          "near": "Messmer's Dark Chamber",
+          "anchor": "Messmer's Dark Chamber",
+          "warn": "Summon Hornsent's gold sign on your FIRST entry to Messmer's arena; entering without him erases the sign and forfeits this co-op step."
+        },
+        {
+          "title": "Hear Hornsent's vow of vengeance",
+          "desc": "Rest at Messmer's Dark Chamber and speak to Hornsent in the arena, where he vows to slay Marika and all of the Erdtree's kin.",
+          "near": "Messmer's Dark Chamber",
+          "anchor": "Hornsent"
+        },
+        {
+          "title": "Defeat the invading Hornsent",
+          "desc": "On the rot-covered stairs before the Church of the Bud in the Ancient Ruins of Rauh, defeat Hornsent when he invades as a red phantom.",
+          "near": "Church of the Bud",
+          "anchor": "Hornsent"
+        },
+        {
+          "title": "Collect Hornsent's gear",
+          "desc": "Loot the Falx sword and the full Hornsent armor set from his remains to complete the questline.",
+          "near": "Church of the Bud, Main Entrance",
+          "anchor": "Church of the Bud, Main Entrance",
+          "reward": "Falx; Hornsent armor set"
+        }
+      ]
+    },
+    {
+      "id": "leda",
+      "name": "Needle Knight Leda and the Band",
+      "overview": "Travel the Land of Shadow alongside Needle Knight Leda and Miquella's band of followers, whose loyalties fracture once Miquella's charm breaks, building to a final multi-NPC ambush at Enir-Ilim where you can loot Leda's signature gear.",
+      "prereq": "Exhaust all gathered followers' dialogue at Highroad Cross BEFORE reaching the Shadow Keep and breaking Miquella's charm, an irreversible gate that turns the band hostile. Resolve the Hornsent duel before first entering Messmer's arena from the Dark Chamber, or its summon signs vanish and that choice is locked out. The Ansbach duel only appears if you sided with Leda against Hornsent.",
+      "isDlc": true,
+      "steps": [
+        {
+          "title": "Enter the Land of Shadow",
+          "desc": "Speak with Needle Knight Leda beside Miquella's withered arm at the Cocoon of the Empyrean in Mohgwyn Palace and touch the arm to be carried into the Realm of Shadow.",
+          "anchor": "Cocoon of the Empyrean"
+        },
+        {
+          "title": "Read Leda's first message",
+          "desc": "After defeating the Divine Beast Dancing Lion in Belurat, ride the arena elevator up and find Leda's written message declaring she pursues Miquella.",
+          "near": "Belurat, Tower Settlement",
+          "anchor": "Divine Beast Dancing Lion"
+        },
+        {
+          "title": "Read Leda's second message",
+          "desc": "Find Leda's follow-up message at Miquella's Cross near the Castle Ensis Checkpoint grace indicating she is bound for the Shadow Keep.",
+          "anchor": "Castle Ensis Checkpoint"
+        },
+        {
+          "title": "Meet the band at Highroad Cross",
+          "desc": "Speak with Needle Knight Leda beside the Highroad Cross grace in Scadu Altus, where she has gathered Miquella's followers, and exhaust her dialogue.",
+          "near": "Highroad Cross",
+          "anchor": "Needle Knight Leda"
+        },
+        {
+          "title": "Exhaust the gathered followers",
+          "desc": "Speak with the other followers assembled near Leda, including Dryleaf Dane, Hornsent, Thiollier, Sir Ansbach and Moore, to advance their interlinked questlines.",
+          "near": "Highroad Cross",
+          "anchor": "Dryleaf Dane",
+          "warn": "Exhaust all followers' dialogue (Hornsent, Ansbach, Thiollier, etc.) at Highroad Cross BEFORE breaking Miquella's charm, or you lose quest progress."
+        },
+        {
+          "title": "Break Miquella's charm",
+          "desc": "Progress toward the Shadow Keep until the message 'Somewhere, a great rune has broken' appears, shedding Miquella's Great Rune and turning the charmed band against one another.",
+          "anchor": "Shadow Keep, Main Gate",
+          "warn": "Reaching Shadow Keep breaks the charm and turns the band hostile. Finish all gathered-follower dialogues first; this gate is irreversible."
+        },
+        {
+          "title": "Return to Leda after the charm breaks",
+          "desc": "Speak with Needle Knight Leda again at Highroad Cross, where she now suspects the band of treachery and asks whom she should investigate.",
+          "near": "Highroad Cross",
+          "anchor": "Needle Knight Leda"
+        },
+        {
+          "title": "Duel over Hornsent",
+          "desc": "On the boat-lined battlements before the Storehouse elevator in Shadow Keep, choose a red summon sign to aid Leda in slaying Hornsent or a gold sign to defend Hornsent against her.",
+          "near": "Storehouse, First Floor",
+          "anchor": "Hornsent",
+          "reward": "Aiding Leda kills Hornsent for his armor set, the Falx curved sword, and the Lacerating Crossed-Tree talisman. Defending Hornsent gives Ash of War: Swift Slash and Leda's Rune. The two outcomes are mutually exclusive.",
+          "warn": "Resolve this duel BEFORE entering Messmer's arena from Dark Chamber: the summon signs vanish there, permanently locking you out of this choice.  Â·  Helping Leda kills Hornsent for his set + talisman; defending him gives Swift Slash + Leda's Rune. Each choice permanently locks out the other's rewards."
+        },
+        {
+          "title": "Find Ansbach in the library",
+          "desc": "Progress Sir Ansbach's quest until he appears in the Storehouse library and exhaust his dialogue to set up Leda's next confrontation.",
+          "near": "Storehouse, First Floor",
+          "anchor": "Sir Ansbach"
+        },
+        {
+          "title": "Duel over Ansbach",
+          "desc": "If you sided with Leda against Hornsent, choose the red summon sign to help Leda kill Ansbach or the gold sign to defend him so he survives for Enir-Ilim.",
+          "near": "Storehouse, First Floor",
+          "anchor": "Storehouse, First Floor",
+          "reward": "Aiding Leda kills Ansbach for his armor set, Ansbach's Longbow, and the Retaliatory Crossed-Tree talisman. Defending Ansbach gives Leda's Rune and Ansbach's Longbow, and keeps him alive to complete his own quest (Obsidian Lamina and the Furious Blade of Ansbach).",
+          "warn": "Picking the red sign to help Leda kills Ansbach permanently, losing the Obsidian Lamina and Furious Blade of Ansbach. Use the gold sign to save him.  Â·  This duel only appears if you sided with Leda against Hornsent in step 8; otherwise Leda never invades Ansbach and this step is skipped."
+        },
+        {
+          "title": "Confront the band at Enir-Ilim",
+          "desc": "At the Cleansing Chamber Anteroom, advance into the open hall where Leda accuses you of seeking the Erdtree's throne and stages the final ambush.",
+          "anchor": "Cleansing Chamber Anteroom"
+        },
+        {
+          "title": "Defeat Leda and her allies",
+          "desc": "Kill Needle Knight Leda and her hostile companions (Dryleaf Dane plus, by your earlier choices, Freyja, Moore and Hornsent) while any saved allies like Ansbach or Thiollier fight at your side.",
+          "near": "Cleansing Chamber Anteroom",
+          "anchor": "Needle Knight Leda"
+        },
+        {
+          "title": "Loot Leda's gear",
+          "desc": "Retrieve Leda's Sword from her body after the Enir-Ilim battle to claim her signature holy greatsword.",
+          "near": "Cleansing Chamber Anteroom",
+          "anchor": "Leda's Sword",
+          "reward": "Leda's Sword"
+        },
+        {
+          "title": "Claim Leda's armor",
+          "desc": "Collect Leda's Armor from her corpse to obtain her unique chest piece and conclude the questline.",
+          "near": "Cleansing Chamber Anteroom",
+          "anchor": "Cleansing Chamber Anteroom",
+          "reward": "Leda's Armor"
+        }
+      ]
+    },
+    {
+      "id": "varre",
+      "name": "White Mask Varré",
+      "overview": "Follow the first NPC you meet, White Mask Varré, into the service of Mohg, Lord of Blood, earning a fast-travel medal that drops you straight into Mohgwyn Palace to challenge Mohg himself.",
+      "prereq": "Varré only relocates from The First Step to Rose Church after you claim a Great Rune from a shardbearer and speak with Enia at Roundtable Hold. Ignoring him across major story beats can make him vanish and break the quest.",
+      "isDlc": false,
+      "steps": [
+        {
+          "title": "Meet Varré at the start",
+          "desc": "At the very beginning of the game, White Mask Varré stands near The First Step and the Church of Elleh, mocking you as a Tarnished and pointing you toward Stormveil and Roundtable Hold. Speak with him to begin his questline.",
+          "near": "The First Step",
+          "anchor": "White Mask Varré"
+        },
+        {
+          "title": "Obtain a Great Rune, then meet him at Rose Church",
+          "desc": "After defeating a shardbearer for a Great Rune and speaking with Enia at Roundtable Hold, Varré relocates to Rose Church in southwest Liurnia. Speak to him there to continue.",
+          "near": "Fallen Ruins of the Lake",
+          "anchor": "White Mask Varré",
+          "warn": "Varré only moves to Rose Church after you acquire a Great Rune and talk to Enia; if you ignore him too long across major story beats he can vanish, breaking the quest."
+        },
+        {
+          "title": "Accept the Festering Bloody Finger",
+          "desc": "Continue talking to Varré at Rose Church until he gives you a Festering Bloody Finger, inviting you into the 'fingers' and the service of Mohg, Lord of Blood.",
+          "anchor": "Festering Bloody Finger",
+          "reward": "Festering Bloody Finger"
+        },
+        {
+          "title": "Invade other Tarnished three times",
+          "desc": "Use the Festering Bloody Finger to invade three other players; you only need to take part, not win. If you prefer offline, invade the NPC red sign of Magnus the Beast Claw at Writheblood Ruins three times instead.",
+          "near": "Fallen Ruins of the Lake",
+          "anchor": "White Mask Varré",
+          "warn": "The offline NPC sign at Writheblood Ruins is the reliable way to complete this; co-op invasions require an online connection."
+        },
+        {
+          "title": "Receive the Lord of Blood's Favor",
+          "desc": "Report back to Varré after the invasions and he hands you the Lord of Blood's Favor, a white cloth he asks you to soak in the blood of a maiden.",
+          "anchor": "Lord of Blood's Favor",
+          "reward": "Lord of Blood's Favor"
+        },
+        {
+          "title": "Soak the cloth in maiden's blood",
+          "desc": "Take the Lord of Blood's Favor to a dead Finger Maiden and use it from your inventory to soak it in her blood. The corpse at the altar of the Church of Inhibition works, as do the maiden at the Chapel of Anticipation or a slain Hyetta.",
+          "anchor": "Church of Inhibition",
+          "warn": "You must 'Use' the cloth at the maiden's body to soak it; simply visiting does nothing. Killing Hyetta to soak it will end her own questline."
+        },
+        {
+          "title": "Return the bloody cloth for the Bloody Finger",
+          "desc": "Bring the soaked Lord of Blood's Favor back to Varré at Rose Church. He rewards you with the reusable Bloody Finger, letting you invade freely without consuming an item.",
+          "anchor": "Bloody Finger",
+          "reward": "Bloody Finger (reusable invasion item)"
+        },
+        {
+          "title": "Receive the Pureblood Knight's Medal",
+          "desc": "Speak with Varré once more after handing over the cloth. He recognizes you as kin and gives you the Pureblood Knight's Medal, your invitation to Mohgwyn Palace.",
+          "anchor": "Pureblood Knight's Medal",
+          "reward": "Pureblood Knight's Medal",
+          "warn": "This is the final reward of Varré's quest; obtain it before deciding whether to kill him, as his hostile turn occurs only if you attack him afterward."
+        },
+        {
+          "title": "Use the Medal to reach Mohgwyn Palace",
+          "desc": "Use the Pureblood Knight's Medal from your inventory to teleport directly into Mohgwyn Palace, arriving at near the Dynasty Mausoleum Midpoint grace in the far northeast of the underworld.",
+          "anchor": "Dynasty Mausoleum Midpoint",
+          "warn": "Using the Medal is the early shortcut into Mohgwyn Palace; the only other entrance is a hidden teleporter in the Consecrated Snowfield much later in the game."
+        },
+        {
+          "title": "Confront Mohg, Lord of Blood",
+          "desc": "Press deeper into Mohgwyn Palace to the Cocoon of the Empyrean and challenge Mohg, Lord of Blood, the demigod Varré served. Defeating him yields Mohg's Great Rune and his Remembrance of the Blood Lord.",
+          "near": "Cocoon of the Empyrean",
+          "anchor": "Mohg, Lord of Blood",
+          "reward": "Mohg's Great Rune and Remembrance of the Blood Lord"
+        }
+      ]
+    },
+    {
+      "id": "rogier",
+      "name": "Sorcerer Rogier",
+      "overview": "Aid Sorcerer Rogier from Stormveil to the Roundtable Hold as he investigates the Black Knife assassination of Godwyn, a trail that leads to Ranni the Witch and ultimately to his Spellblade's Set.",
+      "prereq": "Do not become Ranni's vassal before Rogier asks you to; advancing her questline early and then resting can trigger his fatal slumber and cut the quest short before you collect his rewards.",
+      "isDlc": false,
+      "steps": [
+        {
+          "title": "Meet Rogier in Stormveil",
+          "desc": "Find Sorcerer Rogier seated at the ruined chapel altar in the northwest of Stormveil Castle. Exhaust his dialogue; he can also be summoned for the Margit fight via his sign nearby.",
+          "near": "Liftside Chamber",
+          "anchor": "Sorcerer Rogier"
+        },
+        {
+          "title": "Rogier moves to Roundtable",
+          "desc": "After you defeat Godrick the Grafted, Rogier relocates to a chair on the balcony of Roundtable Hold and gives you Rogier's Rapier with the Glintblade Phalanx ash of war.",
+          "near": "Roundtable Hold",
+          "anchor": "Sorcerer Rogier",
+          "reward": "Rogier's Rapier with the Glintblade Phalanx ash of war"
+        },
+        {
+          "title": "The corpse beneath Stormveil",
+          "desc": "Drop down beneath Stormveil from the Liftside Chamber grace, defeat the Ulcerated Tree Spirit, then touch the bloodstain before the giant rotting face (Godwyn) to inspect the Black Knife relic.",
+          "near": "Liftside Chamber",
+          "anchor": "Liftside Chamber",
+          "warn": "The Ulcerated Tree Spirit here (b18000800) guards the corpse; you must interact with the bloodstain to advance the quest, not just kill the boss."
+        },
+        {
+          "title": "Report the relic to Rogier",
+          "desc": "Return to Rogier at Roundtable Hold and exhaust his dialogue. He explains the corpse is tied to the Black Knives' plot and the assassination of Godwyn.",
+          "near": "Roundtable Hold",
+          "anchor": "Sorcerer Rogier"
+        },
+        {
+          "title": "Ask Fia about the Knifeprint",
+          "desc": "Speak with Fia, the Deathbed Companion at Roundtable Hold and exhaust her dialogue to receive the Knifeprint Clue, which points to the Black Knife Catacombs.",
+          "near": "Roundtable Hold",
+          "anchor": "Fia, Deathbed Companion",
+          "reward": "Knifeprint Clue"
+        },
+        {
+          "title": "Retrieve the Black Knifeprint",
+          "desc": "Travel to the Black Knife Catacombs in northern Limgrave, open the boss room, and defeat the Black Knife Assassin to claim the Black Knifeprint.",
+          "near": "Black Knife Catacombs",
+          "anchor": "Black Knife Assassin",
+          "reward": "Black Knifeprint",
+          "warn": "Use the assassin inside Black Knife Catacombs (b30110800); the Knifeprint is the quest item, so be sure to loot the chest/room afterward."
+        },
+        {
+          "title": "Bring the Knifeprint to Rogier",
+          "desc": "Return to Rogier at Roundtable Hold with the Black Knifeprint. He analyzes it and concludes Ranni the Witch was behind the Night of the Black Knives.",
+          "near": "Roundtable Hold",
+          "anchor": "Sorcerer Rogier"
+        },
+        {
+          "title": "Seek out Ranni",
+          "desc": "Visit Ranni the Witch atop Ranni's Rise in the Three Sisters, northwest Liurnia. She brushes you off, so the conversation only sets up Rogier's next request.",
+          "near": "Ranni's Rise",
+          "anchor": "Ranni the Witch",
+          "warn": "Do not begin Ranni's vassal service until Rogier asks you to; talking to Ranni alone is fine, but advancing her quest early then resting can trigger Rogier's slumber."
+        },
+        {
+          "title": "Rogier asks you to serve Ranni",
+          "desc": "Report back to Rogier at Roundtable Hold. He asks you to become Ranni's vassal to investigate further, then warns he is about to fall into a deep slumber.",
+          "near": "Roundtable Hold",
+          "anchor": "Sorcerer Rogier",
+          "reward": "Spellblade's Set and Rogier's Bell Bearing"
+        },
+        {
+          "title": "Collect the Spellblade Set",
+          "desc": "Progress Ranni's questline and rest at Roundtable Hold; Rogier falls asleep and dies. Loot his chair to obtain the Spellblade's Set and Rogier's Bell Bearing.",
+          "near": "Roundtable Hold",
+          "anchor": "Sorcerer Rogier"
+        }
+      ]
+    },
+    {
+      "id": "dragoncommunion",
+      "name": "Dragon Communion Priestess (Florissax)",
+      "overview": "A Shadow of the Erdtree questline where you aid the Dragon Communion Priestess Florissax at the Jagged Peak, slay the ancient dragon Bayle the Dread, and earn the Dragonbolt of Florissax incantation plus Florissax as a spirit ash.",
+      "prereq": "Time-sensitive and easily broken: you must put Florissax to sleep with Thiollier's Concoction at night BEFORE killing Bayle, or the spirit-ash reward is lost. The Concoction needs Black Syrup from Moore and progress in Thiollier's quest, both of which can be missed if those NPCs move on.",
+      "isDlc": true,
+      "steps": [
+        {
+          "title": "Meet Florissax",
+          "desc": "Reach the Grand Altar of Dragon Communion at the Foot of the Jagged Peak and speak with the Dragon Communion Priestess. Accept 'Devour draconic essence' to receive the Ancient Dragon's Blessing, then exhaust her dialogue about Bayle.",
+          "near": "Grand Altar of Dragon Communion",
+          "anchor": "Dragon Communion Priestess",
+          "reward": "Ancient Dragon's Blessing"
+        },
+        {
+          "title": "Get Black Syrup from Moore",
+          "desc": "Travel to the Gravesite Plain and find Moore near Main Gate Cross. Exhaust his dialogue across his quest until he gives you the Black Syrup.",
+          "near": "Main Gate Cross",
+          "anchor": "Moore",
+          "reward": "Black Syrup",
+          "warn": "Missable: progress Moore's quest and collect Black Syrup before he despairs and leaves, or you cannot make the Concoction."
+        },
+        {
+          "title": "Make Thiollier's Concoction",
+          "desc": "Bring the Black Syrup to Thiollier and give it to him. He brews it into Thiollier's Concoction, the sleep elixir Florissax needs.",
+          "anchor": "Thiollier",
+          "reward": "Thiollier's Concoction",
+          "warn": "Missable: requires Thiollier's questline progress; advance his quest before he relocates or the Concoction is lost."
+        },
+        {
+          "title": "Catch Florissax at night",
+          "desc": "Pass time at a distant Site of Grace until nightfall, then return to the Grand Altar. Find Florissax praying to Placidussax and give her Thiollier's Concoction, putting her to sleep.",
+          "anchor": "Grand Altar of Dragon Communion",
+          "warn": "Missable: she only prays at night and only before Bayle is killed. Do this BEFORE defeating Bayle or the spirit ash reward is lost forever."
+        },
+        {
+          "title": "Wait one day cycle",
+          "desc": "After she falls asleep, pass one full in-game day at a Site of Grace, then return to the altar so she stirs and the quest can continue.",
+          "anchor": "Grand Altar of Dragon Communion"
+        },
+        {
+          "title": "Climb the Jagged Peak",
+          "desc": "From the Foot of the Jagged Peak, ascend the mountain past the Jagged Peak Drakes, resting at the Jagged Peak Mountainside grace along the way.",
+          "anchor": "Jagged Peak Mountainside"
+        },
+        {
+          "title": "Reach the summit",
+          "desc": "Continue to the Jagged Peak Summit grace at the top of the mountain, the gateway to Bayle's lair below.",
+          "anchor": "Jagged Peak Summit"
+        },
+        {
+          "title": "Defeat Bayle the Dread",
+          "desc": "Drop into the lair and slay Bayle the Dread, the ancient dragon Florissax reveres. Summon Igon for his dialogue and loot if desired.",
+          "near": "Jagged Peak Summit",
+          "anchor": "Bayle the Dread"
+        },
+        {
+          "title": "Return for Dragonbolt",
+          "desc": "Fast travel back to the Grand Altar of Dragon Communion and speak with Florissax. She rewards you with the Dragonbolt of Florissax incantation.",
+          "near": "Grand Altar of Dragon Communion",
+          "anchor": "Dragon Communion Priestess",
+          "reward": "Dragonbolt of Florissax incantation"
+        },
+        {
+          "title": "Confess and claim Florissax",
+          "desc": "Talk to her again, confess that you put her to sleep, and accept becoming her lord. She pledges herself, transforming into the Ancient Dragon Florissax spirit ashes left at the altar.",
+          "anchor": "Grand Altar of Dragon Communion",
+          "reward": "Ancient Dragon Florissax spirit ashes (or, if you skipped the Concoction, Priestess Heart and Flowerstone Gavel instead)",
+          "warn": "Only available if you gave her the Concoction before killing Bayle. If you skipped the Concoction, you instead receive the Priestess Heart and Flowerstone Gavel here."
+        }
+      ]
+    },
+    {
+      "id": "gurranq",
+      "name": "Gurranq, Beast Clergyman",
+      "overview": "Feed Deathroots to Gurranq, the Beast Clergyman, at the Bestial Sanctum to earn the Clawmark Seal and a series of beast-themed incantations.",
+      "prereq": "After the fourth Deathroot Gurranq turns hostile on your next visit and must be fought; lower his health until he relents but do NOT kill him, or the remaining incantations are lost.",
+      "isDlc": false,
+      "steps": [
+        {
+          "title": "Get your first Deathroot",
+          "desc": "Defeat the Tibia Mariner at Summonwater Village in northeast Limgrave to claim an early Deathroot. Deathroot also drops from other Tibia Mariners and certain bosses across the Lands Between.",
+          "near": "Summonwater Village Outskirts",
+          "anchor": "Tibia Mariner",
+          "reward": "Deathroot"
+        },
+        {
+          "title": "Reach the Bestial Sanctum",
+          "desc": "Travel to the Bestial Sanctum in Greyoll's Dragonbarrow, in the far east. Early on it is reached via the teleporter chest in the Fringefolk Hero's Cave at the Stranded Graveyard.",
+          "anchor": "Bestial Sanctum",
+          "warn": "The Fringefolk Hero's Cave teleporter chest is behind a fog wall that needs 2 Stonesword Keys and flings you deep into high-level Dragonbarrow - a known trap."
+        },
+        {
+          "title": "Feed the first Deathroot",
+          "desc": "Give a Deathroot to Gurranq, the Beast Clergyman, beside the sanctum grace. He rewards the Clawmark Seal and the Beast Eye, which pulses when Deathroot is near.",
+          "near": "Bestial Sanctum",
+          "anchor": "Gurranq, Beast Clergyman",
+          "reward": "Clawmark Seal; Beast Eye"
+        },
+        {
+          "title": "Second Deathroot",
+          "desc": "Return with another Deathroot for the Bestial Sling incantation.",
+          "near": "Bestial Sanctum",
+          "anchor": "Gurranq, Beast Clergyman",
+          "reward": "Bestial Sling incantation"
+        },
+        {
+          "title": "Third Deathroot",
+          "desc": "A third Deathroot earns the Beast Claw incantation.",
+          "near": "Bestial Sanctum",
+          "anchor": "Gurranq, Beast Clergyman",
+          "reward": "Beast Claw incantation"
+        },
+        {
+          "title": "Fourth Deathroot",
+          "desc": "A fourth Deathroot grants the Stone of Gurranq incantation.",
+          "near": "Bestial Sanctum",
+          "anchor": "Gurranq, Beast Clergyman",
+          "reward": "Stone of Gurranq incantation",
+          "warn": "After the fourth Deathroot, Gurranq turns hostile the next time you visit (reload the area) - you must fight him."
+        },
+        {
+          "title": "Pacify Gurranq, then keep feeding",
+          "desc": "Lower Gurranq's health until he relents - do NOT finish him. Once calmed, further Deathroots reward Beast's Roar and then Gurranq's Beast Claw.",
+          "near": "Bestial Sanctum",
+          "anchor": "Gurranq, Beast Clergyman",
+          "reward": "Beast's Roar and Gurranq's Beast Claw incantations",
+          "warn": "Do not kill Gurranq - killing him ends the quest and forfeits the remaining incantations."
+        }
+      ]
+    }
+  ]
+}

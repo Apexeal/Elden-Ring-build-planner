@@ -4,14 +4,18 @@ import { BackgroundMusicPlayer } from './components/BackgroundMusicPlayer';
 import { BossDirectoryView } from './components/BossDirectoryView';
 import { BuildOverviewView } from './components/BuildOverviewView';
 import { DamageCalculatorView } from './components/DamageCalculatorView';
+import { EldenRingAssistant } from './components/EldenRingAssistant';
 import { EquipmentSlotMenuView } from './components/EquipmentSlotMenuView';
 import { LevelUpMenuView } from './components/LevelUpMenuView';
+import { MaterialsGuideView } from './components/MaterialsGuideView';
 import { SavedBuildsView } from './components/SavedBuildsView';
 import { StatusMenuView } from './components/StatusMenuView';
 import { WorldMapView } from './components/WorldMapView';
 import { calculateLevelFromAttributes, getStartingClass } from './data/startingClasses';
 import { fetchErBossDatabase } from './services/bossClient';
 import { fetchErdbCatalog, fetchErItemLocations } from './services/erdbClient';
+import { fetchErMaterialsDatabase } from './services/materialsClient';
+import { fetchErQuestlines } from './services/questlinesClient';
 import {
   AmmoItem,
   AppSettings,
@@ -23,9 +27,11 @@ import {
   CharacterProfile,
   EquipmentSlots,
   ErItemLocationsData,
+  MaterialRecord,
   MenuTab,
   ProgressionMilestone,
   ProgressionPlan,
+  QuestlineRecord,
   QuickItem,
   ReinforceLevelRow,
   SpellItem,
@@ -70,6 +76,7 @@ const MENU_TABS: Array<{ id: MenuTab; label: string }> = [
   { id: 'status', label: 'Status' },
   { id: 'equipment', label: 'Equipment' },
   { id: 'bosses', label: 'Bosses' },
+  { id: 'materials', label: 'Materials' },
   { id: 'damage', label: 'Damage Calc' },
   { id: 'map', label: 'Map' },
   { id: 'levelup', label: 'Level Up' },
@@ -159,6 +166,14 @@ export default function App() {
   const [bossesLoading, setBossesLoading] = useState(true);
   const [bossesError, setBossesError] = useState<string | null>(null);
 
+  // Materials & Bell Bearings database state
+  const [materials, setMaterials] = useState<MaterialRecord[]>([]);
+  const [materialsLoading, setMaterialsLoading] = useState(true);
+  const [materialsError, setMaterialsError] = useState<string | null>(null);
+
+  // NPC questlines database state (used by Elden Ring Assistant)
+  const [questlines, setQuestlines] = useState<QuestlineRecord[]>([]);
+
   const activeCharacter = useMemo(
     () =>
       workspace.characters.find((c) => c.id === workspace.activeCharacterId) ||
@@ -210,9 +225,30 @@ export default function App() {
     }
   }, []);
 
+  const loadMaterialsData = useCallback(async (forceRefresh = false) => {
+    setMaterialsLoading(true);
+    setMaterialsError(null);
+    try {
+      const db = await fetchErMaterialsDatabase(forceRefresh);
+      setMaterials(db.items);
+    } catch (err) {
+      setMaterialsError(
+        err instanceof Error ? err.message : 'Unable to load materials database.'
+      );
+    } finally {
+      setMaterialsLoading(false);
+    }
+  }, []);
+
   useEffect(() => {
     loadErdbData(false);
     loadBossData(false);
+    loadMaterialsData(false);
+    fetchErQuestlines(false)
+      .then((data) => setQuestlines(data.questlines))
+      .catch(() => {
+        // Non-fatal: assistant still works with bosses, materials, gear, and active build.
+      });
     setLocationsLoading(true);
     fetchErItemLocations()
       .then((data) => {
@@ -223,7 +259,7 @@ export default function App() {
         setLocationsError(err instanceof Error ? err.message : 'Unable to load map coordinates.');
       })
       .finally(() => setLocationsLoading(false));
-  }, [loadErdbData, loadBossData]);
+  }, [loadErdbData, loadBossData, loadMaterialsData]);
 
   // Keep #bosses and #bosses/<id> synced for direct links and Back/Forward navigation.
   useEffect(() => {
@@ -716,7 +752,10 @@ export default function App() {
           </div>
         )}
 
-        {!activeCharacter && activeTab !== 'builds' && activeTab !== 'bosses' ? (
+        {!activeCharacter &&
+        activeTab !== 'builds' &&
+        activeTab !== 'bosses' &&
+        activeTab !== 'materials' ? (
           <div className="er-panel p-8 text-center space-y-3">
             <div className="font-display text-base text-[#B49A62]">No Active Character Selected</div>
             <p className="text-xs text-[#969A98]">
@@ -799,6 +838,15 @@ export default function App() {
                   setFocusedDamagePresetId(presetId);
                   handleSelectTab('damage');
                 }}
+              />
+            )}
+
+            {activeTab === 'materials' && (
+              <MaterialsGuideView
+                items={materials}
+                loading={materialsLoading}
+                error={materialsError}
+                onRetry={() => loadMaterialsData(true)}
               />
             )}
 
@@ -950,6 +998,21 @@ export default function App() {
           </div>
         </div>
       </footer>
+
+      {/* Movable Floating Elden Ring-Only Assistant */}
+      <EldenRingAssistant
+        bosses={bosses}
+        materials={materials}
+        questlines={questlines}
+        weapons={weapons}
+        armor={armor}
+        talismans={talismans}
+        spells={spells}
+        ammo={ammo}
+        tools={tools}
+        locationsData={locationsData}
+        activeCharacter={activeCharacter}
+      />
     </div>
   );
 }

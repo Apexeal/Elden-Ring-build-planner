@@ -789,5 +789,177 @@ test('Boss database references real ERDB catalog items and supports bidirectiona
     rev.map((b) => b.id),
     ['radagon-of-the-golden-order', 'elden-beast']
   );
+
+  // Expanded boss roster covers Base Game + Shadow of the Erdtree DLC with exact PvE stats
+  assert.ok(bossDb.bosses.length >= 200, `Expected >=200 bosses, got ${bossDb.bosses.length}`);
+  const dlcBosses = filterAndSortBosses(bossDb.bosses, {
+    search: '',
+    region: 'All',
+    category: 'All',
+    requirement: 'all',
+    edition: 'dlc',
+    sort: 'alpha-asc',
+  });
+  assert.ok(dlcBosses.length >= 40, `Expected >=40 DLC bosses, got ${dlcBosses.length}`);
+  const malenia = bossDb.bosses.find((b) => b.id === 'malenia-blade-of-miquella')!;
+  assert.equal(malenia.negations?.slash, 10);
+  assert.equal(malenia.negations?.strike, 10);
+  assert.equal(malenia.negations?.pierce, 10);
+  assert.equal(malenia.statusResistances?.madness, 'Immune');
 });
 
+test('Materials database includes Smithing Stones, Somber Stones, and Miner/Glovewort Bell Bearings', () => {
+  const matPath = path.resolve(process.cwd(), 'public/data/er-materials.json');
+  const matDb = JSON.parse(fs.readFileSync(matPath, 'utf-8')) as {
+    items: Array<{ name: string; category: string; locations: unknown[] }>;
+  };
+
+  assert.ok(matDb.items.length >= 70, `Expected >=70 material items, got ${matDb.items.length}`);
+  const totalLocs = matDb.items.reduce((s, item) => s + item.locations.length, 0);
+  assert.ok(totalLocs >= 900, `Expected >=900 locations, got ${totalLocs}`);
+
+  const byName = new Map(matDb.items.map((i) => [i.name, i]));
+  for (let i = 1; i <= 4; i++) {
+    assert.ok(byName.has(`Smithing-Stone Miner's Bell Bearing [${i}]`));
+  }
+  for (let i = 1; i <= 5; i++) {
+    assert.ok(byName.has(`Somberstone Miner's Bell Bearing [${i}]`));
+  }
+  for (let i = 1; i <= 3; i++) {
+    assert.ok(byName.has(`Glovewort Picker's Bell Bearing [${i}]`));
+    assert.ok(byName.has(`Ghost-Glovewort Picker's Bell Bearing [${i}]`));
+  }
+  assert.ok(byName.has('Ancient Dragon Smithing Stone'));
+  assert.ok(byName.has('Somber Ancient Dragon Smithing Stone'));
+});
+
+import { MaterialRecord, QuestlineDatabaseData } from '../src/types/character';
+import {
+  STRICT_REFUSAL_MESSAGE,
+  checkEldenRingRelevance,
+  generateInstantAnswer,
+  retrieveEldenRingContext,
+} from '../src/utils/assistantEngine';
+
+test('Aurell strictly refuses off-topic prompts, remembers chat context, and answers directly', () => {
+  const catalog = JSON.parse(
+    fs.readFileSync(path.resolve(process.cwd(), 'public/data/erdb-catalog-1.10.0.json'), 'utf-8')
+  ) as ErdbCatalogResponse;
+  const bossDb = JSON.parse(
+    fs.readFileSync(path.resolve(process.cwd(), 'public/data/er-bosses.json'), 'utf-8')
+  ) as BossDatabaseData;
+  const matDb = JSON.parse(
+    fs.readFileSync(path.resolve(process.cwd(), 'public/data/er-materials.json'), 'utf-8')
+  ) as { items: MaterialRecord[] };
+  const questDb = JSON.parse(
+    fs.readFileSync(path.resolve(process.cwd(), 'public/data/er-questlines.json'), 'utf-8')
+  ) as QuestlineDatabaseData;
+
+  assert.ok(questDb.questlines.length >= 30);
+
+  const datasets = {
+    bosses: bossDb.bosses,
+    materials: matDb.items,
+    questlines: questDb.questlines,
+    weapons: catalog.weapons,
+    armor: catalog.armor,
+    talismans: catalog.talismans,
+    spells: catalog.spells,
+    ammo: catalog.ammo,
+    tools: catalog.tools,
+    locationsData: null,
+  };
+
+  const hero = createNewCharacter({
+    name: 'Moonveil Test',
+    startingClassId: 'vagabond',
+    targetLevel: 120,
+  });
+
+  // Aurell identity check
+  assert.equal(checkEldenRingRelevance('Who are you?', datasets, hero, false).allowed, true);
+  assert.equal(
+    checkEldenRingRelevance('Who are you?', datasets, hero, false).reason,
+    'identity'
+  );
+  assert.ok(STRICT_REFUSAL_MESSAGE.includes('Aurell'));
+
+  // Strict refusals (including greeting disguises and other games)
+  const blocked = [
+    'Write a Python script to sort a list',
+    'What is the weather in Tokyo today?',
+    'Hi, what is the capital of France?',
+    'How do I beat Dark Souls 3?',
+    'Give me a pasta recipe',
+  ];
+  for (const q of blocked) {
+    const decision = checkEldenRingRelevance(q, datasets, hero, true);
+    assert.equal(decision.allowed, false, `Should strictly refuse: "${q}"`);
+    if (!decision.allowed) assert.equal(decision.refusal, STRICT_REFUSAL_MESSAGE);
+  }
+
+  // Standalone follow-up without prior valid turn is refused; allowed with prior turn
+  assert.equal(checkEldenRingRelevance('What about phase 2?', datasets, hero, true).allowed, true);
+  assert.equal(checkEldenRingRelevance('What about phase 2?', datasets, hero, false).allowed, false);
+  assert.equal(checkEldenRingRelevance('What is she weak to?', datasets, hero, true).allowed, true);
+  assert.equal(checkEldenRingRelevance('What does she drop?', datasets, hero, true).allowed, true);
+
+  // Multi-turn boss conversation with pronoun context continuity
+  const t1 = retrieveEldenRingContext('How do I beat Malenia with my build?', datasets, hero);
+  assert.ok(t1.matchedBosses.some((b) => b.id === 'malenia-blade-of-miquella'));
+  assert.equal(t1.includesBuildContext, true);
+  assert.ok(t1.contextText.includes('33,251'));
+  assert.equal(t1.nextMemory.lastTopicLabel, 'Malenia, Blade of Miquella');
+
+  const t1Ans = generateInstantAnswer('How do I beat Malenia with my build?', t1, hero, datasets);
+  assert.ok(t1Ans.content.includes('Best angle:'));
+
+  // Turn 2: Pronoun follow-up stays on Malenia and focuses on weaknesses
+  const t2 = retrieveEldenRingContext('What is she weak to?', datasets, hero, t1.nextMemory);
+  assert.equal(t2.usedPriorContext, true);
+  assert.ok(t2.matchedBosses.some((b) => b.id === 'malenia-blade-of-miquella'));
+  const t2Ans = generateInstantAnswer('What is she weak to?', t2, hero, datasets, t1.nextMemory);
+  assert.ok(t2Ans.content.includes('Malenia, Blade of Miquella'));
+  assert.ok(t2Ans.content.includes('negation'));
+
+  // Turn 3: Phase 2 follow-up stays on Malenia
+  const t3 = retrieveEldenRingContext('What about phase 2?', datasets, hero, t2.nextMemory);
+  assert.equal(t3.usedPriorContext, true);
+  assert.ok(t3.matchedBosses.some((b) => b.id === 'malenia-blade-of-miquella'));
+  const t3Ans = generateInstantAnswer('What about phase 2?', t3, hero, datasets, t2.nextMemory);
+  assert.ok(t3Ans.content.toLowerCase().includes('phase 2') || t3Ans.content.toLowerCase().includes('rot'));
+
+  // Turn 4: Drops follow-up stays on Malenia
+  const t4 = retrieveEldenRingContext('What does she drop?', datasets, hero, t3.nextMemory);
+  assert.equal(t4.usedPriorContext, true);
+  const t4Ans = generateInstantAnswer('What does she drop?', t4, hero, datasets, t3.nextMemory);
+  assert.ok(t4Ans.content.toLowerCase().includes('remembrance') || t4Ans.content.toLowerCase().includes('runes'));
+
+  // Turn 5: Recap remembers Malenia
+  const t5 = retrieveEldenRingContext('What were we talking about?', datasets, hero, t4.nextMemory);
+  const t5Ans = generateInstantAnswer('What were we talking about?', t5, hero, datasets, t4.nextMemory);
+  assert.ok(t5Ans.content.includes('Malenia, Blade of Miquella'));
+
+  // Bell Bearing location answers directly
+  const bellRag = retrieveEldenRingContext(
+    "Where is Somberstone Miner's Bell Bearing [1]?",
+    datasets,
+    hero
+  );
+  const bellAns = generateInstantAnswer(
+    "Where is Somberstone Miner's Bell Bearing [1]?",
+    bellRag,
+    hero,
+    datasets
+  );
+  assert.ok(bellAns.content.includes('Sellia Crystal Tunnel'));
+
+  // Questline multi-turn step continuity
+  const q1 = retrieveEldenRingContext("Walk me through Ranni's questline", datasets, hero);
+  assert.ok(q1.matchedQuestlines.some((q) => q.id === 'ranni'));
+  const q2 = retrieveEldenRingContext("What's next?", datasets, hero, q1.nextMemory);
+  assert.equal(q2.usedPriorContext, true);
+  assert.ok(q2.matchedQuestlines.some((q) => q.id === 'ranni'));
+  const q2Ans = generateInstantAnswer("What's next?", q2, hero, datasets, q1.nextMemory);
+  assert.ok(q2Ans.content.includes('step 4'));
+});

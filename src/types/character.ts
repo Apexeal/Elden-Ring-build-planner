@@ -430,6 +430,23 @@ export interface BossMapCoordinates {
   py: number;
 }
 
+export interface BossWorldCoords {
+  mapId: string;
+  x: number;
+  y: number;
+  z: number;
+}
+
+export interface BossStatusResistances {
+  poison: number | 'Immune' | null;
+  scarletRot: number | 'Immune' | null;
+  blood: number | 'Immune' | null;
+  frost: number | 'Immune' | null;
+  sleep: number | 'Immune' | null;
+  madness: number | 'Immune' | null;
+  deathBlight: number | 'Immune' | null;
+}
+
 export interface BossEncounterLocation {
   id: string;
   label: string;
@@ -439,6 +456,7 @@ export interface BossEncounterLocation {
   isPrimary: boolean;
   notes?: string;
   coordinates?: BossMapCoordinates | null;
+  worldCoords?: BossWorldCoords | null;
 }
 
 export interface BossPhaseHealth {
@@ -485,6 +503,9 @@ export interface BossRecord {
   category: BossCategory;
   region: string;
   subLocation: string;
+  isDlc?: boolean;
+  defeatFlagId?: number;
+  mapId?: string;
   optional: boolean;
   requirementNote?: string;
   prerequisites: string[];
@@ -492,6 +513,9 @@ export interface BossRecord {
   health: BossHealthInfo;
   defense: number | null;
   negations: BossDamageNegations | null;
+  poise?: number | null;
+  statusResistances?: BossStatusResistances | null;
+  damageDealt?: string[];
   resistances: string[];
   resistancesUnknown?: boolean;
   immunities: string[];
@@ -513,10 +537,74 @@ export interface BossDatabaseData {
   bosses: BossRecord[];
 }
 
+export type MaterialCategory =
+  | 'miner_bell_bearing'
+  | 'glovewort_bell_bearing'
+  | 'smithing_stone'
+  | 'somber_stone'
+  | 'other_bell_bearing';
+
+export type MaterialSourceKind = 'map' | 'enemy' | 'event' | 'boss';
+
+export interface MaterialLocation {
+  mapId: string;
+  region: string;
+  subLocation: string;
+  isDlc: boolean;
+  source: MaterialSourceKind;
+  quantity: number;
+  chance: number;
+  enemyName?: string;
+  note?: string;
+  coords3d: { x: number; y: number; z: number } | null;
+}
+
+export interface MaterialRecord {
+  id: number;
+  name: string;
+  category: MaterialCategory;
+  tier: number | null;
+  isDlc: boolean;
+  summary: string;
+  description: string;
+  locations: MaterialLocation[];
+}
+
+export interface MaterialsDatabaseData {
+  version: string;
+  updatedAt: string;
+  items: MaterialRecord[];
+}
+
+export interface QuestlineStep {
+  title: string;
+  desc: string;
+  near?: string;
+  anchor?: string;
+  reward?: string;
+  warn?: string;
+}
+
+export interface QuestlineRecord {
+  id: string;
+  name: string;
+  overview: string;
+  prereq: string;
+  isDlc: boolean;
+  steps: QuestlineStep[];
+}
+
+export interface QuestlineDatabaseData {
+  version: string;
+  updatedAt: string;
+  questlines: QuestlineRecord[];
+}
+
 export type MenuTab =
   | 'status'
   | 'equipment'
   | 'bosses'
+  | 'materials'
   | 'damage'
   | 'map'
   | 'levelup'

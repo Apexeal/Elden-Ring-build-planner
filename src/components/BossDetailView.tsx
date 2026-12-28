@@ -228,6 +228,11 @@ export const BossDetailView: React.FC<BossDetailViewProps> = ({
         </button>
 
         <div className="flex flex-wrap items-center gap-2">
+          {boss.isDlc && (
+            <span className="px-2.5 py-1 border border-[#B49A62]/70 bg-[#2a261c] text-[11px] font-display uppercase tracking-wider text-[#B49A62]">
+              Shadow of the Erdtree
+            </span>
+          )}
           <span
             className={`px-2.5 py-1 border text-[11px] tracking-wider uppercase font-display ${categoryStyle.badgeBgClass} ${categoryStyle.accentTextClass}`}
           >
@@ -443,8 +448,8 @@ export const BossDetailView: React.FC<BossDetailViewProps> = ({
                   )}
                 </div>
 
-                <div className="sm:text-right shrink-0 text-[11px] font-mono-num">
-                  <div className="uppercase tracking-wider text-[#81745A] mb-0.5">
+                <div className="sm:text-right shrink-0 text-[11px] font-mono-num space-y-1">
+                  <div className="uppercase tracking-wider text-[#81745A]">
                     Map Coordinates
                   </div>
                   {enc.coordinates ? (
@@ -452,7 +457,14 @@ export const BossDetailView: React.FC<BossDetailViewProps> = ({
                       {enc.coordinates.master} ({Math.round(enc.coordinates.px)},{' '}
                       {Math.round(enc.coordinates.py)})
                     </div>
-                  ) : (
+                  ) : null}
+                  {enc.worldCoords ? (
+                    <div className="text-[#969A98]">
+                      {enc.worldCoords.mapId} ({enc.worldCoords.x}, {enc.worldCoords.y},{' '}
+                      {enc.worldCoords.z})
+                    </div>
+                  ) : null}
+                  {!enc.coordinates && !enc.worldCoords && (
                     <div className="text-[#81745A]">Unknown / Unmapped</div>
                   )}
                 </div>
@@ -471,8 +483,8 @@ export const BossDetailView: React.FC<BossDetailViewProps> = ({
           onToggle={toggleSection}
         >
           <div className="space-y-5">
-            {/* Health & Base Defense */}
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            {/* Health, Base Defense & Poise */}
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
               <div className="er-panel-secondary p-3.5 space-y-2">
                 <div className="text-xs uppercase tracking-wider text-[#B49A62]">
                   Health Pool ({boss.health.ngCycle})
@@ -508,7 +520,21 @@ export const BossDetailView: React.FC<BossDetailViewProps> = ({
                 </div>
                 <p className="text-xs text-[#969A98] leading-relaxed">
                   {boss.defense !== null
-                    ? 'Matches the ERG Damage Calculator target profile defense rating.'
+                    ? 'NG area-scaled defense rating from datamined PvE params.'
+                    : 'Not yet recorded from a verified datamine source.'}
+                </p>
+              </div>
+
+              <div className="er-panel-secondary p-3.5 space-y-2">
+                <div className="text-xs uppercase tracking-wider text-[#B49A62]">
+                  Poise / Stance
+                </div>
+                <div className="font-mono-num text-lg text-[#DDD9CC]">
+                  {boss.poise !== undefined && boss.poise !== null ? boss.poise : 'Unknown'}
+                </div>
+                <p className="text-xs text-[#969A98] leading-relaxed">
+                  {boss.poise !== undefined && boss.poise !== null
+                    ? 'Effective stance threshold before a critical stagger.'
                     : 'Not yet recorded from a verified datamine source.'}
                 </p>
               </div>
@@ -548,6 +574,51 @@ export const BossDetailView: React.FC<BossDetailViewProps> = ({
                 </div>
               )}
             </div>
+
+            {/* Status Buildup Thresholds */}
+            {boss.statusResistances && (
+              <div className="space-y-2">
+                <div className="text-xs uppercase tracking-wider text-[#B49A62]">
+                  Status Resistances (NG Buildup Threshold)
+                </div>
+                <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-2">
+                  {(
+                    [
+                      ['poison', 'Poison'],
+                      ['scarletRot', 'Scarlet Rot'],
+                      ['blood', 'Bleed'],
+                      ['frost', 'Frostbite'],
+                      ['sleep', 'Sleep'],
+                      ['madness', 'Madness'],
+                      ['deathBlight', 'Death Blight'],
+                    ] as const
+                  ).map(([key, label]) => {
+                    const val = boss.statusResistances?.[key] ?? null;
+                    const tone =
+                      val === 'Immune'
+                        ? 'text-[#c47a74]'
+                        : typeof val === 'number' && val <= 350
+                          ? 'text-[#c9b78f]'
+                          : typeof val === 'number' && val >= 700
+                            ? 'text-[#969A98]'
+                            : 'text-[#DDD9CC]';
+                    return (
+                      <div
+                        key={key}
+                        className="er-panel-secondary px-2.5 py-2 text-center space-y-0.5 text-xs"
+                      >
+                        <div className="text-[10px] uppercase tracking-wider text-[#81745A]">
+                          {label}
+                        </div>
+                        <div className={`font-mono-num ${tone}`}>
+                          {val === null ? 'Unknown' : val}
+                        </div>
+                      </div>
+                    );
+                  })}
+                </div>
+              </div>
+            )}
 
             {/* Weaknesses, Resistances, Immunities */}
             <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
@@ -709,6 +780,13 @@ export const BossDetailView: React.FC<BossDetailViewProps> = ({
           open={openSections.combat}
           onToggle={toggleSection}
         >
+          {boss.damageDealt && boss.damageDealt.length > 0 && (
+            <div className="mb-4 pb-3 border-b er-divider flex flex-wrap items-center gap-x-2 gap-y-1 text-xs">
+              <span className="uppercase tracking-wider text-[#81745A]">Damage Dealt:</span>
+              <span className="text-[#DDD9CC]">{boss.damageDealt.join(' · ')}</span>
+            </div>
+          )}
+
           {boss.combatNotes.length > 0 ? (
             <ul className="space-y-2 text-sm text-[#DDD9CC] leading-relaxed">
               {boss.combatNotes.map((note, idx) => (
