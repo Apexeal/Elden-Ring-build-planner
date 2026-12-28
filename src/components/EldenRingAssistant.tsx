@@ -38,10 +38,17 @@ import {
 } from '../utils/assistantEngine';
 import {
   ChatTurnMessage,
+  DEFAULT_MODEL_ID,
+  FAST_MODEL_ID,
   LOCAL_MODEL_OPTIONS,
   LocalWebLlmClient,
   WebGpuSupportInfo,
   checkWebGpuSupport,
+  clearAllLocalModelCaches,
+  formatWebGpuLoadError,
+  getModelOption,
+  isModelCached,
+  resolveModelId,
 } from '../services/webllmClient';
 
 interface EldenRingAssistantProps {
@@ -125,7 +132,7 @@ function clampGeometry(geom: WindowGeometry): WindowGeometry {
 function loadPersistedState(): PersistedAssistantState {
   const fallback: PersistedAssistantState = {
     open: false,
-    selectedModelId: LOCAL_MODEL_OPTIONS[0].id,
+    selectedModelId: DEFAULT_MODEL_ID,
     geometry: null,
     messages: [],
     memory: EMPTY_CONVERSATION_MEMORY,
@@ -141,7 +148,7 @@ function loadPersistedState(): PersistedAssistantState {
         typeof parsed.selectedModelId === 'string' &&
         LOCAL_MODEL_OPTIONS.some((m) => m.id === parsed.selectedModelId)
           ? parsed.selectedModelId
-          : LOCAL_MODEL_OPTIONS[0].id,
+          : DEFAULT_MODEL_ID,
       geometry: parsed.geometry ? clampGeometry(parsed.geometry) : null,
       messages: Array.isArray(parsed.messages)
         ? parsed.messages.slice(-MAX_STORED_MESSAGES)
@@ -189,6 +196,9 @@ export const EldenRingAssistant: React.FC<EldenRingAssistantProps> = ({
   });
   const [modelError, setModelError] = useState<string | null>(null);
   const [showModelPanel, setShowModelPanel] = useState(false);
+  const [selectedCached, setSelectedCached] = useState(false);
+  const [isClearingCache, setIsClearingCache] = useState(false);
+  const [cacheMessage, setCacheMessage] = useState<string | null>(null);
 
   const llmRef = useRef<LocalWebLlmClient | null>(null);
   const dragRef = useRef<{
@@ -254,17 +264,33 @@ export const EldenRingAssistant: React.FC<EldenRingAssistantProps> = ({
     return () => window.removeEventListener('resize', onResize);
   }, []);
 
-  // Detect WebGPU capability lazily when opened.
+  // Detect WebGPU capability and shader-f16 support lazily when opened.
   useEffect(() => {
     if (!isOpen || webGpu !== null) return;
     let active = true;
     checkWebGpuSupport().then((info) => {
-      if (active) setWebGpu(info);
+      if (!active) return;
+      setWebGpu(info);
+      if (info.isLowMemory && modelStatus === 'idle' && selectedModelId !== FAST_MODEL_ID) {
+        setSelectedModelId(FAST_MODEL_ID);
+      }
     });
     return () => {
       active = false;
     };
-  }, [isOpen, webGpu]);
+  }, [isOpen, webGpu, modelStatus, selectedModelId]);
+
+  // Check whether the selected model is already cached only when the model panel is open.
+  useEffect(() => {
+    if (!showModelPanel || !webGpu?.supported) return;
+    let active = true;
+    isModelCached(selectedModelId, webGpu.supportsF16).then((cached) => {
+      if (active) setSelectedCached(cached);
+    });
+    return () => {
+      active = false;
+    };
+  }, [showModelPanel, selectedModelId, webGpu]);
 
   // Clean up WebLLM worker on unmount.
   useEffect(() => {
@@ -295,32 +321,66 @@ export const EldenRingAssistant: React.FC<EldenRingAssistantProps> = ({
   const handleLoadModel = async () => {
     if (modelStatus === 'loading') return;
     setModelError(null);
+    setCacheMessage(null);
     setModelStatus('loading');
-    setLoadProgress({ progress: 0, text: 'Preparing WebGPU worker...' });
+    setLoadProgress({ progress: 0, text: 'Checking WebGPU & worker...' });
+
+    const support = webGpu ?? (await checkWebGpuSupport());
+    if (!webGpu) setWebGpu(support);
+    if (!support.supported) {
+      setModelStatus('error');
+      setModelError(support.reason || 'WebGPU is unavailable in this browser.');
+      return;
+    }
 
     if (!llmRef.current) {
       llmRef.current = new LocalWebLlmClient();
     }
 
     try {
-      await llmRef.current.load(selectedModelId, (info) => {
+      await llmRef.current.load(selectedModelId, support.supportsF16, (info) => {
         setLoadProgress(info);
       });
       setModelStatus('ready');
+      setSelectedCached(true);
       setShowModelPanel(false);
     } catch (err) {
       setModelStatus('error');
-      setModelError(
-        err instanceof Error
-          ? err.message
-          : 'Could not initialize the local model. Built-in guide mode remains active.'
-      );
+      setModelError(formatWebGpuLoadError(err));
+    }
+  };
+
+  const handleUnloadModel = async () => {
+    if (isGenerating) handleStop();
+    await llmRef.current?.dispose();
+    setModelStatus('idle');
+    setModelError(null);
+    setCacheMessage('Unloaded model from GPU memory.');
+  };
+
+  const handleClearModelCache = async () => {
+    if (isClearingCache || modelStatus === 'loading') return;
+    setIsClearingCache(true);
+    setCacheMessage(null);
+    setModelError(null);
+    try {
+      await llmRef.current?.dispose();
+      setModelStatus('idle');
+      await clearAllLocalModelCaches();
+      setSelectedCached(false);
+      setCacheMessage('Cleared cached model downloads.');
+    } catch {
+      setCacheMessage('Could not clear all cached files.');
+    } finally {
+      setIsClearingCache(false);
     }
   };
 
   const handleModelChange = (nextId: string) => {
     setSelectedModelId(nextId);
-    if (modelStatus === 'ready' && !llmRef.current?.isReady(nextId)) {
+    setCacheMessage(null);
+    const resolvedNext = resolveModelId(nextId, webGpu?.supportsF16 ?? true);
+    if (modelStatus === 'ready' && !llmRef.current?.isReady(resolvedNext)) {
       setModelStatus('idle');
       setModelError(null);
     }
@@ -408,8 +468,9 @@ export const EldenRingAssistant: React.FC<EldenRingAssistantProps> = ({
     const retrieval = retrieveEldenRingContext(query, datasets, activeCharacter, memory);
     const updatedMemory = retrieval.nextMemory;
 
-    // If local AI model is loaded and matches selected model, stream grounded answer with full chat history.
-    if (modelStatus === 'ready' && llmRef.current?.isReady(selectedModelId)) {
+    // If local AI model is loaded and matches selected model, stream grounded answer with recent chat history.
+    const resolvedSelectedId = resolveModelId(selectedModelId, webGpu?.supportsF16 ?? true);
+    if (modelStatus === 'ready' && llmRef.current?.isReady(resolvedSelectedId)) {
       const assistantId = `a_${Date.now() + 1}`;
       const placeholder: StoredMessage = {
         id: assistantId,
@@ -423,9 +484,10 @@ export const EldenRingAssistant: React.FC<EldenRingAssistantProps> = ({
       setMemory(updatedMemory);
       setIsGenerating(true);
 
+      // Keep 6 recent turns + active ConversationMemory so prompt prefill stays fast on local GPUs.
       const recentHistory: ChatTurnMessage[] = messages
         .filter((m) => m.mode !== 'refusal')
-        .slice(-10)
+        .slice(-6)
         .map((m) => ({ role: m.role, content: m.content }));
 
       const turnMessages: ChatTurnMessage[] = [
@@ -556,8 +618,9 @@ export const EldenRingAssistant: React.FC<EldenRingAssistantProps> = ({
     }
   };
 
-  const activeModelMeta =
-    LOCAL_MODEL_OPTIONS.find((m) => m.id === selectedModelId) ?? LOCAL_MODEL_OPTIONS[0];
+  const activeModelMeta = getModelOption(selectedModelId);
+  const effectiveSizeHint =
+    webGpu && !webGpu.supportsF16 ? activeModelMeta.f32SizeHint : activeModelMeta.sizeHint;
 
   if (!isOpen) {
     return (
@@ -704,7 +767,7 @@ export const EldenRingAssistant: React.FC<EldenRingAssistantProps> = ({
             >
               {LOCAL_MODEL_OPTIONS.map((opt) => (
                 <option key={opt.id} value={opt.id}>
-                  {opt.label} ({opt.sizeHint})
+                  {opt.label} ({webGpu && !webGpu.supportsF16 ? opt.f32SizeHint : opt.sizeHint})
                 </option>
               ))}
             </select>
@@ -721,15 +784,21 @@ export const EldenRingAssistant: React.FC<EldenRingAssistantProps> = ({
                   ? 'Loading...'
                   : modelStatus === 'error'
                     ? 'Retry'
-                    : 'Load AI Model'}
+                    : selectedCached
+                      ? 'Start Cached AI'
+                      : 'Load AI Model'}
             </button>
           </div>
 
           <p className="text-[11px] text-[#969A98] leading-snug">
             {webGpu && !webGpu.supported
               ? webGpu.reason
-              : `${activeModelMeta.note} Downloads once and caches in your browser (works offline on GitHub Pages).`}
+              : `${activeModelMeta.note} (${effectiveSizeHint}${selectedCached ? ' · cached locally' : ', downloads once'}).`}
           </p>
+
+          {webGpu?.supported && webGpu.note && (
+            <p className="text-[11px] text-[#B49A62]/90 leading-snug">{webGpu.note}</p>
+          )}
 
           {modelStatus === 'loading' && (
             <div className="space-y-1">
@@ -749,6 +818,33 @@ export const EldenRingAssistant: React.FC<EldenRingAssistantProps> = ({
           {modelError && (
             <div className="text-[11px] text-[#c47a74] leading-snug">{modelError}</div>
           )}
+
+          {cacheMessage && (
+            <div className="text-[11px] text-[#969A98] leading-snug">{cacheMessage}</div>
+          )}
+
+          <div className="flex items-center justify-between gap-2 pt-0.5 text-[11px]">
+            <span className="text-[#81745A]">Built-in mode needs no WebGPU.</span>
+            <div className="flex items-center gap-3 shrink-0">
+              {modelStatus === 'ready' && (
+                <button
+                  type="button"
+                  onClick={() => void handleUnloadModel()}
+                  className="text-[#969A98] hover:text-[#DDD9CC] cursor-pointer"
+                >
+                  Unload
+                </button>
+              )}
+              <button
+                type="button"
+                onClick={() => void handleClearModelCache()}
+                disabled={isClearingCache || modelStatus === 'loading'}
+                className="text-[#969A98] hover:text-[#B49A62] cursor-pointer disabled:opacity-50"
+              >
+                {isClearingCache ? 'Clearing...' : 'Clear Cache'}
+              </button>
+            </div>
+          </div>
         </div>
       )}
 
